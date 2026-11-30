@@ -34,5 +34,8 @@
   "measurementGuide": {
     "desktop": "/assets/shaneryn-how-to-measure.png",
     "mobile": "/assets/shaneryn-how-to-measure-mobile.png"
+  },
+  "accessories": {
+    "mode": "coming-soon"
   }
 }

@@ -5,7 +5,6 @@
 .footer-kicker{display:block;color:#a6066a;font-size:10px;letter-spacing:.22em;font-weight:600}
 .footer-logo{display:block;margin:18px auto 5px;width:fit-content;max-width:95%;line-height:0}
 .footer-logo img{display:block;width:min(490px,85vw);height:auto;max-width:none}
-.footer-logo:hover img{opacity:.91}
 .footer-tagline{font-size:clamp(27px,3.2vw,42px);line-height:1.16;color:#30232c;letter-spacing:-.015em;margin:2px auto 12px}
 .footer-description{color:#766672;font-size:12px;line-height:1.85;letter-spacing:.015em;max-width:360px;text-align:center}
 .footer-rule{display:block;background:#a6066a;width:39px;height:1px;margin:26px auto 0}

@@ -38,7 +38,7 @@ export default async function LegacyPage({slug,activeProductId=null,curatedColle
  const customAccent=/^#[a-f0-9]{6}$/i.test(brandAccent)&&brandAccent.toLowerCase()!=='#c33583'?brandAccent:null;
  return <>
   {customAccent&&<style>{`:root{--accent:${customAccent};--ep-accent:${customAccent};--home-accent:${customAccent};--signature-magenta:${customAccent}}`}</style>}
-  {publicPageStyles(page,slug).map(sheet=><link rel="stylesheet" href={'/'+sheet+'?v='+(['shaneryn-final-v119.css','shaneryn-feedback-v1195.css','shaneryn-typography-v1205.css'].includes(sheet)?'1216':sheet==='contact-v67.css'?'1215':'1213')} key={sheet}/>)}
+  {publicPageStyles(page,slug).map(sheet=><link rel="stylesheet" href={'/'+sheet+'?v='+(['footer-redesign.css','shaneryn-forms-labels-v1208.css'].includes(sheet)?'1218':['shaneryn-final-v119.css','shaneryn-feedback-v1195.css','shaneryn-typography-v1205.css'].includes(sheet)?'1216':sheet==='shaneryn-catalogue-v1193.css'?'1217':sheet==='contact-v67.css'?'1215':'1213')} key={sheet}/>)}
   <div className="shaneryn-public-site" data-cms-page={slug} data-legacy-page={page.bodyAttrs?.['data-page']||slug} dangerouslySetInnerHTML={{__html:markup}} suppressHydrationWarning/>
   <LegacyScripts {...clientProps}/>
  </>

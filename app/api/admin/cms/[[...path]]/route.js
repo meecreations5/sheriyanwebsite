@@ -2,7 +2,7 @@ import {sessionUser,requireRole} from '@/lib/cms-session';
 import {cmsServerApi} from '@/lib/cms-server-api';
 import {assertOrigin,json,plain} from '@/lib/cms-admin-server';
 export const runtime='nodejs';
-const resources={pages:['super_admin','editor','viewer'],products:['super_admin','editor','products','viewer'],categories:['super_admin','editor','products','viewer'],collections:['super_admin','editor','products','viewer'],forms:['super_admin','editor','viewer'],media:['super_admin','editor','products','viewer'],settings:['super_admin','editor','viewer'],requests:['super_admin','enquiries'],revisions:['super_admin','editor'],seed:['super_admin'],users:['super_admin']};
+const resources={pages:['super_admin','editor','viewer'],products:['super_admin','editor','products','viewer'],categories:['super_admin','editor','products','viewer'],collections:['super_admin','editor','products','viewer'],accessories:['super_admin','editor','products','viewer'],'accessory-categories':['super_admin','editor','products','viewer'],forms:['super_admin','editor','viewer'],media:['super_admin','editor','products','viewer'],settings:['super_admin','editor','viewer'],requests:['super_admin','enquiries'],revisions:['super_admin','editor'],seed:['super_admin'],users:['super_admin']};
 async function handle(request,{params}){
  try{
   if(request.method!=='GET')assertOrigin(request);

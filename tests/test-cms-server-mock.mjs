@@ -151,3 +151,13 @@ await assert.rejects(api('products/SH-SUNSHINE',{method:'PUT',body:{...member,co
 assert.ok(docs.get('cms_products/SH-SUNSHINE').collectionIds.includes('the-curve-edit-adorned'),
  'A rejected update cannot alter existing collection membership');
 console.log('PASS: category rename preserves product fields, CMS creates a new category, seeded duplicates rejected, multiple clothing edits supported, invalid memberships rejected.');
+
+assert.equal((await api('settings',{method:'GET'},owner)).accessories.mode,'coming-soon');
+const beforeMode=await api('settings',{method:'GET'},owner);
+await api('settings',{method:'PUT',body:{...beforeMode,accessories:{mode:'live'}}},owner);
+assert.equal((await api('settings',{method:'GET'},owner)).accessories.mode,'live');
+assert.deepEqual(docs.get('cms_settings/site').home.featuredCollectionIds,['the-curve-edit']);
+await api('settings',{method:'PUT',body:{...beforeMode,accessories:{mode:'invalid'}}},owner);
+assert.equal((await api('settings',{method:'GET'},owner)).accessories.mode,'coming-soon');
+assert.equal(docs.get('cms_accessories/pearl-belt').name,'Pearl Belt');
+console.log('PASS: accessory display mode persists without changing accessory records');

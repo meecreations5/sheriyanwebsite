@@ -78,3 +78,8 @@ body[data-page="home"] .v1193-home-curated,body[data-page="index"] .v1193-home-c
 body[data-page="accessories"] .v1193-category-links .v1193-category-cover{border:0;padding:0;max-width:220px;flex:1 1 190px}
 body[data-page="accessories"] .v1193-category-cover img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;background:transparent}
 body[data-page="accessories"] .v1193-category-cover span{display:block;padding:10px 0;font:400 22px/1.2 var(--serif,Georgia,serif)}
+
+/* V1.20.17: Accessories pre-launch placeholder, using the approved heading scale. */
+body[data-page="accessories"] .sh-accessories-coming-soon {padding:clamp(42px,7vw,90px) 16px;text-align:center;}
+html body[data-page="accessories"] .shaneryn-public-site .sh-accessories-coming-soon h2 {font-family:var(--serif,Georgia,serif)!important;font-weight:500!important;font-size:clamp(30px,4vw,48px)!important;line-height:1.12!important;margin:0;}
+@media(max-width:767px){html body[data-page="accessories"] .shaneryn-public-site .sh-accessories-coming-soon h2{font-size:32px!important;}}

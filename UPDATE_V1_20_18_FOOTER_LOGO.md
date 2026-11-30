@@ -1,0 +1,5 @@
+# V1.20.18 — Footer logo hover consistency
+
+Base: V1.20.17. Removed the legacy `.footer-logo:hover img{opacity:.91}` rule in `public/footer-redesign.css`. The existing global footer-only tint rule now also locks the logo image opacity at 1. The existing exact #82004D SVG filter, logo assets, sizing, layout, header and all other hover effects are retained. Both modified stylesheets use cache version 1218. No database or Firebase migration.
+
+Verification: `npm run check` and `npm run check:urls` passed. Chromium footer fixtures using each of the 12 seed templates' stylesheet order at 390 and 1440px passed 24 cases; computed opacity, filter and dimensions were identical in normal, hover, active and keyboard-focus states. Exact RGB (130, 0, 77) was observed in homepage fixture screenshots at both widths. These are isolated footer fixtures, not a deployed site. `npm run build` failed because Next.js is not installed in the environment. Verify on the running application before production deployment.

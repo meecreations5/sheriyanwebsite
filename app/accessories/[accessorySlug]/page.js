@@ -1,10 +1,11 @@
-import {notFound} from 'next/navigation';
+import {notFound,redirect} from 'next/navigation';
 import LegacyPage from '@/components/LegacyPage';
 import {loadAccessories,loadPage,loadSettings} from '@/lib/cms-data';
 import {buildPublicMetadata} from '@/lib/seo-utils';
 import {accessoryPath} from '@/lib/catalogue-model.mjs';
 export const dynamic='force-dynamic';
 async function resolve(params){
+ if((await loadSettings())?.accessories?.mode!=='live')redirect('/accessories');
  const {accessorySlug}=await params;
  if(!/^[a-z0-9-]{1,80}$/.test(accessorySlug||''))notFound();
  const item=(await loadAccessories()).find(a=>a.id===accessorySlug);

@@ -1,10 +1,11 @@
-import {notFound} from 'next/navigation';
+import {notFound,redirect} from 'next/navigation';
 import LegacyPage from '@/components/LegacyPage';
 import {loadCuratedCollections,loadAccessories,loadPage,loadSettings} from '@/lib/cms-data';
 import {buildPublicMetadata} from '@/lib/seo-utils';
 import {collectionType,accessoryCollectionPath,accessoryMatchesCollection} from '@/lib/catalogue-model.mjs';
 export const dynamic='force-dynamic';
 async function resolve(params){
+ if((await loadSettings())?.accessories?.mode!=='live')redirect('/accessories');
  const {collectionSlug}=await params;
  if(!/^[a-z0-9-]{1,80}$/.test(collectionSlug||''))notFound();
  const item=(await loadCuratedCollections()).find(c=>c.id===collectionSlug&&collectionType(c)==='accessories');

@@ -1,4 +1,4 @@
-import {loadPublicPageSlugs, loadPage, loadProducts, loadCuratedCollections, loadAccessories, loadAccessoryCategories, loadCategories, seedCategories} from '@/lib/cms-data';
+import {loadPublicPageSlugs, loadSettings, loadPage, loadProducts, loadCuratedCollections, loadAccessories, loadAccessoryCategories, loadCategories, seedCategories} from '@/lib/cms-data';
 import {publicSiteOrigin} from '@/lib/seo-utils';
 import {productPath} from '@/lib/product-paths';
 import {collectionType,accessoryMatchesCollection,accessoryPath,accessoryCollectionPath,accessoryCategoryPath} from '@/lib/catalogue-model.mjs';
@@ -33,7 +33,7 @@ export default async function sitemap() {
     entries.push({url:origin + '/collections/' + encodeURIComponent(collection.id)});
   }
   const hasAccessories = pageStatus.some(([slug,p])=>slug==='accessories'&&p&&p.visible!==false);
-  if(hasAccessories){
+  if(hasAccessories&&(await loadSettings())?.accessories?.mode==='live'){
    for(const item of accessories)entries.push({url:origin+accessoryPath(item)});
    for(const item of collections.filter(c=>collectionType(c)==='accessories')){
     if(accessories.some(a=>accessoryMatchesCollection(a,item.id)))entries.push({url:origin+accessoryCollectionPath(item)});

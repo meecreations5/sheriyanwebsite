@@ -142,3 +142,10 @@ The Contact page renders the existing published Global Settings phone and WhatsA
 
 ## V1.20.16
 Unified editorial signature heading on Collections, individual collections/categories and Look Details. Existing CMS fields remain independently editable. See `UPDATE_V1_20_16_EDITORIAL_STATEMENTS.md` for implementation and test limitations.
+
+## V1.20.17
+Accessories Coming Soon mode and CMS launch toggle. See [release notes](UPDATE_V1_20_17_ACCESSORIES_COMING_SOON.md).
+
+## V1.20.18
+
+Footer logo hover consistency: exact #82004D tint with full opacity in all interaction states. See UPDATE_V1_20_18_FOOTER_LOGO.md.
