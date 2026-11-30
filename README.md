@@ -133,3 +133,6 @@ See UPDATE_V1_20_12_UI_RECOVERY.md for scope, testing limits and deployment gate
 
 ## V1.20.13 client feedback
 See UPDATE_V1_20_13_CLIENT_FEEDBACK.md for targeted changes and verification limits.
+
+## V1.20.14
+Contact Us enquiry-only service correction. See UPDATE_V1_20_14_CONTACT_ENQUIRY.md.

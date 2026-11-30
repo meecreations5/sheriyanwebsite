@@ -173,12 +173,13 @@
     const select=$('#contact-interest');if(!select)return;
     const message=$('#contact-message'),form=$('#ep-contact-form');
     const messages={look:'Share the look, preferred fit and your occasion. A garment enquiry is not an online purchase.',bespoke:'Tell us about a new design or changes to an existing look. Feasibility will be confirmed personally.',service:'Tell us which styling service interests you. Session details and fees will be discussed privately.',general:'Share your question. Preparing a draft does not send it to SHANERYN.'};
+    const enquiryMessages={bespoke:messages.bespoke,'colour-analysis':'Tell us about your colour analysis requirements.','occasion-styling':'Tell us about the occasion and your styling requirements.','personal-styling':'Tell us about your personal styling requirements.'};
     function selectGroup(group,scope=form){
       const buttons=[...scope.querySelectorAll('[data-v51-intent]')];
       buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v51Intent===group)));
       const selected=buttons.find(b=>b.dataset.v51Intent===group);
       const field=scope.elements.namedItem('serviceCategory');if(field)field.value=selected?.textContent.trim()||'';
-      const note=scope.querySelector('.v51-intent-hint');if(note&&group)note.textContent=messages[group]||messages.general;
+      const note=scope.querySelector('.v51-intent-hint');if(note&&group)note.textContent=(scope===form?enquiryMessages[group]:messages[group])||messages.general;
     }
     for(const scope of [form,$('#v67-appointment-form')].filter(Boolean)){
       const note=scope.querySelector('.v51-intent-hint'),initialNote=note?.textContent;
