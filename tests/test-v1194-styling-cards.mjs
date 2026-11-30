@@ -28,6 +28,6 @@ for(const field of ['f119-styling-services-copy-03','f119-styling-services-copy-
 const server=read('lib/final-feedback-v119.mjs');
 assert.ok(!server.includes("$('#services').remove()"),'Bespoke photo-card section must not be removed');
 assert.ok(server.includes('function finalStylingServiceSelection('),'previously published Styling Services pages must also be restored');
-assert.ok(server.includes('finalStylingServiceSelection($,page);'),'rendered page uses styling restoration');
+assert.ok(server.includes('finalStylingServiceSelection($,page,sharedGrid);'),'rendered page uses styling restoration');
 assert.ok(styled.bodyHtml.includes('id="book-appointment"'),'Styling appointment form remains');
 console.log('PASS V1.19.4/V1.19.6: original photos on Bespoke; original three service selectors on Styling Services; CMS copy and appointment preserved.');

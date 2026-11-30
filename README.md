@@ -118,3 +118,15 @@ See `UPDATE_V1_20_3_MOBILE_GALLERY_FOUNDER.md` for layout, behaviour and verific
 See `UPDATE_V1_20_4_FINAL_MOBILE.md`.
 
 **V1.20.5:** Public typography and desktop video alignment. See `UPDATE_V1_20_5_TYPOGRAPHY_VIDEO.md`.
+
+## V1.20.9 - Client Design Refinement
+See [release notes](UPDATE_V1_20_9_CLIENT_REFINEMENT.md) for scope, CMS controls and test limitations.
+
+## V1.20.10
+See UPDATE_V1_20_10_SERVICE_EXPERIENCE.md.
+
+### V1.20.11
+See [shared service cards release notes](UPDATE_V1_20_11_SHARED_SERVICES.md).
+
+## V1.20.12 UI recovery candidate
+See UPDATE_V1_20_12_UI_RECOVERY.md for scope, testing limits and deployment gate.

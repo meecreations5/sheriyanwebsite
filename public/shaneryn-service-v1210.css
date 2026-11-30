@@ -1,0 +1,36 @@
+/* The same Bespoke card rules apply on both pages. */
+html body[data-page] .shaneryn-public-site .v63-service-card{position:relative;min-width:0;}
+html body[data-page] .shaneryn-public-site .sh1210-card-link::after{content:"";position:absolute;inset:0;z-index:2;}
+html body[data-page] .shaneryn-public-site .sh1210-card-link:focus-visible{outline:2px solid currentColor;outline-offset:4px;}
+html body[data-page] .shaneryn-public-site .v63-service-card .v63-service-link{font-family:var(--sans)!important;font-size:14px!important;font-weight:400!important;line-height:1.5!important;}
+html body[data-page] .shaneryn-public-site #ways-to-work .v119-journey-card{height:auto;min-height:0;display:flex;flex-direction:column;}
+html body[data-page] .shaneryn-public-site #ways-to-work .v119-journey-card h3{font-size:36px!important;}
+html body[data-page] .shaneryn-public-site #ways-to-work .v119-journey-card>p:not(.v119-eyebrow),html body[data-page] .shaneryn-public-site #ways-to-work .v119-journey-card li strong,html body[data-page] .shaneryn-public-site #ways-to-work .v119-journey-card li strong *{font-family:var(--sans)!important;font-size:var(--sh-sub-size,20px)!important;font-weight:400!important;line-height:1.5!important;}
+html body[data-page] .shaneryn-public-site #ways-to-work .v119-journey-card li>span,html body[data-page] .shaneryn-public-site #ways-to-work .v119-journey-card li>span *{font-family:var(--sans)!important;font-size:var(--sh-copy-size,18px)!important;font-weight:300!important;line-height:1.65!important;color:inherit!important;}
+html body[data-page] .shaneryn-public-site #ways-to-work .v119-journey-card li{padding:16px 0 16px 36px;}
+html body[data-page] .shaneryn-public-site #ways-to-work .v119-journey-card li::before{font-family:var(--sans);font-size:var(--sh-label-size,14px);font-weight:400;top:20px;}
+html body[data-page] .shaneryn-public-site #ways-to-work .v119-journey-card>a{margin-top:auto;align-self:flex-start;font-size:14px!important;white-space:normal;}
+@media(max-width:767px){html body[data-page] .shaneryn-public-site #ways-to-work .v119-journey-card h3{font-size:30px!important;}}
+html body[data-page="styling-services"] .shaneryn-public-site .sh1210-service-grid{margin-top:22px;}
+html body[data-page="styling-services"] .shaneryn-public-site .v63-service-photo,html body[data-page="styling-services"] .shaneryn-public-site .v63-service-photo img{border:0;box-shadow:none;}
+@media(max-width:760px){html body[data-page="appointment"] .shaneryn-public-site main.v119-standalone>.v119-page-intro.sh1210-selected-service{min-height:clamp(230px,40svh,360px)!important;}}
+
+body[data-page="styling-services"] #book-appointment{scroll-margin-top:110px;}
+.sh1210-active-service .v63-service-link{text-decoration:underline;}
+@media(max-width:760px){body[data-page="styling-services"] #book-appointment{scroll-margin-top:90px;}}
+
+html body[data-page] .shaneryn-public-site .v63-service-body p,html body[data-page] .shaneryn-public-site .v63-service-body p *{font-family:var(--sans)!important;font-size:var(--sh-copy-size,18px)!important;font-weight:300!important;line-height:1.65!important;letter-spacing:normal!important;}
+html body[data-page="styling-services"] .shaneryn-public-site .v63-service-card:not(:has(.v63-service-photo)){display:flex;}
+
+/* Shared grid uses the same .wrap dimensions as Bespoke, not .v119-wrap. */
+body[data-page="styling-services"] .v119-services-page > .v63-service-grid {margin-inline:auto;}
+
+/* Preserve the existing text/form composition without a reserved image block. */
+body[data-page="styling-services"] #book-appointment .v67-book-editorial{align-self:start;}
+
+/* V1.20.12: the shared grid owns one width-constrained wrapper on both pages. */
+.shaneryn-public-site .sh1212-service-frame .v63-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,2vw,30px);width:100%;margin-inline:0;}
+@media(max-width:1020px){.shaneryn-public-site .sh1212-service-frame .v63-service-grid{gap:14px;}}
+@media(max-width:760px){.shaneryn-public-site .sh1212-service-frame .v63-service-grid{grid-template-columns:minmax(0,1fr);gap:20px;}}
+html body[data-page] .shaneryn-public-site #book-appointment .v67-book-editorial h2{font-family:var(--serif)!important;font-size:clamp(38px,4vw,48px)!important;font-weight:500!important;line-height:1.12!important;letter-spacing:-.015em!important;}
+@media(max-width:767px){html body[data-page] .shaneryn-public-site #book-appointment .v67-book-editorial h2{font-size:clamp(28px,7.5vw,34px)!important;}}

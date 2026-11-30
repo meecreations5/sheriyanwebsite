@@ -1,0 +1,13 @@
+{
+  "scope": "Static template interactions with actual client scripts; no live Firebase",
+  "passed": [
+    "Color Analysis service selection",
+    "Personal Styling service selection",
+    "Occasion Styling service selection",
+    "Measurement guide opens, closes and retains entered value",
+    "Gallery start shows purchase panel and hides navigation",
+    "Gallery end restores navigation and footer",
+    "Reverse scroll restores purchase panel",
+    "Desktop restores original gallery layout"
+  ]
+}

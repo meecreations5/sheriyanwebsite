@@ -1,14 +1,18 @@
 'use client';
-import {useEffect} from 'react';
+import {useEffect,useLayoutEffect} from 'react';
 import {recordEvent} from '@/lib/analytics-client';
 import {getYoutubeVideoId} from '@/lib/video-url';
 const SKIP=new Set(['look-data.js','look-gallery-data.js','site-config.js','contact-config.js','new-drop.js']);
 export default function LegacyScripts({scripts,products,settings,collections,curatedCollections=[],page,activeProductId,activeClothingCategoryId=null}){
+ useLayoutEffect(()=>{
+  const bodyPage=page.bodyAttrs?.['data-page']||page.slug;
+  document.body.dataset.page=bodyPage;
+  document.body.classList.add(...String(page.bodyAttrs?.class||'theme-white').split(/\s+/).filter(Boolean));
+  return()=>{if(document.body.dataset.page===bodyPage)delete document.body.dataset.page;};
+ },[page.slug,page.bodyAttrs]);
  useEffect(()=>{
   let cancelled=false;const loaded=[];const legacyRoot=document.querySelector('.shaneryn-public-site');
   // Match the V6.9 browser data structures, without exposing Firestore credentials.
-  document.body.dataset.page=page.bodyAttrs?.['data-page']||page.slug;
-  document.body.classList.add(...String(page.bodyAttrs?.class||'theme-white').split(/\s+/).filter(Boolean));
   window.SHANERYN_LOOKS=products.filter(p=>p.visible!==false).map(p=>({...p,cat:p.cat==='Gowns'?'Statement Outfits':p.cat}));
   window.SHANERYN_CURATED_COLLECTIONS=curatedCollections.filter(c=>c.visible!==false).map(c=>({id:c.id,name:c.name}));
   window.SHANERYN_ACTIVE_LOOK_ID=activeProductId||null;
@@ -26,8 +30,8 @@ export default function LegacyScripts({scripts,products,settings,collections,cur
   window.SHANERYN_CONTACT={email:settings.contact?.email||'',whatsapp:settings.contact?.whatsapp||''};
   const files=[...new Set((scripts||[]).filter(src=>src&&!SKIP.has(src)))];
   if(page.slug==='bespoke'&&!files.includes('contact-v67.js'))files.push('contact-v67.js');
-  files.push('cms-public-forms.js','cms-preview.js','shaneryn-final-v119.js','shaneryn-feedback-v1195.js','shaneryn-mobile-v120.js','shaneryn-mobile-v1202.js','shaneryn-mobile-v1203.js');
-  async function run(){for(const src of files){if(cancelled)break;await new Promise(resolve=>{const el=document.createElement('script');el.src='/'+src+(src==='shaneryn-mobile-v1203.js'?'?v=1207':'');el.dataset.cmsLegacy='true';el.async=false;el.onload=resolve;el.onerror=()=>{console.warn('Legacy script failed:',src);resolve()};document.body.appendChild(el);loaded.push(el)})}}
+  files.push('cms-public-forms.js','cms-preview.js','shaneryn-final-v119.js','shaneryn-feedback-v1195.js','shaneryn-mobile-v120.js','shaneryn-mobile-v1202.js','shaneryn-mobile-v1203.js','shaneryn-service-v1210.js');
+  async function run(){for(const src of files){if(cancelled)break;await new Promise(resolve=>{const el=document.createElement('script');el.src='/'+src+'?v=1212';el.dataset.cmsLegacy='true';el.async=false;el.onload=resolve;el.onerror=()=>{console.warn('Legacy script failed:',src);resolve()};document.body.appendChild(el);loaded.push(el)})}}
   run();
   const cmsPreview = new URLSearchParams(location.search).has('cmsPreview');
   if(!cmsPreview)recordEvent('page_view',{page_title:page.title,page_location:location.href});
@@ -38,6 +42,6 @@ export default function LegacyScripts({scripts,products,settings,collections,cur
   document.addEventListener('shaneryn:request-sent',onRequest);
   document.addEventListener('click',onProduct);
   return()=>{cancelled=true;legacyRoot?.dispatchEvent(new Event('shaneryn:legacy-cleanup'));window.removeEventListener('shaneryn:consent-updated',onConsentChange);loaded.forEach(el=>el.remove());document.removeEventListener('shaneryn:request-sent',onRequest);document.removeEventListener('click',onProduct)};
- },[scripts,products,settings,collections,curatedCollections=[],page,activeProductId,activeClothingCategoryId]);
+ },[scripts,products,settings,collections,curatedCollections,page,activeProductId,activeClothingCategoryId]);
  return null;
 }

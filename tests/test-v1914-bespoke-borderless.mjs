@@ -1,3 +1,4 @@
+import {publicPageStyles} from '../lib/page-presentation.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,11 +11,9 @@ const page=read('components/LegacyPage.jsx');
 const seed=JSON.parse(read('data/seed/pages/bespoke.json'));
 
 // The page must load the override after the CMS's other stylesheet links.
-const cssLink='{slug===\'bespoke\'&&<link rel="stylesheet" href="/shaneryn-v1914-bespoke-borderless.css"/>}';
-assert.ok(page.includes(cssLink),'Bespoke route links scoped override');
-assert.ok(page.indexOf('href="/cms-bridges.css"') < page.indexOf(cssLink),'Override loads after CMS styles');
-assert.ok(!page.includes('slug===\'index\'&&<link rel="stylesheet" href="/shaneryn-v1914-bespoke-borderless.css"/>}'), 'Homepage unaffected');
-
+const cssLink='shaneryn-v1914-bespoke-borderless.css';
+const order=publicPageStyles(seed,'bespoke');
+assert.ok(order.includes(cssLink));assert.ok(order.indexOf('cms-bridges.css')<order.indexOf(cssLink));assert.ok(!publicPageStyles({styles:[]},'index').includes(cssLink));
 // The CSS is limited to the two actual editorial photographs. The seal, Past Work,
 // service cards, and section layout remain untouched.
 const selector='.shaneryn-public-site[data-cms-page="bespoke"] .v63-bespoke-intro .bespoke-visual > img';

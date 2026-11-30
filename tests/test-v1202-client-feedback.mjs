@@ -10,5 +10,5 @@ assert.match(admin,/Desktop measurement chart/);assert.match(admin,/Mobile measu
 assert.match(render,/<picture><source media="\(max-width: 767px\)"/);assert.match(render,/patchResponsiveMeasurementGuide\(\$,page,settings\);/);assert.match(render,/\$\('#ld-measure-panel'\).prepend/);
 assert.match(css,/ld-gallery-grid\{display:grid!important;grid-template-columns:minmax\(0,1fr\)/);assert.match(css,/writing-mode:vertical-rl/);assert.match(css,/sh1202-gallery-active/);
 assert.match(js,/dialog.showModal\(\)/);assert.match(js,/source.currentSrc/);assert.match(js,/trigger\?\.focus/);
-assert.match(read('components/LegacyPage.jsx'),/shaneryn-mobile-v1202.css/);assert.match(read('components/LegacyScripts.jsx'),/shaneryn-mobile-v1202.js/);
+assert.match(read('lib/page-presentation.mjs'),/shaneryn-mobile-v1202.css/);assert.match(read('components/LegacyScripts.jsx'),/shaneryn-mobile-v1202.js/);
 console.log('PASS V1.20.2 source checks: responsive chart assets, CMS persistence wiring, mobile gallery, founder, guide viewer and integration');

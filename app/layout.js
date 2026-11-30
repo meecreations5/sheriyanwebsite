@@ -1,3 +1,4 @@
+import {headers} from 'next/headers';
 import {Cormorant_Garamond, Lato} from 'next/font/google';
 import Script from 'next/script';
 import CookieConsent from '@/components/CookieConsent';
@@ -15,6 +16,7 @@ export const metadata = {
   appleWebApp:{capable:true,title:'SHANERYN',statusBarStyle:'black-translucent'},
 };
 export const viewport={width:'device-width',initialScale:1,viewportFit:'cover',themeColor:'#19141d'};
-export default function RootLayout({children}) {
-  return <html lang="en" data-color-mode="inverse" className={`${headingFont.variable} ${bodyFont.variable}`}><head><base href="/"/><link rel="stylesheet" href="/shaneryn-pwa-privacy-v1198.css"/></head><body className="theme-white">{children}<CookieConsent/><PWAClient/><Script src="/cms-menu-controller.js" strategy="beforeInteractive" /></body></html>;
+export default async function RootLayout({children}) {
+  const bodyPage=(await headers()).get('x-shaneryn-body-page')||undefined;
+  return <html lang="en" data-color-mode="inverse" className={`${headingFont.variable} ${bodyFont.variable}`}><head><base href="/"/><link rel="stylesheet" href="/shaneryn-pwa-privacy-v1198.css"/></head><body className="theme-white" data-page={bodyPage} suppressHydrationWarning>{children}<CookieConsent/><PWAClient/><Script src="/cms-menu-controller.js" strategy="beforeInteractive" /></body></html>;
 }

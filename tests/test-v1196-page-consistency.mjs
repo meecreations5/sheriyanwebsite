@@ -29,8 +29,8 @@ assert.ok(!styling.bodyHtml.includes('data-v119-service="Bespoke"'));
 assert.ok(!styling.bodyHtml.includes('v1194-service-grid'));
 assert.ok(styling.bodyHtml.includes('id="book-appointment"'));
 assert.ok(publicScript.includes('setService(button.dataset.v119Service)'));
-assert.ok(server.includes("pageSeed('styling-services').bodyHtml"),'older published CMS pages restore the original selector layout');
-assert.ok(server.includes("live.html(original.html())"),'do not duplicate cards');
+assert.ok(server.includes("prepareSharedServiceCards"),'older published CMS pages restore the original selector layout');
+assert.ok(server.includes("wrap.after(frame)"),'do not duplicate cards');
 assert.ok(css.includes('grid-template-columns:repeat(3,minmax(0,1fr))'));
 // Contact-like appointment left image + right request, with all original
 // appointment fields and CMS image field intact.
@@ -54,7 +54,7 @@ assert.ok(!server.includes('append(`<a class="v119-whatsapp"'));
 assert.ok(!server.includes('append(`<a class="v119-whatsapp-contact"'));
 assert.ok(css.includes('body[data-page="contact-page"] .v67-contact-social .v66-social-icon'));
 // No disruption to forms, private customer reference uploads or CMS login.
-assert.ok(read('components/LegacyPage.jsx').includes('shaneryn-v1196-page-consistency.css'));
+assert.ok(read('lib/page-presentation.mjs').includes('shaneryn-v1196-page-consistency.css'));
 assert.ok(read('components/LegacyScripts.jsx').includes('shaneryn-feedback-v1195.js'));
 assert.ok(read('app/api/requests/route.js').includes('referenceImage'));
 assert.ok(read('lib/cms-admin-server.js').includes('cms_users'));

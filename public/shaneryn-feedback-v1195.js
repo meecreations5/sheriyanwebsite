@@ -21,7 +21,7 @@
   const sync=()=>{
    const service=form.querySelector('[name="service"],#contact-interest')?.value||'';
    const url=new URLSearchParams(location.search);
-   const requested=/bespoke/i.test(service)||/bespoke/i.test(url.get('interest')||'')||/bespoke/i.test(location.pathname)||/bespoke/i.test(url.get('service')||'');
+   const requested=/bespoke/i.test(service)||/bespoke/i.test(url.get('interest')||'')||/bespoke/i.test(location.pathname)||(!form.querySelector('[name=service]')&&/bespoke/i.test(url.get('service')||''));
    phone.required=requested;
    phone.placeholder=requested?'Required for Bespoke':'Optional';
   };

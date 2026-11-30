@@ -12,5 +12,5 @@ assert.match(css,/padding:10px var\(--sh-field-padding\)!important/);
 assert.match(css,/:not\(\.cms-honeypot\)/);
 assert.match(read('public/mobile-v5.css'),/min-height:48px!important;padding:12px 14px!important/);
 assert.match(read('lib/render-page.js'),/data-sh-section-label/);
-assert.match(read('components/LegacyPage.jsx'),/shaneryn-forms-labels-v1208\.css\?v=1208/);
+assert.match(read('lib/page-presentation.mjs'),/shaneryn-forms-labels-v1208\.css/);
 console.log('PASS V1.20.8 semantic labels, nested CMS typography, customer form spacing, cache version');

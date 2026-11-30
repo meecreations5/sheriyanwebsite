@@ -44,7 +44,7 @@ product.price='₹17,000';
 assert.match(eCtx.card(product,true),/class="ep-card-price">₹17,000<\/p>/);
 assert.doesNotMatch(eCtx.card(product,false),/class="ep-card-price"/);
 assert.match(editorial,/group\.map\(p=>card\(p,true\)\)/);
-assert.ok(page.includes("['collections','collection'].includes(slug)"),'Both catalogue routes include style override');
+assert.ok(read('lib/page-presentation.mjs').includes("['collections','collection'].includes(slug)"),'Both catalogue routes include style override');
 assert.match(css,/catalogue-price/);
 assert.match(css,/ep-card-price/);
 assert.match(data,/const baseline=seedProducts\(\)/);

@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {stylingServices,stylingServiceMedia} from '../lib/styling-service-media.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const page=JSON.parse(read('data/seed/pages/styling-services.json'));
+assert.equal(stylingServices.length,3);
+for(const [slug,name,asset] of stylingServices){
+ const m=stylingServiceMedia({},slug,name,asset);
+ assert.equal(m.visible,true);assert.equal(m.photoVisible,true);
+ assert.equal(m.source,'/assets/brand/'+asset);assert.equal(m.alt,name);
+ assert.ok(existsSync(new URL('../public'+m.source,import.meta.url)));
+ assert.ok(page.fields.some(f=>f.id===m.prefix+'-image'&&f.kind==='src'));
+ assert.ok(page.fields.some(f=>f.id===m.prefix+'-visible'&&f.kind==='visibility'));
+ assert.ok(page.fields.some(f=>f.id===m.prefix+'-alt'&&f.kind==='alt'));
+ assert.ok(page.bodyHtml.includes(`data-cms-src="${m.prefix}-image"`));
+ const custom=stylingServiceMedia({[m.prefix+'-image']:{value:'https://example.test/photo.webp'},[m.prefix+'-alt']:{value:'Custom'}},slug,name,asset);
+ assert.equal(custom.source,'https://example.test/photo.webp');assert.equal(custom.alt,'Custom');
+ assert.equal(stylingServiceMedia({[m.prefix+'-image']:{value:''}},slug,name,asset).source,m.fallback);
+ assert.equal(stylingServiceMedia({[m.prefix+'-image']:{value:'javascript:bad'}},slug,name,asset).source,m.fallback);
+ assert.equal(stylingServiceMedia({[m.prefix+'-visible']:{value:false}},slug,name,asset).visible,false);
+ assert.equal(stylingServiceMedia({[m.prefix+'-visible']:{visible:false}},slug,name,asset).visible,false);
+ assert.equal(stylingServiceMedia({[m.prefix+'-image']:{visible:false}},slug,name,asset).photoVisible,false);
+}
+const render=read('lib/render-page.js');const server=read('lib/final-feedback-v119.mjs');
+assert.match(server,/prepareSharedServiceCards/);
+assert.match(server,/data-service-fallback/);
+assert.match(render,/patchFields\(source,bespokeServicePage\)/);
+assert.match(render,/f00212.*f00215/);
+assert.match(render,/\.cv3-unit-row,\.cv3-measurement \.v119-inches-rule span/);
+assert.match(render,/\$\('#cv3-unit-hint'\)\.empty\(\)/);
+assert.match(server,/Measurements in INCHES \(in\)/);
+assert.match(read('public/shaneryn-final-v119.js'),/data-service-fallback/);
+assert.match(read('public/shaneryn-mobile-v1203.css'),/padding:0;border:0;z-index:2/);
+assert.match(read('public/shaneryn-mobile-v120.css'),/width:min\(340px,80vw\)/);
+assert.match(read('public/shaneryn-forms-labels-v1208.css'),/#mobile-menu > :is\(a,button\)\{font-family:var\(--sh-heading-font/);
+console.log('PASS V1.20.9: original service images, CMS overrides and visibility, safe defaults, appointment and measurement presentation, mobile menu and founder/footer rules');

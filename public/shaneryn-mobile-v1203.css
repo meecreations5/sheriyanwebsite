@@ -5,7 +5,7 @@
  body[data-page="home"] .founder-v55 .sh1203-founder-ready>.founder-v55-visual{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;max-width:1px!important;overflow:hidden!important;clip-path:inset(50%);margin:0!important}
  .sh1203-founder-cover{display:block;position:relative;width:100%;aspect-ratio:320/440;isolation:isolate;overflow:hidden;container-type:inline-size}
  .sh1203-founder-type{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;fill:currentColor;font-family:var(--serif);font-weight:400;color:inherit}
- .sh1203-founder-portrait{position:absolute;top:21%;left:42%;width:54%;height:46%;margin:0;box-sizing:border-box;padding:3px;border:1px solid currentColor;z-index:2}
+ .sh1203-founder-portrait{position:absolute;top:21%;left:42%;width:54%;height:46%;margin:0;box-sizing:border-box;padding:0;border:0;z-index:2}
  .sh1203-founder-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center 45%;filter:none}
  .sh1203-founder-signature{position:absolute;left:47%;top:64%;width:49%;height:auto;z-index:3;pointer-events:none}
  .sh1203-founder-caption{display:none!important}

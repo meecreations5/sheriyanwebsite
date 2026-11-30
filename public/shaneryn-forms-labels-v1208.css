@@ -21,3 +21,12 @@ html body[data-page] .shaneryn-public-site :is(#ep-contact-form,#v67-appointment
 html body[data-page] .shaneryn-public-site :is(#ep-contact-form,#v67-appointment-form) :is(.v67-book-grid,.ep-contact-grid) {row-gap:var(--sh-field-gap)!important}
 html body[data-page] .shaneryn-public-site :is(#ep-contact-form,#v67-appointment-form,#inquiry-form,#cv3-measure-form) > label:not(:has(input[type=checkbox],input[type=radio])) {margin-bottom:8px}
 html body[data-page] .shaneryn-public-site :is(#ep-contact-form,#v67-appointment-form,#inquiry-form,#cv3-measure-form,form) input[type=file] {max-width:100%;box-sizing:border-box;padding:12px var(--sh-field-padding)!important;font-family:var(--sans)!important;font-size:14px!important;min-height:var(--sh-field-height)!important}
+
+/* V1.20.9: the menu is editorial typography, not a utility control. */
+@media(max-width:767px){
+ html body[data-page] .shaneryn-public-site #mobile-menu > :is(a,button){font-family:var(--sh-heading-font,'Cormorant Garamond',Georgia),serif!important;font-size:clamp(24px,6.5vw,26px)!important;font-weight:500!important;line-height:1.15!important;}
+ html body[data-page] .shaneryn-public-site #mobile-menu > :is(a,button) small{font-family:var(--sans)!important;font-size:10px!important;font-weight:400!important;}
+}
+html body[data-page] .shaneryn-public-site .v119-journey-card li>strong{font-family:var(--sans)!important;font-weight:400!important;font-size:var(--sh-sub-size,20px)!important;line-height:1.5!important;}
+html body[data-page] .shaneryn-public-site .v119-service-editorial a{font-family:var(--sans)!important;font-weight:400!important;font-size:14px!important;line-height:1.5!important;}
+html body[data-page] .shaneryn-public-site #cv3-unit-hint:empty{display:none;}

@@ -7,8 +7,7 @@ body[data-page="bespoke-page"] #services.v63-services{display:block;scroll-margi
 body[data-page="bespoke-page"] #services .v63-service-card img{border:0;box-shadow:none;}
 body[data-page="bespoke-page"] #services .v63-service-photo{border:0;box-shadow:none;}
 
-/* Styling Services: the previous three service-selection boxes and their
-   separate text/appointment descriptions, without the Bespoke fourth box. */
+/* Styling Services: three photo-led selection boxes and existing appointment descriptions. */
 body[data-page="styling-services"] .v119-service-options{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
 }
@@ -150,3 +149,9 @@ body[data-page="contact-page"] .v67-contact-social .v66-social-icon svg{
 body[data-page="contact-page"] .v67-contact-social a.v66-social-icon:hover{
   background:#382531;border-color:#d586b2;color:#fff;
 }
+
+/* V1.20.9: restore original photographs inside service selectors without changing the booking flow. */
+body[data-page="styling-services"] .v119-service-option{gap:12px;justify-content:flex-start;overflow:hidden;padding:14px;}
+body[data-page="styling-services"] .v119-service-option .sh1209-service-image{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:auto;object-fit:contain;flex:none;border:0;box-shadow:none;}
+body[data-page="styling-services"] .v119-service-editorial p,
+body[data-page="styling-services"] .v119-service-context{font-size:var(--sh-copy-size,18px);line-height:1.65;color:#e1d4db;}

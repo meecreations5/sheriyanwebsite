@@ -1,0 +1,679 @@
+{
+  "method": "Static seed DOM, exact CSS cascade, mirrored changed shared-grid server markup; no Next.js build or live CMS",
+  "cases": 96,
+  "failures": [],
+  "checks": [
+    {
+      "width": 320,
+      "page": "accessories",
+      "errors": [],
+      "scrollWidth": 320,
+      "grid": null
+    },
+    {
+      "width": 390,
+      "page": "accessories",
+      "errors": [],
+      "scrollWidth": 390,
+      "grid": null
+    },
+    {
+      "width": 430,
+      "page": "accessories",
+      "errors": [],
+      "scrollWidth": 430,
+      "grid": null
+    },
+    {
+      "width": 768,
+      "page": "accessories",
+      "errors": [],
+      "scrollWidth": 768,
+      "grid": null
+    },
+    {
+      "width": 1024,
+      "page": "accessories",
+      "errors": [],
+      "scrollWidth": 1024,
+      "grid": null
+    },
+    {
+      "width": 1366,
+      "page": "accessories",
+      "errors": [],
+      "scrollWidth": 1366,
+      "grid": null
+    },
+    {
+      "width": 1440,
+      "page": "accessories",
+      "errors": [],
+      "scrollWidth": 1440,
+      "grid": null
+    },
+    {
+      "width": 1920,
+      "page": "accessories",
+      "errors": [],
+      "scrollWidth": 1920,
+      "grid": null
+    },
+    {
+      "width": 320,
+      "page": "appointment",
+      "errors": [],
+      "scrollWidth": 320,
+      "grid": null
+    },
+    {
+      "width": 390,
+      "page": "appointment",
+      "errors": [],
+      "scrollWidth": 390,
+      "grid": null
+    },
+    {
+      "width": 430,
+      "page": "appointment",
+      "errors": [],
+      "scrollWidth": 430,
+      "grid": null
+    },
+    {
+      "width": 768,
+      "page": "appointment",
+      "errors": [],
+      "scrollWidth": 768,
+      "grid": null
+    },
+    {
+      "width": 1024,
+      "page": "appointment",
+      "errors": [],
+      "scrollWidth": 1024,
+      "grid": null
+    },
+    {
+      "width": 1366,
+      "page": "appointment",
+      "errors": [],
+      "scrollWidth": 1366,
+      "grid": null
+    },
+    {
+      "width": 1440,
+      "page": "appointment",
+      "errors": [],
+      "scrollWidth": 1440,
+      "grid": null
+    },
+    {
+      "width": 1920,
+      "page": "appointment",
+      "errors": [],
+      "scrollWidth": 1920,
+      "grid": null
+    },
+    {
+      "width": 320,
+      "page": "bespoke",
+      "errors": [],
+      "scrollWidth": 320,
+      "grid": "280px"
+    },
+    {
+      "width": 390,
+      "page": "bespoke",
+      "errors": [],
+      "scrollWidth": 390,
+      "grid": "350px"
+    },
+    {
+      "width": 430,
+      "page": "bespoke",
+      "errors": [],
+      "scrollWidth": 430,
+      "grid": "390px"
+    },
+    {
+      "width": 768,
+      "page": "bespoke",
+      "errors": [],
+      "scrollWidth": 768,
+      "grid": "226.656px 226.672px 226.672px"
+    },
+    {
+      "width": 1024,
+      "page": "bespoke",
+      "errors": [],
+      "scrollWidth": 1024,
+      "grid": "307.688px 307.688px 307.688px"
+    },
+    {
+      "width": 1366,
+      "page": "bespoke",
+      "errors": [],
+      "scrollWidth": 1366,
+      "grid": "399.781px 399.797px 399.781px"
+    },
+    {
+      "width": 1440,
+      "page": "bespoke",
+      "errors": [],
+      "scrollWidth": 1440,
+      "grid": "423.469px 423.469px 423.469px"
+    },
+    {
+      "width": 1920,
+      "page": "bespoke",
+      "errors": [],
+      "scrollWidth": 1920,
+      "grid": "460px 460px 460px"
+    },
+    {
+      "width": 320,
+      "page": "collection",
+      "errors": [],
+      "scrollWidth": 320,
+      "grid": null
+    },
+    {
+      "width": 390,
+      "page": "collection",
+      "errors": [],
+      "scrollWidth": 390,
+      "grid": null
+    },
+    {
+      "width": 430,
+      "page": "collection",
+      "errors": [],
+      "scrollWidth": 430,
+      "grid": null
+    },
+    {
+      "width": 768,
+      "page": "collection",
+      "errors": [],
+      "scrollWidth": 768,
+      "grid": null
+    },
+    {
+      "width": 1024,
+      "page": "collection",
+      "errors": [],
+      "scrollWidth": 1024,
+      "grid": null
+    },
+    {
+      "width": 1366,
+      "page": "collection",
+      "errors": [],
+      "scrollWidth": 1366,
+      "grid": null
+    },
+    {
+      "width": 1440,
+      "page": "collection",
+      "errors": [],
+      "scrollWidth": 1440,
+      "grid": null
+    },
+    {
+      "width": 1920,
+      "page": "collection",
+      "errors": [],
+      "scrollWidth": 1920,
+      "grid": null
+    },
+    {
+      "width": 320,
+      "page": "collections",
+      "errors": [],
+      "scrollWidth": 320,
+      "grid": null
+    },
+    {
+      "width": 390,
+      "page": "collections",
+      "errors": [],
+      "scrollWidth": 390,
+      "grid": null
+    },
+    {
+      "width": 430,
+      "page": "collections",
+      "errors": [],
+      "scrollWidth": 430,
+      "grid": null
+    },
+    {
+      "width": 768,
+      "page": "collections",
+      "errors": [],
+      "scrollWidth": 768,
+      "grid": null
+    },
+    {
+      "width": 1024,
+      "page": "collections",
+      "errors": [],
+      "scrollWidth": 1024,
+      "grid": null
+    },
+    {
+      "width": 1366,
+      "page": "collections",
+      "errors": [],
+      "scrollWidth": 1366,
+      "grid": null
+    },
+    {
+      "width": 1440,
+      "page": "collections",
+      "errors": [],
+      "scrollWidth": 1440,
+      "grid": null
+    },
+    {
+      "width": 1920,
+      "page": "collections",
+      "errors": [],
+      "scrollWidth": 1920,
+      "grid": null
+    },
+    {
+      "width": 320,
+      "page": "contact",
+      "errors": [],
+      "scrollWidth": 320,
+      "grid": null
+    },
+    {
+      "width": 390,
+      "page": "contact",
+      "errors": [],
+      "scrollWidth": 390,
+      "grid": null
+    },
+    {
+      "width": 430,
+      "page": "contact",
+      "errors": [],
+      "scrollWidth": 430,
+      "grid": null
+    },
+    {
+      "width": 768,
+      "page": "contact",
+      "errors": [],
+      "scrollWidth": 768,
+      "grid": null
+    },
+    {
+      "width": 1024,
+      "page": "contact",
+      "errors": [],
+      "scrollWidth": 1024,
+      "grid": null
+    },
+    {
+      "width": 1366,
+      "page": "contact",
+      "errors": [],
+      "scrollWidth": 1366,
+      "grid": null
+    },
+    {
+      "width": 1440,
+      "page": "contact",
+      "errors": [],
+      "scrollWidth": 1440,
+      "grid": null
+    },
+    {
+      "width": 1920,
+      "page": "contact",
+      "errors": [],
+      "scrollWidth": 1920,
+      "grid": null
+    },
+    {
+      "width": 320,
+      "page": "film",
+      "errors": [],
+      "scrollWidth": 320,
+      "grid": null
+    },
+    {
+      "width": 390,
+      "page": "film",
+      "errors": [],
+      "scrollWidth": 390,
+      "grid": null
+    },
+    {
+      "width": 430,
+      "page": "film",
+      "errors": [],
+      "scrollWidth": 430,
+      "grid": null
+    },
+    {
+      "width": 768,
+      "page": "film",
+      "errors": [],
+      "scrollWidth": 768,
+      "grid": null
+    },
+    {
+      "width": 1024,
+      "page": "film",
+      "errors": [],
+      "scrollWidth": 1024,
+      "grid": null
+    },
+    {
+      "width": 1366,
+      "page": "film",
+      "errors": [],
+      "scrollWidth": 1366,
+      "grid": null
+    },
+    {
+      "width": 1440,
+      "page": "film",
+      "errors": [],
+      "scrollWidth": 1440,
+      "grid": null
+    },
+    {
+      "width": 1920,
+      "page": "film",
+      "errors": [],
+      "scrollWidth": 1920,
+      "grid": null
+    },
+    {
+      "width": 320,
+      "page": "index",
+      "errors": [],
+      "scrollWidth": 320,
+      "grid": null
+    },
+    {
+      "width": 390,
+      "page": "index",
+      "errors": [],
+      "scrollWidth": 390,
+      "grid": null
+    },
+    {
+      "width": 430,
+      "page": "index",
+      "errors": [],
+      "scrollWidth": 430,
+      "grid": null
+    },
+    {
+      "width": 768,
+      "page": "index",
+      "errors": [],
+      "scrollWidth": 768,
+      "grid": null
+    },
+    {
+      "width": 1024,
+      "page": "index",
+      "errors": [],
+      "scrollWidth": 1024,
+      "grid": null
+    },
+    {
+      "width": 1366,
+      "page": "index",
+      "errors": [],
+      "scrollWidth": 1366,
+      "grid": null
+    },
+    {
+      "width": 1440,
+      "page": "index",
+      "errors": [],
+      "scrollWidth": 1440,
+      "grid": null
+    },
+    {
+      "width": 1920,
+      "page": "index",
+      "errors": [],
+      "scrollWidth": 1920,
+      "grid": null
+    },
+    {
+      "width": 320,
+      "page": "look",
+      "errors": [],
+      "scrollWidth": 320,
+      "grid": null
+    },
+    {
+      "width": 390,
+      "page": "look",
+      "errors": [],
+      "scrollWidth": 390,
+      "grid": null
+    },
+    {
+      "width": 430,
+      "page": "look",
+      "errors": [],
+      "scrollWidth": 430,
+      "grid": null
+    },
+    {
+      "width": 768,
+      "page": "look",
+      "errors": [],
+      "scrollWidth": 768,
+      "grid": null
+    },
+    {
+      "width": 1024,
+      "page": "look",
+      "errors": [],
+      "scrollWidth": 1024,
+      "grid": null
+    },
+    {
+      "width": 1366,
+      "page": "look",
+      "errors": [],
+      "scrollWidth": 1366,
+      "grid": null
+    },
+    {
+      "width": 1440,
+      "page": "look",
+      "errors": [],
+      "scrollWidth": 1440,
+      "grid": null
+    },
+    {
+      "width": 1920,
+      "page": "look",
+      "errors": [],
+      "scrollWidth": 1920,
+      "grid": null
+    },
+    {
+      "width": 320,
+      "page": "story",
+      "errors": [],
+      "scrollWidth": 320,
+      "grid": null
+    },
+    {
+      "width": 390,
+      "page": "story",
+      "errors": [],
+      "scrollWidth": 390,
+      "grid": null
+    },
+    {
+      "width": 430,
+      "page": "story",
+      "errors": [],
+      "scrollWidth": 430,
+      "grid": null
+    },
+    {
+      "width": 768,
+      "page": "story",
+      "errors": [],
+      "scrollWidth": 768,
+      "grid": null
+    },
+    {
+      "width": 1024,
+      "page": "story",
+      "errors": [],
+      "scrollWidth": 1024,
+      "grid": null
+    },
+    {
+      "width": 1366,
+      "page": "story",
+      "errors": [],
+      "scrollWidth": 1366,
+      "grid": null
+    },
+    {
+      "width": 1440,
+      "page": "story",
+      "errors": [],
+      "scrollWidth": 1440,
+      "grid": null
+    },
+    {
+      "width": 1920,
+      "page": "story",
+      "errors": [],
+      "scrollWidth": 1920,
+      "grid": null
+    },
+    {
+      "width": 320,
+      "page": "styling-services",
+      "errors": [],
+      "scrollWidth": 320,
+      "grid": "280px"
+    },
+    {
+      "width": 390,
+      "page": "styling-services",
+      "errors": [],
+      "scrollWidth": 390,
+      "grid": "350px"
+    },
+    {
+      "width": 430,
+      "page": "styling-services",
+      "errors": [],
+      "scrollWidth": 430,
+      "grid": "390px"
+    },
+    {
+      "width": 768,
+      "page": "styling-services",
+      "errors": [],
+      "scrollWidth": 768,
+      "grid": "226.656px 226.672px 226.672px"
+    },
+    {
+      "width": 1024,
+      "page": "styling-services",
+      "errors": [],
+      "scrollWidth": 1024,
+      "grid": "307.688px 307.688px 307.688px"
+    },
+    {
+      "width": 1366,
+      "page": "styling-services",
+      "errors": [],
+      "scrollWidth": 1366,
+      "grid": "399.781px 399.797px 399.781px"
+    },
+    {
+      "width": 1440,
+      "page": "styling-services",
+      "errors": [],
+      "scrollWidth": 1440,
+      "grid": "423.469px 423.469px 423.469px"
+    },
+    {
+      "width": 1920,
+      "page": "styling-services",
+      "errors": [],
+      "scrollWidth": 1920,
+      "grid": "460px 460px 460px"
+    },
+    {
+      "width": 320,
+      "page": "testimonials",
+      "errors": [],
+      "scrollWidth": 320,
+      "grid": null
+    },
+    {
+      "width": 390,
+      "page": "testimonials",
+      "errors": [],
+      "scrollWidth": 390,
+      "grid": null
+    },
+    {
+      "width": 430,
+      "page": "testimonials",
+      "errors": [],
+      "scrollWidth": 430,
+      "grid": null
+    },
+    {
+      "width": 768,
+      "page": "testimonials",
+      "errors": [],
+      "scrollWidth": 768,
+      "grid": null
+    },
+    {
+      "width": 1024,
+      "page": "testimonials",
+      "errors": [],
+      "scrollWidth": 1024,
+      "grid": null
+    },
+    {
+      "width": 1366,
+      "page": "testimonials",
+      "errors": [],
+      "scrollWidth": 1366,
+      "grid": null
+    },
+    {
+      "width": 1440,
+      "page": "testimonials",
+      "errors": [],
+      "scrollWidth": 1440,
+      "grid": null
+    },
+    {
+      "width": 1920,
+      "page": "testimonials",
+      "errors": [],
+      "scrollWidth": 1920,
+      "grid": null
+    }
+  ]
+}

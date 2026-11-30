@@ -1,0 +1,294 @@
+{
+  "scope": "Static seed template CSS and original asset checks; not production Next.js rendering or actual webfont loading",
+  "results": [
+    {
+      "width": 320,
+      "page": "index",
+      "fail": [],
+      "prose": 5,
+      "labels": 1,
+      "inputs": 0
+    },
+    {
+      "width": 320,
+      "page": "collections",
+      "fail": [],
+      "prose": 0,
+      "labels": 1,
+      "inputs": 0
+    },
+    {
+      "width": 320,
+      "page": "collection",
+      "fail": [],
+      "prose": 0,
+      "labels": 1,
+      "inputs": 0
+    },
+    {
+      "width": 320,
+      "page": "look",
+      "fail": [],
+      "prose": 1,
+      "labels": 0,
+      "inputs": 0
+    },
+    {
+      "width": 320,
+      "page": "bespoke",
+      "fail": [],
+      "prose": 3,
+      "labels": 0,
+      "inputs": 9
+    },
+    {
+      "width": 320,
+      "page": "styling-services",
+      "fail": [],
+      "prose": 5,
+      "labels": 0,
+      "inputs": 11
+    },
+    {
+      "width": 320,
+      "page": "story",
+      "fail": [],
+      "prose": 12,
+      "labels": 0,
+      "inputs": 0
+    },
+    {
+      "width": 320,
+      "page": "contact",
+      "fail": [],
+      "prose": 0,
+      "labels": 0,
+      "inputs": 7
+    },
+    {
+      "width": 320,
+      "page": "appointment",
+      "fail": [],
+      "prose": 1,
+      "labels": 0,
+      "inputs": 11
+    },
+    {
+      "width": 320,
+      "page": "accessories",
+      "fail": [],
+      "prose": 1,
+      "labels": 0,
+      "inputs": 0
+    },
+    {
+      "width": 320,
+      "page": "film",
+      "fail": [],
+      "prose": 0,
+      "labels": 0,
+      "inputs": 0
+    },
+    {
+      "width": 320,
+      "page": "testimonials",
+      "fail": [],
+      "prose": 0,
+      "labels": 0,
+      "inputs": 0
+    },
+    {
+      "width": 390,
+      "page": "index",
+      "fail": [],
+      "prose": 5,
+      "labels": 1,
+      "inputs": 0
+    },
+    {
+      "width": 390,
+      "page": "collections",
+      "fail": [],
+      "prose": 0,
+      "labels": 1,
+      "inputs": 0
+    },
+    {
+      "width": 390,
+      "page": "collection",
+      "fail": [],
+      "prose": 0,
+      "labels": 1,
+      "inputs": 0
+    },
+    {
+      "width": 390,
+      "page": "look",
+      "fail": [],
+      "prose": 1,
+      "labels": 0,
+      "inputs": 0
+    },
+    {
+      "width": 390,
+      "page": "bespoke",
+      "fail": [],
+      "prose": 3,
+      "labels": 0,
+      "inputs": 9
+    },
+    {
+      "width": 390,
+      "page": "styling-services",
+      "fail": [],
+      "prose": 5,
+      "labels": 0,
+      "inputs": 11
+    },
+    {
+      "width": 390,
+      "page": "story",
+      "fail": [],
+      "prose": 12,
+      "labels": 0,
+      "inputs": 0
+    },
+    {
+      "width": 390,
+      "page": "contact",
+      "fail": [],
+      "prose": 0,
+      "labels": 0,
+      "inputs": 7
+    },
+    {
+      "width": 390,
+      "page": "appointment",
+      "fail": [],
+      "prose": 1,
+      "labels": 0,
+      "inputs": 11
+    },
+    {
+      "width": 390,
+      "page": "accessories",
+      "fail": [],
+      "prose": 1,
+      "labels": 0,
+      "inputs": 0
+    },
+    {
+      "width": 390,
+      "page": "film",
+      "fail": [],
+      "prose": 0,
+      "labels": 0,
+      "inputs": 0
+    },
+    {
+      "width": 390,
+      "page": "testimonials",
+      "fail": [],
+      "prose": 0,
+      "labels": 0,
+      "inputs": 0
+    },
+    {
+      "width": 1440,
+      "page": "index",
+      "fail": [],
+      "prose": 5,
+      "labels": 1,
+      "inputs": 0
+    },
+    {
+      "width": 1440,
+      "page": "collections",
+      "fail": [],
+      "prose": 0,
+      "labels": 1,
+      "inputs": 0
+    },
+    {
+      "width": 1440,
+      "page": "collection",
+      "fail": [],
+      "prose": 0,
+      "labels": 1,
+      "inputs": 0
+    },
+    {
+      "width": 1440,
+      "page": "look",
+      "fail": [],
+      "prose": 1,
+      "labels": 0,
+      "inputs": 0
+    },
+    {
+      "width": 1440,
+      "page": "bespoke",
+      "fail": [],
+      "prose": 3,
+      "labels": 0,
+      "inputs": 9
+    },
+    {
+      "width": 1440,
+      "page": "styling-services",
+      "fail": [],
+      "prose": 5,
+      "labels": 0,
+      "inputs": 11
+    },
+    {
+      "width": 1440,
+      "page": "story",
+      "fail": [],
+      "prose": 12,
+      "labels": 0,
+      "inputs": 0
+    },
+    {
+      "width": 1440,
+      "page": "contact",
+      "fail": [],
+      "prose": 0,
+      "labels": 0,
+      "inputs": 7
+    },
+    {
+      "width": 1440,
+      "page": "appointment",
+      "fail": [],
+      "prose": 1,
+      "labels": 0,
+      "inputs": 11
+    },
+    {
+      "width": 1440,
+      "page": "accessories",
+      "fail": [],
+      "prose": 1,
+      "labels": 0,
+      "inputs": 0
+    },
+    {
+      "width": 1440,
+      "page": "film",
+      "fail": [],
+      "prose": 0,
+      "labels": 0,
+      "inputs": 0
+    },
+    {
+      "width": 1440,
+      "page": "testimonials",
+      "fail": [],
+      "prose": 0,
+      "labels": 0,
+      "inputs": 0
+    }
+  ],
+  "errors": []
+}

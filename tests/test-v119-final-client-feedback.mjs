@@ -44,5 +44,5 @@ assert.ok(sty.bodyHtml.includes('id="v67-appointment-form"'),'styling has actual
 assert.ok(data.find(x=>x.slug==='appointment').bodyHtml.includes('id="v67-appointment-form"'),'appointment page has actual form');
 assert.ok(data.find(x=>x.slug==='accessories').bodyHtml.includes('v119-accessory-gallery'),'accessory page has dynamic gallery');
 assert.ok(read('components/LegacyScripts.jsx').includes('shaneryn-final-v119.js'),'frontend enhancements run');
-assert.ok(read('lib/render-page.js').includes('applyFinalFeedback($,page,products,settings,curatedCollections,activeProductId)'),'server transforms old CMS markup');
+assert.ok(read('lib/render-page.js').includes('applyFinalFeedback($,page,products,settings,curatedCollections,activeProductId,sharedGrid)'),'server transforms old CMS markup');
 console.log('PASS: Final client feedback source checks — 8 style numbers, 3 new pages, CMS fields, bespoke, services, catalogue, appointments and media.');

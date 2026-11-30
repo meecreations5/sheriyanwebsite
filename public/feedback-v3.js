@@ -77,7 +77,7 @@
        const htmlId='meas-'+(mode+'-'+select.value+'-'+key).replace(/[^a-zA-Z0-9]+/g,'-').toLowerCase();
        return `<label for="${htmlId}">${esc(name)} <span>(in)</span><input id="${htmlId}" name="${esc(key)}" data-measure-key="${esc(key)}" type="number" step="0.1" min="0.1" max="140" inputmode="decimal" placeholder="Optional" value="${esc(value)}"></label>`;
      }).join('')}</div></fieldset>`).join('');
-     const status=$('#cv3-unit-hint');if(status)status.textContent='Enter all measurements in inches (in).';
+     const status=$('#cv3-unit-hint');if(status)status.textContent=document.body?.dataset?.page==='bespoke-page'?'':'Enter all measurements in inches (in).';
    }
    fieldRoot.addEventListener('input',event=>{
      const input=event.target.closest('input[data-measure-key]');if(!input)return;

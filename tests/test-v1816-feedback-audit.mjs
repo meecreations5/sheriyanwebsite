@@ -1,3 +1,4 @@
+import {publicPageStyles} from '../lib/page-presentation.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -75,8 +76,8 @@ for (const text of ['clothes to empower','effortless moments','for fun celebrati
 assert.match(closingCss,/background:\s*#241e26/);
 assert.match(closingCss,/\.ld-interlude-headline,\s*\n\.shaneryn-public-site\[data-cms-page="look"\] \.ld-interlude \.ld-interlude-note\s*\{\s*color:\s*#fff/);
 assert.match(closingCss,/color:\s*#e4a9c9 !important/);
-assert.match(pageComponent,/slug==='look'&&<link rel="stylesheet" href="\/shaneryn-v1816-feedback-audit.css"\/>/);
-assert.ok(pageComponent.indexOf('/cms-bridges.css')<pageComponent.indexOf('/shaneryn-v1816-feedback-audit.css'),'Contrast override must follow legacy styles');
+assert.ok(publicPageStyles({styles:[]},'look').includes('shaneryn-v1816-feedback-audit.css'));
+assert.ok(publicPageStyles({styles:[]},'look').indexOf('cms-bridges.css')<publicPageStyles({styles:[]},'look').indexOf('shaneryn-v1816-feedback-audit.css'));
 // 13 / CMS editable labels and images remain active.
 for (const id of ['f00217','f00227','f00235','f00236','f00238']) assert.ok(look.fields.some(f=>f?.id===id),id+' still editable');
 assert.match(admin,/Save & Publish/);

@@ -1,3 +1,4 @@
+import {publicPageStyles} from '../lib/page-presentation.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const story=JSON.parse(fs.readFileSync('data/seed/pages/story.json','utf8'));
@@ -37,7 +38,7 @@ assert.match(html,/id="founder"/);
 assert.match(html,/founder-photo-full/);
 assert.match(html,/founder-links/);
 assert.equal(story.sections[0].title,'My Story / Designer');
-assert.match(component,/slug==='story'&&<link rel="stylesheet" href="\/shaneryn-my-story-v1192.css"\/>/);
+assert.ok(publicPageStyles({styles:[]},'story').includes('shaneryn-my-story-v1192.css'));
 assert.match(css,/body\[data-page="story-page"\]/);
 assert.match(css,/font-size:14\.5px!important/);
 assert.match(css,/letter-spacing:\.005em!important/);

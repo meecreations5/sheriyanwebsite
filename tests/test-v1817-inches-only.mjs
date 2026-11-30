@@ -71,7 +71,7 @@ const status={textContent:''},summary={textContent:''},copied={textContent:''},c
 const garmentButton={dataset:{measureMode:'garment'},...listeners(),setAttribute(){}};
 const lookButton={dataset:{measureMode:'look'},...listeners(),setAttribute(){}};
 const map={'#measure-select':select,'#cv3-measure-fields':fieldRoot,'#cv3-measure-form':form,'#cv3-measure-review':review,'#cv3-unit-hint':status,'#cv3-measure-summary':summary,'#cv3-measure-status':copied,'#cv3-measure-copy':copy};
-const document={querySelector:q=>map[q]||null,querySelectorAll(q){if(q==='[data-measure-mode]')return [garmentButton,lookButton];return []}};
+const document={body:{dataset:{page:'bespoke-page'}},querySelector:q=>map[q]||null,querySelectorAll(q){if(q==='[data-measure-mode]')return [garmentButton,lookButton];return []}};
 const looks=[{id:'SH-STARLIGHT',title:'Starlight',measurementGroups:{Top:['Shoulder','Chest']}}];
 const context={document,looks,location:{search:''},URLSearchParams,Number,Map,Math,matchMedia:()=>({matches:true})};
 const prelude=`const $=(q,el=document)=>el.querySelector(q),all=(q,el=document)=>[...el.querySelectorAll(q)];
@@ -82,7 +82,7 @@ assert.match(fieldRoot.innerHTML,/Chest <span>\(in\)<\/span>/);
 assert.match(fieldRoot.innerHTML,/Bust <span>\(in\)<\/span>/);
 assert.match(fieldRoot.innerHTML,/max="140"/);
 assert.doesNotMatch(fieldRoot.innerHTML,/centimet|\(cm\)/i);
-assert.equal(status.textContent,'Enter all measurements in inches (in).');
+assert.equal(status.textContent,'','Duplicate default instruction is removed on Bespoke');
 fieldRoot.handlers.input({target:{closest:()=>input}});
 form.handlers.submit({preventDefault(){}});
 assert.equal(review.hidden,false);
