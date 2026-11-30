@@ -25,7 +25,7 @@
   const service=qs('#v67-book-service',appointment),mode=qs('#v67-book-mode',appointment);
   const allowed=['Bespoke','Color Analysis','Personal Styling','Occasion Styling'];
   const setService=value=>{
-   if(!service||(value!==''&&!allowed.includes(value))||![...service.options].some(option=>option.value===value))return;
+   if(!service||(value!==''&&!service.hasAttribute('data-sh-contact-service-aliases')&&!allowed.includes(value))||![...service.options].some(option=>option.value===value))return;
    service.value=value;
    all('[data-v119-service]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.v119Service===value)));
    const studioOnly=/colou?r analysis/i.test(value);
@@ -50,7 +50,7 @@
   }));
   service?.addEventListener('change',()=>setService(service.value));
   const aliases={'color-analysis':'Color Analysis','personal-styling':'Personal Styling','occasion-styling':'Occasion Styling','Personal Style Consultation':'Personal Styling'};
-  const preselected=param.get('service');if(preselected)setService(aliases[preselected]||preselected);
+  const preselected=param.get('service');if(preselected){let contactAliases={};try{contactAliases=JSON.parse(service?.dataset.shContactServiceAliases||'{}')}catch{}const key=preselected.toLowerCase();setService(Object.hasOwn(contactAliases,key)?contactAliases[key]:Object.hasOwn(aliases,preselected)?aliases[preselected]:preselected);}
   if(param.get('mode')==='studio'&&mode){const studio=all('option',mode).find(x=>/studio/i.test(x.textContent));if(studio)mode.value=studio.value||studio.textContent.trim();}
   if(param.get('mode')==='online'&&mode&&!/colou?r analysis/i.test(service?.value||'')){const remote=all('option',mode).find(x=>/online|video/i.test(x.textContent));if(remote)mode.value=remote.value;}
   if(param.get('look')){const ref=appointment.elements.namedItem('lookReference');if(ref)ref.value=param.get('look');}

@@ -53,7 +53,7 @@
  if(form){
   const look=params.get('look');const interest=params.get('interest');
   if(look)$('#contact-look').value=look;
-  if(interest){const sel=$('#contact-interest');const option=[...sel.options].find(o=>o.value===interest);if(option)sel.value=interest;else {let o=document.createElement('option');o.value=interest;o.textContent=interest;sel.appendChild(o);sel.value=interest;}}
+  if(interest){const sel=$('#contact-interest');let aliases={};try{aliases=JSON.parse(sel.dataset.shContactServiceAliases||'{}')}catch{}const value=Object.hasOwn(aliases,interest.toLowerCase())?aliases[interest.toLowerCase()]:interest;const option=[...sel.options].find(o=>o.value.toLowerCase()===value.toLowerCase());if(option)sel.value=option.value;}
   const garmentField=$('#contact-garment');
   const selectedType=params.get('garmentType')||(['Occasion Wear','Bridal Wear (Women)','Bridal Wear (Men)','Formal Corporate Wear'].includes(look)?look:'');
   if(garmentField && selectedType && [...garmentField.options].some(o=>o.value===selectedType))garmentField.value=selectedType;

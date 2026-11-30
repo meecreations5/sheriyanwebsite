@@ -130,3 +130,6 @@ See [shared service cards release notes](UPDATE_V1_20_11_SHARED_SERVICES.md).
 
 ## V1.20.12 UI recovery candidate
 See UPDATE_V1_20_12_UI_RECOVERY.md for scope, testing limits and deployment gate.
+
+## V1.20.13 client feedback
+See UPDATE_V1_20_13_CLIENT_FEEDBACK.md for targeted changes and verification limits.

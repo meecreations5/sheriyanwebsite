@@ -172,28 +172,19 @@
   function initContactIntent(){
     const select=$('#contact-interest');if(!select)return;
     const message=$('#contact-message'),form=$('#ep-contact-form');
-    const labels={look:'A SHANERYN look',bespoke:'Bespoke / Customisation',service:'Styling Enquiry',general:'General Enquiry'};
-    const note=$('#v51-intent-hint');
-    const groupOf=value=>{
-      const lower=String(value).toLowerCase();
-      if(/bespoke|custom/.test(lower))return 'bespoke';
-      if(/styling|analysis|consultation|colour|color/.test(lower))return 'service';
-      if(/general/.test(lower))return 'general';return 'look';
-    };
     const messages={look:'Share the look, preferred fit and your occasion. A garment enquiry is not an online purchase.',bespoke:'Tell us about a new design or changes to an existing look. Feasibility will be confirmed personally.',service:'Tell us which styling service interests you. Session details and fees will be discussed privately.',general:'Share your question. Preparing a draft does not send it to SHANERYN.'};
-    function selectGroup(group,changeValue=false){
-      $$('[data-v51-intent]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v51Intent===group)));
-      if(note)note.textContent=messages[group]||messages.general;
-      if(changeValue){
-        const val=group==='look'?'Look Details':labels[group];
-        let option=Array.from(select.options).find(o=>o.value===val);
-        if(!option){option=document.createElement('option');option.value=val;option.textContent=val;select.add(option);}
-        select.value=val;
-      }
+    function selectGroup(group,scope=form){
+      const buttons=[...scope.querySelectorAll('[data-v51-intent]')];
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v51Intent===group)));
+      const selected=buttons.find(b=>b.dataset.v51Intent===group);
+      const field=scope.elements.namedItem('serviceCategory');if(field)field.value=selected?.textContent.trim()||'';
+      const note=scope.querySelector('.v51-intent-hint');if(note&&group)note.textContent=messages[group]||messages.general;
     }
-    $$('[data-v51-intent]').forEach(b=>b.addEventListener('click',()=>selectGroup(b.dataset.v51Intent,true)));
-    select.addEventListener('change',()=>selectGroup(groupOf(select.value)));
-    selectGroup(groupOf(select.value));
+    for(const scope of [form,$('#v67-appointment-form')].filter(Boolean)){
+      const note=scope.querySelector('.v51-intent-hint'),initialNote=note?.textContent;
+      scope.querySelectorAll('[data-v51-intent]').forEach(b=>b.addEventListener('click',()=>selectGroup(b.dataset.v51Intent,scope)));
+      scope.addEventListener('reset',()=>{selectGroup('',scope);if(note)note.textContent=initialNote;});
+    }
     // Bespoke measurements are applied only after an explicit request to continue.
     try{
       const raw=sessionStorage.getItem(bespokeHandoffKey);
