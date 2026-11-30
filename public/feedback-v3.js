@@ -38,12 +38,12 @@
  if(document.body.dataset.page==='contact-page'){
    const address=cfg.studioAddress?.trim();const map=$('.cv3-map-placeholder');
    if(address){
-     const el=$('.cv3-contact-detail p');if(el)el.textContent=address;
+     const el=$('[data-contact-channel="address"] p')||$('.cv3-contact-detail p');if(el)el.textContent=address;
      if(map){map.innerHTML='';const iframe=document.createElement('iframe');iframe.title='SHANERYN studio location';iframe.loading='lazy';iframe.referrerPolicy='no-referrer-when-downgrade';iframe.src='https://maps.google.com/maps?q='+encodeURIComponent(address)+'&output=embed';iframe.setAttribute('allowfullscreen','');map.append(iframe)}
    }
    const socials=Object.entries(cfg.social||{}).filter(([,url])=>/^https:\/\//.test(url||''));
    const holder=$('.cv3-contact-detail:last-child');
-   if(holder&&socials.length){holder.querySelector('p').remove();for(const [name,url] of socials){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=name[0].toUpperCase()+name.slice(1)+' ↗';holder.append(a)}}
+   if(holder&&socials.length&&!$('#v67-contact-social')){holder.querySelector('p')?.remove();for(const [name,url] of socials){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=name[0].toUpperCase()+name.slice(1)+' ↗';holder.append(a)}}
  }
  // Founder LinkedIn link: no fabricated link until profile is supplied.
  if(cfg.founder?.linkedin && /^https:\/\//.test(cfg.founder.linkedin)){

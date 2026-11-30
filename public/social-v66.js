@@ -60,9 +60,14 @@
   }
 
   const contactNav=document.getElementById('v67-contact-social');
-  if (contactNav && !contactNav.children.length) fillIcons(contactNav);
+  if (contactNav) {
+    // On Contact, show only configured links; preserve the approved footer icons.
+    contactNav.replaceChildren(...platforms.filter(name=>Boolean(getUrl(name))).map(makeIcon));
+    const group=contactNav.closest('.v67-social-contact');
+    if(group)group.hidden=!contactNav.children.length;
+  }
   const note=document.getElementById('v67-social-note');
-  if (note) note.hidden=platforms.every(name=>Boolean(getUrl(name)));
+  if (note) note.hidden=true;
 
   // A prior prototype had a misspelled contact email; never propagate a guessed inbox.
   const email=String(window.SHANERYN_CONTACT?.email||'').trim();

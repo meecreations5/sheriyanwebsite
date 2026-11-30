@@ -136,3 +136,6 @@ See UPDATE_V1_20_13_CLIENT_FEEDBACK.md for targeted changes and verification lim
 
 ## V1.20.14
 Contact Us enquiry-only service correction. See UPDATE_V1_20_14_CONTACT_ENQUIRY.md.
+
+## V1.20.15
+The Contact page renders the existing published Global Settings phone and WhatsApp fields as independent clickable links, without modifying the enquiry or appointment forms. See UPDATE_V1_20_15_CONTACT_DETAILS.md for implementation and verification details.
