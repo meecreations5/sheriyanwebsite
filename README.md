@@ -139,3 +139,6 @@ Contact Us enquiry-only service correction. See UPDATE_V1_20_14_CONTACT_ENQUIRY.
 
 ## V1.20.15
 The Contact page renders the existing published Global Settings phone and WhatsApp fields as independent clickable links, without modifying the enquiry or appointment forms. See UPDATE_V1_20_15_CONTACT_DETAILS.md for implementation and verification details.
+
+## V1.20.16
+Unified editorial signature heading on Collections, individual collections/categories and Look Details. Existing CMS fields remain independently editable. See `UPDATE_V1_20_16_EDITORIAL_STATEMENTS.md` for implementation and test limitations.

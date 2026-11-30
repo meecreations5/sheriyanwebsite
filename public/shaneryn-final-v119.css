@@ -94,9 +94,9 @@ body[data-page="look"] .ld-media-tile.v119-primary-tile .ld-film-kicker{position
 /* Client's exact concluding wording, styled in the established luxury palette. */
 .v119-final-quote{background:#251e26!important;color:#fbf7f9!important;text-align:center;padding:clamp(65px,9vw,118px) 20px!important;border:0!important}
 .v119-quote-inner{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:12px;align-items:center}
-.v119-final-quote span{color:#e4abc9!important;letter-spacing:.19em;font:600 11px/1.5 var(--sans,Arial,sans-serif);text-transform:uppercase}
-.v119-final-quote h2{color:#fff!important;font:400 clamp(46px,7vw,100px)/1.06 var(--serif,Georgia,serif)!important;letter-spacing:-.035em;text-wrap:balance;margin:0!important}
-.v119-final-quote p{color:#fff!important;font:400 clamp(15px,2vw,23px)/1.6 var(--sans,Arial,sans-serif)!important;letter-spacing:.04em;margin:0!important}
+.v119-final-quote .v119-quote-inner>span{color:#e4abc9!important;letter-spacing:.19em;font:600 11px/1.5 var(--sans,Arial,sans-serif);text-transform:uppercase}
+.v119-final-quote h2{color:#fff!important;text-wrap:balance;margin:0!important;max-width:100%;min-width:0}
+
 @media(max-width:850px){
  .v119-wrap{width:calc(100% - 38px)}
  .v119-bespoke-journeys{padding:58px 0}.v119-journey-grid{grid-template-columns:1fr}.v119-journey-card{padding:24px}

@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync} from 'node:fs';
+import {renderEditorialStatement} from '../lib/editorial-statement.mjs';
+import {publicPageStyles} from '../lib/page-presentation.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const plain=s=>s.replace(/<!--[^]*?-->/g,'').replace(/<[^>]+>/g,'').trim();
+const heading=s=>s.match(/<h2[^>]*>([^]*?)<\/h2>/)?.[1];
+const defaults=renderEditorialStatement({});
+assert.equal(plain(heading(defaults)),'Effortless movement for fun celebrations');
+assert.equal((defaults.match(/<h2\b/g)||[]).length,1);
+assert.doesNotMatch(defaults,/<p\b/);
+for(const id of ['f119-quote-small','f119-quote-main','f119-quote-last'])assert.match(defaults,new RegExp('data-cms-text-refs="'+id+'"'));
+const edited=renderEditorialStatement({patches:{'f119-quote-main':{value:'  Movement & comfort  '},'f119-quote-last':{value:'  for every occasion  '}}});
+assert.equal(plain(heading(edited)),'Movement &amp; comfort for every occasion');
+assert.equal(plain(heading(renderEditorialStatement({patches:{'f119-quote-last':{visible:false}}}))), 'Effortless movement');
+assert.equal(plain(heading(renderEditorialStatement({patches:{'f119-quote-main':{visible:false}}}))), 'for fun celebrations');
+assert.doesNotMatch(renderEditorialStatement({patches:{'f119-quote-last':{value:'<script>alert(1)</script>'}}}),/<script>/);
+assert.equal((read('lib/final-feedback-v119.mjs').match(/(?:append|replaceWith)\(finalQuote\(page\)\)/g)||[]).length,3);
+for(const file of readdirSync(new URL('../data/seed/pages/',import.meta.url))){const page=JSON.parse(read('data/seed/pages/'+file));assert.ok(publicPageStyles(page,page.slug).includes('shaneryn-typography-v1205.css'));if(['collections','collection','look'].includes(page.slug))for(const id of ['f119-quote-small','f119-quote-main','f119-quote-last'])assert.ok(page.fields.some(f=>f.id===id));}
+assert.match(read('public/shaneryn-typography-v1205.css'),/\.sh-editorial-statement > \.sh-editorial-part\s*\{[^}]*font:inherit!important/);
+assert.doesNotMatch(read('public/shaneryn-final-v119.css'),/\.v119-final-quote span\{/);
+assert.match(read('components/LegacyPage.jsx'),/shaneryn-typography-v1205\.css'\]\.includes\(sheet\)\?'1216'/);
+console.log('PASS V1.20.16: unified editorial heading, retained CMS fields and visibility, escaping, three shared route integrations and stylesheet cache version');
