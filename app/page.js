@@ -10,7 +10,7 @@ export async function generateMetadata() {
     canonical: '/',
     image: page?.socialImage,
     settings,
-    index: Boolean(page && page.visible !== false),
+    index: Boolean(page && page.visible !== false && page.seoIndex !== false),
   });
 }
 export default function Homepage() { return <LegacyPage slug="index"/>; }

@@ -43,7 +43,7 @@ const getPublicDoc=async ref=>{if(publicFails)throw Error('public Firestore deni
 let source=raw.replace(/^import[^;]*;\s*$/gm,'').replace(/\bexport async function\b/g,'async function').replace(/\bexport const\b/g,'const').replace(/^export \{[^}]+\};?\s*$/gm,'');
 source+='\nglobalThis.__cmsData={loadProducts,loadPage,loadSettings};\n';
 const logs=[];
-const context={adminDb,getPublicDocs,getPublicDoc,doc:(_db,name,id)=>({name,id}),collection:(_db,name)=>({name}),publicCmsDb:{},
+const context={cache:fn=>fn,unstable_cache:fn=>fn,process:{env:{}},toPlainClientData:x=>x,adminDb,getPublicDocs,getPublicDoc,doc:(_db,name,id)=>({name,id}),collection:(_db,name)=>({name}),publicCmsDb:{},
  pageSeed:()=>null,pageManifest:()=>[],seedProducts:()=>structuredClone(base),seedCategories:()=>[],seedCuratedCollections:()=>[],seedForms:()=>({}),seedSettings:()=>({}),
  console:{warn:(...args)=>logs.push(['warn',...args]),error:(...args)=>logs.push(['error',...args])},structuredClone};
 vm.runInNewContext(source,context,{filename:'cms-data.js'});

@@ -1,0 +1,92 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "scenario": "auto",
+    "result": "pass"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "scenario": "skip",
+    "result": "pass"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "scenario": "escape",
+    "result": "pass"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "scenario": "reduced",
+    "result": "pass"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "scenario": "home",
+    "result": "pass"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "scenario": "auto",
+    "result": "pass"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "scenario": "skip",
+    "result": "pass"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "scenario": "escape",
+    "result": "pass"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "scenario": "reduced",
+    "result": "pass"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "scenario": "home",
+    "result": "pass"
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "scenario": "auto",
+    "result": "pass"
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "scenario": "skip",
+    "result": "pass"
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "scenario": "escape",
+    "result": "pass"
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "scenario": "reduced",
+    "result": "pass"
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "scenario": "home",
+    "result": "pass"
+  }
+]

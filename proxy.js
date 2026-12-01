@@ -5,6 +5,8 @@ export function proxy(request){
  headers.delete('x-shaneryn-body-page');
  const page=publicBodyPage(request.nextUrl.pathname);
  if(page)headers.set('x-shaneryn-body-page',page);
- return NextResponse.next({request:{headers}});
+ const response=NextResponse.next({request:{headers}});
+ if(request.nextUrl.searchParams.has('cmsPreview')||process.env.SHANERYN_NOINDEX==='1')response.headers.set('X-Robots-Tag','noindex, nofollow');
+ return response;
 }
 export const config={matcher:['/((?!api/|_next/|.*\\.[^/]+$).*)']};

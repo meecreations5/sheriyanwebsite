@@ -29,6 +29,7 @@
   };
   const colourDot=$('#ld-colour-dot');if(colourDot)colourDot.style.background = colour[look.id] || '#bcaabb';
   const images = media.images;
+  const responsive=src=>{const set=window.SHANERYN_RESPONSIVE_IMAGE?.(src);return set?`srcset="${esc(set)}" sizes="(max-width: 850px) 100vw, 55vw"`:'';};
   const extractYoutube = input=>{
     try{const u=new URL(input);if(u.protocol!=='https:')return '';
       const host=u.hostname.toLowerCase();let id='';
@@ -46,7 +47,7 @@
   const mainLabels=['Front','Back','Profile'];
   gallery.innerHTML = mainViews.map((item,i) => `<figure class="ld-media-tile v119-primary-tile" data-ld-index="${i}">
     <button type="button" class="ld-photo-open" data-ld-open="${i}" aria-label="Enlarge ${esc(look.title)}: ${esc(item.alt||mainLabels[i])}">
-      <img src="${esc(item.src)}" alt="${esc(look.title)} — ${esc(item.alt||mainLabels[i])}" loading="${i===0?'eager':'lazy'}" decoding="async" ${i===0?'fetchpriority="high"':''}/>
+      <img src="${esc(item.src)}" ${responsive(item.src)} alt="${esc(look.title)} — ${esc(item.alt||mainLabels[i])}" loading="${i===0?'eager':'lazy'}" decoding="async" ${i===0?'fetchpriority="high"':''}/>
     </button><figcaption class="ld-photo-label">${String(i+1).padStart(2,'0')} / ${mainLabels[i]}</figcaption>
   </figure>`).join('') + (videoMedia ? `<figure class="ld-media-tile ld-film-tile v119-primary-tile" data-ld-index="${mainViews.length}">
     <span class="ld-film-kicker">04 / VIDEO</span>${videoMedia}
@@ -54,7 +55,7 @@
   const oldExtras=$('.v119-extra-media');if(oldExtras)oldExtras.remove();
   if(detailViews.length||Array.isArray(look.accessories)&&look.accessories.some(a=>a.visible!==false&&a.image)){
     const strips=document.createElement('div');strips.className='v119-extra-media';
-    if(detailViews.length){strips.innerHTML='<section class="v119-detail-photos" aria-label="Detail photographs"><h2 class="v1195-details-heading">Details</h2><div class="v119-horizontal-media">'+detailViews.map((item,i)=>`<button type="button" class="v119-detail-tile" data-ld-open="${i+3}"><img loading="lazy" src="${esc(item.src)}" alt="${esc(item.alt||'Product detail')}"/><span>DETAIL ${String(i+1).padStart(2,'0')}</span></button>`).join('')+'</div></section>'}
+    if(detailViews.length){strips.innerHTML='<section class="v119-detail-photos" aria-label="Detail photographs"><h2 class="v1195-details-heading">Details</h2><div class="v119-horizontal-media">'+detailViews.map((item,i)=>`<button type="button" class="v119-detail-tile" data-ld-open="${i+3}"><img loading="lazy" src="${esc(item.src)}" ${responsive(item.src)} alt="${esc(item.alt||'Product detail')}"/><span>DETAIL ${String(i+1).padStart(2,'0')}</span></button>`).join('')+'</div></section>'}
     const accessories=Array.isArray(look.accessories)?look.accessories.filter(a=>a.visible!==false&&a.image):[];
     if(accessories.length){const fmt=raw=>{const t=String(raw||'').trim();return /^\d+(?:\.\d{1,2})?$/.test(t)?'₹'+Number(t).toLocaleString('en-IN'):t};
       strips.innerHTML+='<section class="v119-look-accessories" aria-label="Accessories"><p class="v119-eyebrow">ACCESSORIES</p><div class="v119-horizontal-media">'+accessories.map(a=>`<article class="v119-accessory-tile">${a.publicPath?`<a class="v1193-look-accessory-link" href="${esc(a.publicPath)}">`: ''}<img loading="lazy" src="${esc(a.image)}" alt="${esc(a.name||'Accessory')}"/>${a.publicPath?'</a>':''}<h3>${esc(a.name||'Accessory')}</h3>${a.price?`<p>${esc(fmt(a.price))}</p>`:''}${a.publicPath?`<a class="v1193-look-accessory-cta" href="${esc(a.publicPath)}">VIEW ACCESSORY ↗</a>`:''}</article>`).join('')+'</div></section>';

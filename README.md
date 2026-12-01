@@ -1,3 +1,5 @@
+**V1.21.1:** Cookie consent wording: Accept All / Reject All; essential storage remains active. See `UPDATE_V1_21_1_COOKIE_CONSENT.md`.
+
 **V1.20.8:** Customer form spacing and semantic supporting labels. See `UPDATE_V1_20_8_FORM_TYPOGRAPHY.md`.
 
 **V1.20.7:** Gallery video fitting, contextual mobile dock/footer, and supporting labels. See `UPDATE_V1_20_7_GALLERY_NAVIGATION.md`.
@@ -153,3 +155,12 @@ Footer logo hover consistency: exact #82004D tint with full opacity in all inter
 
 ## V1.20.19
 See [Product Flexibility & CMS Experience](UPDATE_V1_20_19_PRODUCT_FLEXIBILITY.md).
+
+## V1.20.20
+Logo-only loading animation. See [release notes](UPDATE_V1_20_20_LOADING_ANIMATION.md).
+
+## V1.20.21
+Footer logo colour rollback: restore the original magenta artwork (#A6066A for the bundled logo), retain full opacity and all V1.20.20 functionality. No database migration.
+
+## V1.21.0
+See [consolidated performance, SEO and analytics release notes](UPDATE_V1_21_PERFORMANCE_SEO_ANALYTICS.md) for configuration, testing limitations and deployment checklist.

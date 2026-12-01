@@ -17,8 +17,9 @@
  Object.assign(categories,window.SHANERYN_CATEGORIES||{});
  const saved = () => {try {const ids=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(ids)?ids:[]}catch{return []}};
  const escapeText = s => String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+ const responsive=src=>{const set=window.SHANERYN_RESPONSIVE_IMAGE?.(src);return set?`srcset="${escapeText(set)}" sizes="(max-width: 767px) 50vw, 33vw"`:'';};
  const priceLabel = value => {const raw=String(value ?? '').trim();if(!raw)return '';return /^(?:\d{1,3}(?:,\d{2,3})*|\d+)(?:\.\d{1,2})?$/.test(raw)?'₹'+Number(raw.replace(/,/g,'')).toLocaleString('en-IN',{maximumFractionDigits:2}):raw;};
- const card = (p,showPrice=false) => `<article class="ep-card"><a href="${p.publicPath}" aria-label="Explore ${escapeText(p.title)}"><img loading="lazy" src="${escapeText(assetSrc(p.catalogueImg||p.img))}" alt="Full-length SHANERYN look: ${escapeText(p.title)}"></a><div class="ep-card-caption"><div><small>${escapeText(p.cat)}</small><h3><a href="${p.publicPath}">${escapeText(p.title)}</a></h3><p>${escapeText(p.styleNumber||p.id)}</p>${showPrice&&priceLabel(p.price)?`<p class="ep-card-price">${escapeText(priceLabel(p.price))}</p>`:''}</div><a href="${p.publicPath}" aria-label="Look details">↗</a></div></article>`;
+ const card = (p,showPrice=false) => `<article class="ep-card"><a href="${p.publicPath}" aria-label="Explore ${escapeText(p.title)}"><img loading="lazy" src="${escapeText(assetSrc(p.catalogueImg||p.img))}" ${responsive(assetSrc(p.catalogueImg||p.img))} alt="Full-length SHANERYN look: ${escapeText(p.title)}"></a><div class="ep-card-caption"><div><small>${escapeText(p.cat)}</small><h3><a href="${p.publicPath}">${escapeText(p.title)}</a></h3><p>${escapeText(p.styleNumber||p.id)}</p>${showPrice&&priceLabel(p.price)?`<p class="ep-card-price">${escapeText(priceLabel(p.price))}</p>`:''}</div><a href="${p.publicPath}" aria-label="Look details">↗</a></div></article>`;
  const params = new URLSearchParams(location.search);
  if ($('body[data-page="look"]')) {
   const id = window.SHANERYN_ACTIVE_LOOK_ID || params.get('id') || looks[0]?.id;
@@ -33,7 +34,7 @@
    $('#detail-related').innerHTML=looks.filter(x=>x.id!==p.id && x.cat===p.cat).concat(looks.filter(x=>x.id!==p.id && x.cat!==p.cat)).slice(0,3).map(card).join('');
    document.title='SHANERYN | '+p.title;
    const b=$('#detail-save');const update=()=>{const active=saved().includes(p.id);b.setAttribute('aria-pressed',String(active));b.innerHTML=active?'♥ &nbsp; Saved look':'♡ &nbsp; Save look';document.querySelectorAll('[data-saved-count]').forEach(el=>el.textContent=String(saved().length));};
-   b.addEventListener('click',()=>{const a=saved();const ids=a.includes(p.id)?a.filter(id=>id!==p.id):[...a,p.id];try{localStorage.setItem(key,JSON.stringify(ids))}catch{} update();});update();
+   b.addEventListener('click',()=>{const a=saved();const ids=a.includes(p.id)?a.filter(id=>id!==p.id):[...a,p.id];try{localStorage.setItem(key,JSON.stringify(ids))}catch{} document.dispatchEvent(new CustomEvent('shaneryn:wishlist',{detail:{id:p.id,saved:ids.includes(p.id)}}));update();});update();
   }
  }
  if ($('body[data-page="collection-edit"]')) {

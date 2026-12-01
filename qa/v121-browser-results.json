@@ -1,0 +1,35 @@
+{
+  "scope": "offline browser fixture only; no live navigation or Firebase",
+  "results": [
+    {
+      "viewport": 390,
+      "selectedVariantWidth": 1161,
+      "orderedScripts": [
+        "one",
+        "two",
+        "three"
+      ],
+      "passed": true
+    },
+    {
+      "viewport": 768,
+      "selectedVariantWidth": 1161,
+      "orderedScripts": [
+        "one",
+        "two",
+        "three"
+      ],
+      "passed": true
+    },
+    {
+      "viewport": 1440,
+      "selectedVariantWidth": 1161,
+      "orderedScripts": [
+        "one",
+        "two",
+        "three"
+      ],
+      "passed": true
+    }
+  ]
+}

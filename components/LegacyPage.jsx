@@ -1,3 +1,9 @@
+import {optimiseMarkup} from '@/lib/optimise-markup';
+import {publicMediaPath} from '@/lib/seo-utils';
+import {publicSiteOrigin} from '@/lib/seo-utils';
+import {structuredData,safeJsonLd} from '@/lib/structured-data.mjs';
+import {accessoryPath,accessoryCollectionPath,accessoryCategoryPath} from '@/lib/catalogue-model.mjs';
+import {clothingCategoryPath} from '@/lib/clothing-catalogue.mjs';
 import {publicPageStyles} from '@/lib/page-presentation.mjs';
 import {notFound} from 'next/navigation';
 import {loadPage,loadProducts,loadSettings,loadCategories,loadCuratedCollections,loadAccessories,loadAccessoryCategories,loadForms,pageSeed,seedProducts,seedSettings,seedCategories,seedForms} from '@/lib/cms-data';
@@ -10,7 +16,7 @@ import LegacyScripts from '@/components/LegacyScripts';
 import {toPlainClientData} from '@/lib/plain-client-data';
 export default async function LegacyPage({slug,activeProductId=null,curatedCollection=null,activeClothingCategory=null,accessoryCollection=null,accessoryCategory=null,activeAccessoryId=null}){
  const [page,allProducts,settings,categories,curatedCollections,forms,accessories,accessoryCategories]=await withBespokeReadFallback(slug,
-  ()=>Promise.all([loadPage(slug),loadProducts(),loadSettings(),loadCategories(),['index','collections','accessories'].includes(slug)?loadCuratedCollections():Promise.resolve([]),loadForms(),
+  ()=>Promise.all([loadPage(slug),loadProducts(),loadSettings(),loadCategories(),['index','collections','accessories'].includes(slug)?loadCuratedCollections():Promise.resolve([]),['contact','bespoke','appointment','styling-services'].includes(slug)?loadForms():Promise.resolve({}),
     ['accessories','look'].includes(slug)?loadAccessories().catch(error=>{console.error('Accessory CMS read unavailable',error.message);return []}):Promise.resolve([]),
     slug==='accessories'?loadAccessoryCategories().catch(error=>{console.error('Accessory category CMS read unavailable',error.message);return []}):Promise.resolve([])]),
   ()=>[pageSeed('bespoke'),seedProducts(),seedSettings(),seedCategories(),[],seedForms(),[],[]]
@@ -32,14 +38,25 @@ export default async function LegacyPage({slug,activeProductId=null,curatedColle
  const clientProps=toPlainClientData({
   scripts:page.scripts,
   products:products.map(p=>({...p,publicPath:productPath(p)})),
-  settings,collections:categories,curatedCollections,page,activeProductId,activeClothingCategoryId:activeClothingCategory?.id||null
+  settings:{founderLinkedin:settings.founderLinkedin,social:settings.social,contact:settings.contact},collections:categories,curatedCollections,
+  page:{slug:page.slug,name:page.name,title:page.title,bodyAttrs:page.bodyAttrs,heroImages:page.heroImages,filmMedia:page.filmMedia,fields:(page.fields||[]).filter(f=>f.kind==='background'&&f.section==='s-000'),patches:Object.fromEntries((page.fields||[]).filter(f=>f.kind==='background'&&f.section==='s-000'&&page.patches?.[f.id]).map(f=>[f.id,page.patches[f.id]]))},activeProductId,activeClothingCategoryId:activeClothingCategory?.id||null,remoteImageOptimisation:process.env.SHANERYN_IMAGE_OPTIMIZER==='1'
  });
+ const heroField=page.fields?.find(f=>f.kind==='background'&&f.section==='s-000');
+ const defaultHero=page.patches?.[heroField?.id]?.value||heroField?.value;
+ const desktopHero=slug==='index'?publicMediaPath(page.heroImages?.desktop||defaultHero):'';
+ const mobileHero=slug==='index'?publicMediaPath(page.heroImages?.mobile||page.heroImages?.desktop||defaultHero):'';
  const brandAccent=String(settings?.branding?.accent||'').trim();
  const customAccent=/^#[a-f0-9]{6}$/i.test(brandAccent)&&brandAccent.toLowerCase()!=='#c33583'?brandAccent:null;
+ const product=activeProductId?products.find(p=>p.id===activeProductId):null;
+ const accessory=activeAccessoryId?accessories.find(a=>a.id===activeAccessoryId):null;
+ const path=product?productPath(product):accessory?accessoryPath(accessory):activeClothingCategory?clothingCategoryPath(activeClothingCategory):curatedCollection?'/collections/'+encodeURIComponent(curatedCollection.id):accessoryCollection?accessoryCollectionPath(accessoryCollection):accessoryCategory?accessoryCategoryPath(accessoryCategory):slug==='index'?'/':'/'+slug;
+ const schema=structuredData({origin:publicSiteOrigin(),slug:page.name||slug,settings,product,accessory,category:activeClothingCategory||accessoryCategory,collection:curatedCollection||accessoryCollection,path});
  return <>
+  {desktopHero&&desktopHero===mobileHero?<link rel="preload" as="image" href={desktopHero}/>:<>{desktopHero&&<link rel="preload" as="image" href={desktopHero} media="(min-width: 721px)"/>}{mobileHero&&<link rel="preload" as="image" href={mobileHero} media="(max-width: 720px)"/>}</>}
+  {schema&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:safeJsonLd(schema)}}/>}
   {customAccent&&<style>{`:root{--accent:${customAccent};--ep-accent:${customAccent};--home-accent:${customAccent};--signature-magenta:${customAccent}}`}</style>}
-  {publicPageStyles(page,slug).map(sheet=><link rel="stylesheet" href={'/'+sheet+'?v='+(['footer-redesign.css','shaneryn-forms-labels-v1208.css'].includes(sheet)?'1219':['shaneryn-final-v119.css','shaneryn-feedback-v1195.css','shaneryn-typography-v1205.css'].includes(sheet)?'1216':sheet==='shaneryn-catalogue-v1193.css'?'1217':sheet==='contact-v67.css'?'1215':'1213')} key={sheet}/>)}
-  <div className="shaneryn-public-site" data-cms-page={slug} data-legacy-page={page.bodyAttrs?.['data-page']||slug} dangerouslySetInnerHTML={{__html:markup}} suppressHydrationWarning/>
+  {publicPageStyles(page,slug).map(sheet=><link rel="stylesheet" href={'/'+sheet+'?v='+(['footer-redesign.css','shaneryn-forms-labels-v1208.css'].includes(sheet)?'1221':['shaneryn-final-v119.css','shaneryn-feedback-v1195.css','shaneryn-typography-v1205.css'].includes(sheet)?'1216':sheet==='shaneryn-catalogue-v1193.css'?'1217':sheet==='contact-v67.css'?'1215':sheet==='signature-v51.css'?'1220':'1213')} key={sheet}/>)}
+  <div className="shaneryn-public-site" data-cms-page={slug} data-legacy-page={page.bodyAttrs?.['data-page']||slug} dangerouslySetInnerHTML={{__html:optimiseMarkup(markup)}} suppressHydrationWarning/>
   <LegacyScripts {...clientProps}/>
  </>
 }

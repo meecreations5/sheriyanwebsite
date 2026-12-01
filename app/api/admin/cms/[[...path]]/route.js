@@ -1,3 +1,4 @@
+import {revalidateTag} from 'next/cache';
 import {sessionUser,requireRole} from '@/lib/cms-session';
 import {cmsServerApi} from '@/lib/cms-server-api';
 import {assertOrigin,json,plain} from '@/lib/cms-admin-server';
@@ -17,6 +18,7 @@ async function handle(request,{params}){
   if(request.method!=='GET'&&request.method!=='DELETE'&&Number(request.headers.get('content-length')||0)>1500000)return json({error:'Content too large'},413);
   const body=request.method==='POST'||request.method==='PUT'?await request.json():{};
   const result=await cmsServerApi(path.join('/'),{method:request.method,body},user);
+  if(request.method!=='GET'&&['pages','products','categories','collections','accessories','accessory-categories','forms','settings','seed'].includes(resource))revalidateTag('sh-public-content',{expire:0});
   return json(plain(result));
  }catch(error){
   console.error('SHANERYN CMS server action:',error.message);

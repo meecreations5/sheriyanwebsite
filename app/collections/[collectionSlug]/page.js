@@ -24,9 +24,9 @@ export async function generateMetadata({params}) {
     title: collection.seoTitle || `${collection.name} | SHANERYN`,
     description: collection.seoDescription || collection.description || `Explore the ${collection.name} at SHANERYN.`,
     canonical: '/collections/' + collection.id,
-    image: collection.image,
+    image: collection.seoImage||collection.image,
     settings,
-    index: Boolean(page && page.visible !== false && populated),
+    index: Boolean(page && page.visible !== false && page.seoIndex !== false && collection.seoIndex !== false && populated),
   });
 }
 export default async function CuratedCollection({params}) {

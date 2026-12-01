@@ -14,7 +14,7 @@ export async function generateMetadata({params}) {
   );
   if (!page || page.visible === false) return {robots:{index:false,follow:false}};
   // The legacy generic shells are not individual product/collection landing pages.
-  const index = !['look','collection'].includes(slug);
+  const index = !['look','collection'].includes(slug)&&page.seoIndex!==false;
   return buildPublicMetadata({
     title: page.title,
     description: page.description,

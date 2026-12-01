@@ -18,5 +18,5 @@ const group=script.slice(script.indexOf('function selectGroup('),script.indexOf(
 assert.doesNotMatch(group,/select\.value|select\.add|select\.options/);
 assert.match(css,/cv3-measure-intro small[\s\S]*?font-size:16px!important;font-weight:400!important/);
 assert.match(css,/cv3-measure-intro small\{font-size:14px!important/);
-assert.match(css,/\.site-footer \.footer-logo img[\s\S]*?feColorMatrix/);
-console.log('PASS V1.20.13: full service catalogue, custom CMS options, independent category, Bespoke validation, appointment placeholder, measurement note and scoped footer tint');
+assert.match(css,/\.site-footer \.footer-logo img\s*\{[^}]*filter:none!important/);
+console.log('PASS V1.20.13: full service catalogue, custom CMS options, independent category, Bespoke validation, appointment placeholder, measurement note and scoped original footer artwork');

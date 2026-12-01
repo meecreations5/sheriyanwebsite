@@ -12,7 +12,7 @@
    if(attr==='visibility'){show(el,patch.visible!==false&&patch.value!==false);continue}
    if(attr==='placeholder'){el.setAttribute('placeholder',patch.visible===false?'':String(patch.value??''));continue}
    show(el,patch.visible!==false);if(patch.visible===false)continue;
-   if(['src','href','background'].includes(attr)){if(!allowedUrl(patch.value))continue;if(attr==='background')el.style.backgroundImage=`url(${JSON.stringify(patch.value)})`;else el.setAttribute(attr,patch.value)}else el.setAttribute(attr.replace('_','-'),String(patch.value??''));
+   if(['src','href','background'].includes(attr)){if(!allowedUrl(patch.value))continue;if(attr==='background')el.style.backgroundImage=`url(${JSON.stringify(patch.value)})`;else {if(attr==='src')el.removeAttribute('srcset');el.setAttribute(attr,patch.value)}}else el.setAttribute(attr.replace('_','-'),String(patch.value??''));
   }}
   if(heroImages.mobile||heroImages.desktop){const banner=document.querySelector('#hero-image');const src=(window.matchMedia('(max-width:720px)').matches?heroImages.mobile||heroImages.desktop:heroImages.desktop||heroImages.mobile);if(banner&&allowedUrl(src))banner.style.backgroundImage='url('+JSON.stringify(src)+')'}
   for(const [id,p] of Object.entries(sectionSettings)){if(!/^[-\w]+$/.test(id))continue;const section=document.querySelector(`[data-cms-section="${id}"]`);if(section)show(section,p.visible!==false)}

@@ -1,0 +1,146 @@
+[
+  {
+    "template": "accessories.json",
+    "width": 390,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 3887
+  },
+  {
+    "template": "accessories.json",
+    "width": 1440,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 15732
+  },
+  {
+    "template": "appointment.json",
+    "width": 390,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 3887
+  },
+  {
+    "template": "appointment.json",
+    "width": 1440,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 15732
+  },
+  {
+    "template": "bespoke.json",
+    "width": 390,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 3887
+  },
+  {
+    "template": "bespoke.json",
+    "width": 1440,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 15732
+  },
+  {
+    "template": "collection.json",
+    "width": 390,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 3887
+  },
+  {
+    "template": "collection.json",
+    "width": 1440,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 15732
+  },
+  {
+    "template": "collections.json",
+    "width": 390,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 3887
+  },
+  {
+    "template": "collections.json",
+    "width": 1440,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 15732
+  },
+  {
+    "template": "contact.json",
+    "width": 390,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 3887
+  },
+  {
+    "template": "contact.json",
+    "width": 1440,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 15732
+  },
+  {
+    "template": "film.json",
+    "width": 390,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 3887
+  },
+  {
+    "template": "film.json",
+    "width": 1440,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 15732
+  },
+  {
+    "template": "index.json",
+    "width": 390,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 3887
+  },
+  {
+    "template": "index.json",
+    "width": 1440,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 15732
+  },
+  {
+    "template": "look.json",
+    "width": 390,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 3887
+  },
+  {
+    "template": "look.json",
+    "width": 1440,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 15732
+  },
+  {
+    "template": "story.json",
+    "width": 390,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 3887
+  },
+  {
+    "template": "story.json",
+    "width": 1440,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 15732
+  },
+  {
+    "template": "styling-services.json",
+    "width": 390,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 3887
+  },
+  {
+    "template": "styling-services.json",
+    "width": 1440,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 15732
+  },
+  {
+    "template": "testimonials.json",
+    "width": 390,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 3887
+  },
+  {
+    "template": "testimonials.json",
+    "width": 1440,
+    "normal_hover_active_focus": "pass",
+    "original_rgb_pixels": 15732
+  }
+]

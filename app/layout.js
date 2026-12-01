@@ -12,6 +12,7 @@ export const metadata = {
   title: {default:'SHANERYN',template:'%s | SHANERYN'},
   description: 'SHANERYN luxury fashion, collections and bespoke couture.',
   icons: {icon:'/favicon-64.png',apple:'/favicon.png'},
+  ...(process.env.GOOGLE_SITE_VERIFICATION?{verification:{google:process.env.GOOGLE_SITE_VERIFICATION}}:{}),
   applicationName:'SHANERYN',
   appleWebApp:{capable:true,title:'SHANERYN',statusBarStyle:'black-translucent'},
 };

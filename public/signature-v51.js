@@ -42,7 +42,7 @@
     try {if(sessionStorage.getItem('shaneryn_v51_intro_seen')==='yes')return;sessionStorage.setItem('shaneryn_v51_intro_seen','yes');}catch{}
     const layer=document.createElement('div');layer.id='v51-signature-intro';layer.className='v51-signature-intro';
     layer.setAttribute('aria-label','SHANERYN signature introduction');
-    layer.innerHTML='<div class="v51-intro-center"><div class="v51-intro-monogram"><img alt="" src="assets/brand/shaneryn-monogram-outline.svg"/></div><img class="v51-intro-wordmark" src="assets/brand/shaneryn-wordmark-light.png" alt="SHANERYN"/><span>AN EXPRESSION OF INDIVIDUALITY</span></div><button class="v51-intro-skip" type="button">SKIP INTRO ↗</button>';
+    layer.innerHTML='<div class="v51-intro-center"><div class="v51-intro-monogram"><img alt="" src="assets/brand/shaneryn-monogram-outline.svg"/></div><img class="v51-intro-wordmark" src="assets/brand/shaneryn-wordmark-light.png" alt="SHANERYN"/></div><button class="v51-intro-skip" type="button">SKIP INTRO ↗</button>';
     document.body.appendChild(layer);
     let done=false;
     const hide=()=>{if(done)return;done=true;layer.classList.add('is-leaving');setTimeout(()=>layer.remove(),300);};

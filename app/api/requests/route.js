@@ -51,7 +51,7 @@ export async function POST(request){
   }
   if(f.garmentOptionId||f.formType==='look-garment-measurements'){
    if(kind!=='enquiry'||!source.startsWith('/look/'))return send({error:'Invalid garment request'},400);
-   const product=(await loadProducts()).find(p=>p.id===f.look);
+   const product=(await loadProducts({fresh:true})).find(p=>p.id===f.look);
    const purchase=resolvePurchase(product,String(f.garmentOptionId||''),f.selectedGarmentPrice);
    Object.assign(f,purchase);
   }

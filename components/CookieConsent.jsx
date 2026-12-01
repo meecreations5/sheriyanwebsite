@@ -1,7 +1,7 @@
 'use client';
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {usePathname} from 'next/navigation';
-import {applyAnalyticsConsent} from '@/lib/analytics-client';
+import {applyAnalyticsConsent,syncAnalyticsRoute} from '@/lib/analytics-client';
 import {buildConsent, CONSENT_KEY, readConsent} from '@/lib/consent-preferences';
 export default function CookieConsent() {
   const pathname = usePathname() || '/';
@@ -24,6 +24,7 @@ export default function CookieConsent() {
     preferenceButton.current?.focus();
   },[]);
   useEffect(() => {
+    syncAnalyticsRoute().catch(()=>{});
     if(admin || preview) return;
     const initial = readConsent(window.localStorage);
     setConsent(initial);
@@ -64,12 +65,12 @@ export default function CookieConsent() {
     {!consent && !settingsOpen && <section className="sh-consent-banner" aria-label="Cookie choices" role="region">
       <div className="sh-consent-copy"><span className="sh-consent-kicker">YOUR PRIVACY, YOUR CHOICE</span>
         <h2>Cookies & privacy</h2>
-        <p>We use essential storage for site features such as Saved Looks. With your permission, Firebase Analytics helps us understand site visits. Optional analytics is off until you choose to accept it.</p>
+        <p>We use essential storage for site features such as Saved Looks. With your permission, Firebase Analytics helps us understand site visits. Reject All keeps optional analytics off; essential storage remains active.</p>
         <p className="sh-consent-links"><a href="/privacy">Privacy policy</a><a href="/cookies">Cookie details</a></p>
       </div>
       <div className="sh-consent-actions">
-        <button type="button" onClick={()=>save(false)} className="sh-consent-btn sh-consent-filled">Reject optional</button>
-        <button type="button" onClick={()=>save(true)} className="sh-consent-btn sh-consent-filled">Accept analytics</button>
+        <button type="button" onClick={()=>save(false)} className="sh-consent-btn sh-consent-filled">Reject All</button>
+        <button type="button" onClick={()=>save(true)} className="sh-consent-btn sh-consent-filled">Accept All</button>
         <button type="button" onClick={()=>setSettingsOpen(true)} className="sh-consent-btn sh-consent-outline">Preferences</button>
       </div>
     </section>}
@@ -90,7 +91,7 @@ export default function CookieConsent() {
         <div className="sh-consent-option"><div><strong>Essential site storage</strong><small>Saved Looks, remembering your choice and secure admin access. Always active.</small></div><span className="sh-consent-required">Always on</span></div>
         <label className="sh-consent-option" htmlFor="sh-consent-analytics"><span><strong>Site usage analytics</strong><small>Firebase Analytics may store first-party analytics cookies and send visit information to Google.</small></span><input id="sh-consent-analytics" type="checkbox" checked={analyticsChoice} onChange={e=>setAnalyticsChoice(e.target.checked)}/></label>
         <p className="sh-consent-links"><a href="/privacy">Privacy policy</a> · <a href="/cookies">Cookie details</a></p>
-        <div className="sh-consent-panel-actions"><button type="button" className="sh-consent-btn sh-consent-outline" onClick={()=>save(false)}>Reject optional</button><button type="button" className="sh-consent-btn sh-consent-filled" onClick={()=>save(analyticsChoice)}>Save choices</button></div>
+        <div className="sh-consent-panel-actions"><button type="button" className="sh-consent-btn sh-consent-outline" onClick={()=>save(false)}>Reject All</button><button type="button" className="sh-consent-btn sh-consent-filled" onClick={()=>save(analyticsChoice)}>Save choices</button></div>
       </section>
     </div>}
   </div>;

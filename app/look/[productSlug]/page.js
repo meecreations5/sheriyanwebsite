@@ -16,14 +16,14 @@ async function resolveProduct(params) {
 export async function generateMetadata({params}) {
   const product = await resolveProduct(params);
   const [page, settings] = await Promise.all([loadPage('look'), loadSettings()]);
-  const image = product.catalogueImg || product.img || '';
+  const image = product.seoImage || product.catalogueImg || product.img || '';
   return buildPublicMetadata({
     title: product.seoTitle || `${product.title} | SHANERYN`,
     description: product.seoDescription || product.description,
     canonical: productPath(product),
     image,
     settings,
-    index: Boolean(page && page.visible !== false),
+    index: Boolean(page && page.visible !== false && page.seoIndex !== false && product.seoIndex !== false),
   });
 }
 export default async function ProductDetail({params}) {

@@ -1,0 +1,207 @@
+{
+  "/assets/bespoke-bridal-primary.png": {
+    "width": 720,
+    "height": 1280,
+    "originalBytes": 886904,
+    "variants": [
+      {
+        "src": "/optimized/bespoke-bridal-primary-640.webp",
+        "width": 640,
+        "bytes": 72256
+      },
+      {
+        "src": "/optimized/bespoke-bridal-primary-720.webp",
+        "width": 720,
+        "bytes": 86418
+      }
+    ]
+  },
+  "/assets/bespoke-bridal-secondary.png": {
+    "width": 1161,
+    "height": 1600,
+    "originalBytes": 3436339,
+    "variants": [
+      {
+        "src": "/optimized/bespoke-bridal-secondary-640.webp",
+        "width": 640,
+        "bytes": 129488
+      },
+      {
+        "src": "/optimized/bespoke-bridal-secondary-960.webp",
+        "width": 960,
+        "bytes": 230388
+      },
+      {
+        "src": "/optimized/bespoke-bridal-secondary-1161.webp",
+        "width": 1161,
+        "bytes": 309266
+      }
+    ]
+  },
+  "/assets/best-seller-starlight-9265.jpg": {
+    "width": 1152,
+    "height": 2048,
+    "originalBytes": 511667,
+    "variants": [
+      {
+        "src": "/optimized/best-seller-starlight-9265-640.webp",
+        "width": 640,
+        "bytes": 89282
+      },
+      {
+        "src": "/optimized/best-seller-starlight-9265-960.webp",
+        "width": 960,
+        "bytes": 182866
+      },
+      {
+        "src": "/optimized/best-seller-starlight-9265-1152.webp",
+        "width": 1152,
+        "bytes": 268608
+      }
+    ]
+  },
+  "/assets/brand/Shaneryn6594.webp": {
+    "width": 1535,
+    "height": 2048,
+    "originalBytes": 327112,
+    "variants": [
+      {
+        "src": "/optimized/brand/Shaneryn6594-640.webp",
+        "width": 640,
+        "bytes": 65034
+      },
+      {
+        "src": "/optimized/brand/Shaneryn6594-960.webp",
+        "width": 960,
+        "bytes": 134522
+      },
+      {
+        "src": "/optimized/brand/Shaneryn6594-1440.webp",
+        "width": 1440,
+        "bytes": 253998
+      }
+    ]
+  },
+  "/assets/brand/Shaneryn6838.webp": {
+    "width": 1365,
+    "height": 2048,
+    "originalBytes": 285866,
+    "variants": [
+      {
+        "src": "/optimized/brand/Shaneryn6838-640.webp",
+        "width": 640,
+        "bytes": 64638
+      },
+      {
+        "src": "/optimized/brand/Shaneryn6838-960.webp",
+        "width": 960,
+        "bytes": 124720
+      },
+      {
+        "src": "/optimized/brand/Shaneryn6838-1365.webp",
+        "width": 1365,
+        "bytes": 268314
+      }
+    ]
+  },
+  "/assets/drive-selected/blaze-best-seller.webp": {
+    "width": 1450,
+    "height": 2175,
+    "originalBytes": 256264,
+    "variants": [
+      {
+        "src": "/optimized/drive-selected/blaze-best-seller-640.webp",
+        "width": 640,
+        "bytes": 56402
+      },
+      {
+        "src": "/optimized/drive-selected/blaze-best-seller-960.webp",
+        "width": 960,
+        "bytes": 103364
+      },
+      {
+        "src": "/optimized/drive-selected/blaze-best-seller-1440.webp",
+        "width": 1440,
+        "bytes": 193266
+      }
+    ]
+  },
+  "/assets/drive-selected/dawn-dusk-your-story.webp": {
+    "width": 1450,
+    "height": 2175,
+    "originalBytes": 321280,
+    "variants": [
+      {
+        "src": "/optimized/drive-selected/dawn-dusk-your-story-640.webp",
+        "width": 640,
+        "bytes": 63070
+      },
+      {
+        "src": "/optimized/drive-selected/dawn-dusk-your-story-960.webp",
+        "width": 960,
+        "bytes": 124008
+      },
+      {
+        "src": "/optimized/drive-selected/dawn-dusk-your-story-1440.webp",
+        "width": 1440,
+        "bytes": 244770
+      }
+    ]
+  },
+  "/assets/drive-selected/urashima-your-story.webp": {
+    "width": 1450,
+    "height": 2175,
+    "originalBytes": 313310,
+    "variants": [
+      {
+        "src": "/optimized/drive-selected/urashima-your-story-640.webp",
+        "width": 640,
+        "bytes": 73602
+      },
+      {
+        "src": "/optimized/drive-selected/urashima-your-story-960.webp",
+        "width": 960,
+        "bytes": 138680
+      },
+      {
+        "src": "/optimized/drive-selected/urashima-your-story-1440.webp",
+        "width": 1440,
+        "bytes": 262366
+      }
+    ]
+  },
+  "/assets/hero-client-shaneryn7231.jpg": {
+    "width": 1365,
+    "height": 2048,
+    "originalBytes": 482112,
+    "variants": [
+      {
+        "src": "/optimized/hero-client-shaneryn7231-640.webp",
+        "width": 640,
+        "bytes": 47678
+      },
+      {
+        "src": "/optimized/hero-client-shaneryn7231-960.webp",
+        "width": 960,
+        "bytes": 92736
+      },
+      {
+        "src": "/optimized/hero-client-shaneryn7231-1365.webp",
+        "width": 1365,
+        "bytes": 206606
+      }
+    ]
+  },
+  "/assets/shaneryn-appointment-editorial.png": {
+    "width": 501,
+    "height": 750,
+    "originalBytes": 357907,
+    "variants": [
+      {
+        "src": "/optimized/shaneryn-appointment-editorial-501.webp",
+        "width": 501,
+        "bytes": 41556
+      }
+    ]
+  }
+}

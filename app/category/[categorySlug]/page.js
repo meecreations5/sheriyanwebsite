@@ -15,9 +15,9 @@ export async function generateMetadata({params}){
  const category=await resolveCategory(params);
  const [settings,page,products]=await Promise.all([loadSettings(),loadPage('collection'),loadProducts()]);
  return buildPublicMetadata({
-  title:`${category.name} | SHANERYN`,description:category.copy||`Explore ${category.name} at SHANERYN.`,
-  image:category.image,canonical:clothingCategoryPath(category),settings,
-  index:Boolean(page&&page.visible!==false&&categoryHasLooks(category,products,seedCategories()))
+  title:category.seoTitle||`${category.name} | SHANERYN`,description:category.seoDescription||category.copy||`Explore ${category.name} at SHANERYN.`,
+  image:category.seoImage||category.image,canonical:clothingCategoryPath(category),settings,
+  index:Boolean(page&&page.visible!==false&&page.seoIndex!==false&&category.seoIndex!==false&&categoryHasLooks(category,products,seedCategories()))
  });
 }
 export default async function ClothingCategoryPage({params}){

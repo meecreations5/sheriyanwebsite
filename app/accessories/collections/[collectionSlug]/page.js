@@ -17,7 +17,7 @@ async function resolve(params){
 export async function generateMetadata({params}){
  const item=await resolve(params);
  const [settings,page,accessories]=await Promise.all([loadSettings(),loadPage('accessories'),loadAccessories()]);
- return buildPublicMetadata({title:item.seoTitle||`${item.name} | SHANERYN Accessories`,description:item.seoDescription||item.description||`Explore ${item.name} accessories.`,image:item.image,canonical:accessoryCollectionPath(item),settings,index:Boolean(page&&page.visible!==false&&accessories.some(a=>accessoryMatchesCollection(a,item.id)))});
+ return buildPublicMetadata({title:item.seoTitle||`${item.name} | SHANERYN Accessories`,description:item.seoDescription||item.description||`Explore ${item.name} accessories.`,image:item.seoImage||item.image,canonical:accessoryCollectionPath(item),settings,index:Boolean(page&&page.visible!==false&&page.seoIndex!==false&&item.seoIndex!==false&&accessories.some(a=>accessoryMatchesCollection(a,item.id)))});
 }
 export default async function AccessoryCollection({params}){
  const item=await resolve(params);
