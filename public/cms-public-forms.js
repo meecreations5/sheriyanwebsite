@@ -13,6 +13,7 @@
  document.addEventListener('submit',async event=>{
   const form=event.target;if(!form||!selectors[form.id])return;
   event.preventDefault();event.stopImmediatePropagation();
+  if(new URLSearchParams(location.search).has('cmsPreview'))return;
   const kind=selectors[form.id];const raw=new FormData(form);const photo=raw.get('referenceImage');const fields=Object.fromEntries([...raw].filter(([,v])=>typeof v==='string').map(([k,v])=>[k,clean(v)]));
   const status=form.querySelector('#ep-contact-status,#v67-appointment-status,.modal-info,[role=status]');
   if(!form.checkValidity()){form.reportValidity();if(status)status.textContent='Please complete the required fields.';return}

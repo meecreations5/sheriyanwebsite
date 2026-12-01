@@ -122,7 +122,13 @@
     const expanded=measureToggle.getAttribute('aria-expanded')==='true';
     measureToggle.setAttribute('aria-expanded',String(!expanded));measurePanel.hidden=expanded;
   });
-  const groups=look.measurementGroups||{},fields=$('#ld-measure-fields');
+  const fields=$('#ld-measure-fields');
+  const selector=$('#sh1219-garment'),purchaseBox=selector?.closest('.sh1219-purchase');
+  const options=purchaseBox?JSON.parse(purchaseBox.dataset.options||'[]'):[];
+  let selectedPurchase=options[0]||null;
+  let groups=selectedPurchase?.measurementGroups||look.measurementGroups||{};
+  const purchaseState=()=>selectedPurchase?{formType:'look-garment-measurements',garmentOptionId:selectedPurchase.id,selectedGarment:selectedPurchase.name,selectedGarmentPrice:selectedPurchase.price}:{};
+  window.SHANERYN_LOOK_PURCHASE=()=>selectedPurchase;
   // Measurements remain in inches only. Never store values in browser storage.
   const canonicalInches=new Map();
   const unitName=()=> 'in';
@@ -139,11 +145,35 @@
     const input=event.target.closest('[data-ld-measure]');
     if(!input)return;
     if(!input.value.trim()){canonicalInches.delete(input.dataset.ldMeasure);return;}
-    if(!input.checkValidity())return;
+    if(!input.checkValidity()){canonicalInches.delete(input.dataset.ldMeasure);return;}
     const value=Number(input.value);if(!Number.isFinite(value)||value<=0)return;
     canonicalInches.set(input.dataset.ldMeasure,value);
   });
   renderMeasures();
+  if(selector&&options.length){
+    function syncPurchase(){
+      selectedPurchase=options.find(x=>x.id===selector.value)||options[0];
+      groups=selectedPurchase.measurementGroups||{};
+      const price=$('.ld-product-price'),amount=price?.querySelector('strong');
+      if(amount)amount.textContent=selectedPurchase.price;
+      if(price)price.hidden=!selectedPurchase.price;
+      const note=purchaseBox.querySelector('.sh1219-selection-note');
+      if(note)note.textContent=selectedPurchase.name+(selectedPurchase.price?' · '+selectedPurchase.price:'');
+      renderMeasures();
+      document.dispatchEvent(new Event('shaneryn:purchase-selection'));
+    }
+    selector.addEventListener('change',syncPurchase);syncPurchase();
+    // For configured sets, all purchase actions use the existing measurement form.
+    for(const link of ['#detail-enquire','#detail-details-request','#ld-sticky-request','#ld-mobile-request']){
+      $(link)?.addEventListener('click',event=>{
+        if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+        event.preventDefault();event.stopImmediatePropagation();
+        if(measureToggle.getAttribute('aria-expanded')!=='true')measureToggle.click();
+        if(!selectedPurchase.measurementGroups||!Object.keys(selectedPurchase.measurementGroups).length){$('#ld-measure-status').textContent='You may send your request without measurements for this selection.';}
+        measureToggle.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+      },true);
+    }
+  }
   window.SHANERYN_V48_LOOK_MEASUREMENTS=()=>{
     const values=[];
     $$('input[data-ld-measure]',fields).forEach(input=>{
@@ -153,12 +183,13 @@
     return values;
   };
   $('#ld-enquire-measures')?.addEventListener('click',async()=>{
+    if(new URLSearchParams(location.search).has('cmsPreview'))return;
     const values=window.SHANERYN_V48_LOOK_MEASUREMENTS?.()||[];
     const status=$('#ld-measure-status');
     const name=$('#ld-customer-name')?.value.trim()||'';
     const email=$('#ld-customer-email')?.value.trim()||'';
     const phone=$('#ld-customer-phone')?.value.trim()||'';
-    if(!values.length){status.textContent='Please enter at least one valid measurement in inches.';fields.querySelector('input[data-ld-measure]')?.focus();return;}
+    if(!values.length&&(!selectedPurchase||Object.keys(groups).length)){status.textContent='Please enter at least one valid measurement in inches.';fields.querySelector('input[data-ld-measure]')?.focus();return;}
     if(name.length<2){status.textContent='Please enter your name.';$('#ld-customer-name')?.focus();return;}
     if(!$('#ld-customer-email')?.checkValidity()||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
       status.textContent='Please enter a valid email address.';$('#ld-customer-email')?.focus();return;
@@ -168,10 +199,10 @@
     button.disabled=true;
     status.textContent='Submitting your measurements securely...';
     try{
-      const message=['Measurements for '+look.title+' ('+(look.styleNumber||look.id)+')','Units: inches',...values].join('\n').slice(0,1600);
+      const message=['Measurements for '+look.title+' ('+(look.styleNumber||look.id)+')',...(selectedPurchase?[selectedPurchase.name+' · '+selectedPurchase.price]:[]),'Units: inches',...values].join('\n').slice(0,1600);
       const response=await fetch('/api/requests',{
         method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({kind:'enquiry',source:location.pathname,fields:{name,email,phone,look:look.id,message,measurementSummary:values.join(' | ').slice(0,1600)}})
+        body:JSON.stringify({kind:'enquiry',source:location.pathname,fields:{name,email,phone,look:look.id,message,...purchaseState(),measurementSummary:values.join(' | ').slice(0,1600)}})
       });
       const data=await response.json().catch(()=>({}));
       if(!response.ok||!data.ok)throw Error(data.error||'Unable to submit measurements. Please try again.');

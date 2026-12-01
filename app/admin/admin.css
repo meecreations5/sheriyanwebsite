@@ -190,3 +190,11 @@ body{margin:0}
 .cms-product-occasion-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-bottom:8px;align-items:center}
 .cms-product-occasion-row .admin-input{min-width:0}
 @media(max-width:560px){.cms-product-detail-group .admin-row{flex-wrap:wrap}.cms-product-detail-group .admin-row .admin-btn{width:100%}}
+
+/* Actual device viewport, scaled to fit the CMS rather than forcing mobile CSS. */
+.cms-preview-devices{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.cms-preview-devices button{border:1px solid #d9c8d3;background:white;color:#382733;padding:8px 12px;border-radius:5px;cursor:pointer}
+.cms-preview-devices button[aria-pressed=true]{background:#82004d;color:white;border-color:#82004d}
+.cms-preview-host{position:relative;overflow:hidden;width:100%;background:#eee9ed;margin-top:12px}
+.cms-preview-host .cms-device-frame{position:absolute;top:0;left:0;max-width:none;transform-origin:top left;border:0;border-radius:0}
+.cms-preview-expanded{position:fixed!important;inset:12px;z-index:10000;overflow:auto;box-shadow:0 0 0 20px #0009;background:white}

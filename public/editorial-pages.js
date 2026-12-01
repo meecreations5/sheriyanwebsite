@@ -46,7 +46,7 @@
   const group=looks.filter(p=>p.cat===category||(definition&&p.categoryId===definition.id));
   $('#edit-count').textContent=`${group.length.toString().padStart(2,'0')} ${group.length===1?'look':'looks'}`;
   const request=$('#v49-category-request');if(request)request.href='contact.html?interest=Collections&look='+encodeURIComponent(category);
-  $('#edit-grid-title').textContent='Live in Luxury';$('#edit-look-grid').innerHTML=group.length?group.map(p=>card(p,true)).join(''):'<div class="cv3-empty-category"><span>THE CATEGORY EDIT</span><h3>Collection coming soon.</h3><p>Final garment photography and styles for this category will be added after approval. In the meantime, explore the full lookbook or discuss a personalised design.</p><a class="ep-text-link" href="bespoke.html">Discover bespoke ↗</a></div>';
+  $('#edit-look-grid').innerHTML=group.length?group.map(p=>card(p,true)).join(''):'<div class="cv3-empty-category"><span>THE CATEGORY EDIT</span><h3>Collection coming soon.</h3><p>Final garment photography and styles for this category will be added after approval. In the meantime, explore the full lookbook or discuss a personalised design.</p><a class="ep-text-link" href="bespoke.html">Discover bespoke ↗</a></div>';
   document.title='SHANERYN | '+category;
  }
  const form=$('#ep-contact-form');

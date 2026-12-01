@@ -1,0 +1,27 @@
+[
+  {
+    "test": "garment-choice-and-mocked-enquiry",
+    "width": 390,
+    "status": "passed"
+  },
+  {
+    "test": "garment-choice-and-mocked-enquiry",
+    "width": 1440,
+    "status": "passed"
+  },
+  {
+    "test": "actual-iframe-device-viewport-fixture",
+    "width": 1440,
+    "status": "passed"
+  },
+  {
+    "test": "actual-iframe-device-viewport-fixture",
+    "width": 768,
+    "status": "passed"
+  },
+  {
+    "test": "actual-iframe-device-viewport-fixture",
+    "width": 390,
+    "status": "passed"
+  }
+]

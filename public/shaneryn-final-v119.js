@@ -59,6 +59,7 @@
  const send=qs('#v119-bespoke-submit');
  if(send){
   send.addEventListener('click',async()=>{
+   if(new URLSearchParams(location.search).has('cmsPreview'))return;
    const status=qs('#v119-bespoke-status');
    const name=qs('#v119-bespoke-name')?.value.trim()||'';
    const email=qs('#v119-bespoke-email')?.value.trim()||'';

@@ -149,3 +149,7 @@ Accessories Coming Soon mode and CMS launch toggle. See [release notes](UPDATE_V
 ## V1.20.18
 
 Footer logo hover consistency: exact #82004D tint with full opacity in all interaction states. See UPDATE_V1_20_18_FOOTER_LOGO.md.
+
+
+## V1.20.19
+See [Product Flexibility & CMS Experience](UPDATE_V1_20_19_PRODUCT_FLEXIBILITY.md).

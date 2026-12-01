@@ -1,20 +1,31 @@
-/* Optional safe preview channel; only listens to same-origin parent frames. */
-(()=>{if(window.parent===window)return;
- window.addEventListener('message',ev=>{
-  if(ev.origin!==location.origin||ev.data?.type!=='shaneryn-cms-preview')return;
-  const {patches={},sectionSettings={},heroImages={}}=ev.data;
-  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_COMMENT);
-  while(walker.nextNode()){const comment=walker.currentNode,id=String(comment.data||'');if(!id.startsWith('cms:'))continue;const patch=patches[id.slice(4)];if(patch&&comment.nextSibling?.nodeType===Node.TEXT_NODE)comment.nextSibling.textContent=patch.visible===false?'':String(patch.value??'')}
-  for(const [id,patch] of Object.entries(patches)){const el=document.querySelector(`[data-cms-src="${id}"],[data-cms-href="${id}"],[data-cms-background="${id}"],[data-cms-visibility="${id}"]`);if(!el||!patch)continue;if(el.hasAttribute('data-cms-src'))el.setAttribute('src',patch.value||'');else if(el.hasAttribute('data-cms-href'))el.setAttribute('href',patch.value||'#');else if(el.hasAttribute('data-cms-background'))el.style.backgroundImage=`url(${JSON.stringify(patch.value||'')})`;else el.style.display=patch.visible===false||patch.value===false?'none':''}
-  if(heroImages.mobile||heroImages.desktop){const banner=document.querySelector('#hero-image');const src=(window.matchMedia('(max-width:720px)').matches?heroImages.mobile||heroImages.desktop:heroImages.desktop||heroImages.mobile);if(banner&&src)banner.style.backgroundImage='url('+JSON.stringify(src)+')'}
-  for(const [id,p] of Object.entries(sectionSettings)){const section=document.querySelector(`[data-cms-section="${id}"]`);if(section)section.style.setProperty('display',p.visible===false?'none':'','important')}
- });
+/* Same-origin admin frame; never enable editing or submissions from public pages. */
+(()=>{if(window.parent===window||!new URLSearchParams(location.search).has('cmsPreview'))return;
+ const allowedUrl=value=>/^(https:\/\/|\/(?!\/)|assets\/|#|mailto:|tel:|[a-z0-9][\w/-]*\.html(?:[?#].*)?$)/i.test(String(value||''))&&!/[<>]/.test(String(value||''));
+ const original=new WeakMap();
+ function show(el,visible){if(!original.has(el))original.set(el,{display:el.style.display,hidden:el.getAttribute('aria-hidden')});const prior=original.get(el);if(visible){el.style.removeProperty('display');if(prior.display&&prior.display!=='none')el.style.display=prior.display;el.removeAttribute('aria-hidden')}else{el.style.setProperty('display','none','important');el.setAttribute('aria-hidden','true')}}
+ function apply(data){
+  const {patches={},sectionSettings={},heroImages={}}=data;
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_COMMENT),comments=[];
+  while(walker.nextNode())comments.push(walker.currentNode);
+  for(const comment of comments){const id=String(comment.data||'');if(!id.startsWith('cms:'))continue;const patch=patches[id.slice(4)];if(!patch)continue;const end='/'+id;let n=comment.nextSibling;const nodes=[];while(n&&n.nodeType===Node.TEXT_NODE){nodes.push(n);n=n.nextSibling}if(n?.nodeType===Node.COMMENT_NODE&&n.data===end){nodes.forEach(node=>node.remove());comment.after(document.createTextNode(patch.visible===false?'':String(patch.value??'')))}const parent=comment.parentElement;if(parent){if(patch.fontSize)parent.style.fontSize=Number(patch.fontSize)+'px';if(['left','center','right'].includes(patch.textAlign))parent.style.textAlign=patch.textAlign;if([300,400,500,600,700].includes(Number(patch.fontWeight)))parent.style.fontWeight=String(patch.fontWeight)}}
+  for(const [id,patch] of Object.entries(patches)){if(!patch||!/^[-\w]+$/.test(id))continue;for(const attr of ['src','href','background','visibility','alt','title','placeholder','aria_label'])for(const el of document.querySelectorAll(`[data-cms-${attr}="${id}"]`)){
+   if(attr==='visibility'){show(el,patch.visible!==false&&patch.value!==false);continue}
+   if(attr==='placeholder'){el.setAttribute('placeholder',patch.visible===false?'':String(patch.value??''));continue}
+   show(el,patch.visible!==false);if(patch.visible===false)continue;
+   if(['src','href','background'].includes(attr)){if(!allowedUrl(patch.value))continue;if(attr==='background')el.style.backgroundImage=`url(${JSON.stringify(patch.value)})`;else el.setAttribute(attr,patch.value)}else el.setAttribute(attr.replace('_','-'),String(patch.value??''));
+  }}
+  if(heroImages.mobile||heroImages.desktop){const banner=document.querySelector('#hero-image');const src=(window.matchMedia('(max-width:720px)').matches?heroImages.mobile||heroImages.desktop:heroImages.desktop||heroImages.mobile);if(banner&&allowedUrl(src))banner.style.backgroundImage='url('+JSON.stringify(src)+')'}
+  for(const [id,p] of Object.entries(sectionSettings)){if(!/^[-\w]+$/.test(id))continue;const section=document.querySelector(`[data-cms-section="${id}"]`);if(section)show(section,p.visible!==false)}
+ }
+ let last=null;
+ const receive=ev=>{if(ev.origin!==location.origin||ev.source!==window.parent||ev.data?.type!=='shaneryn-cms-preview')return;last=ev.data;apply(last)};
+ window.addEventListener('message',receive);
+ const ready=()=>{if(last)apply(last);window.parent.postMessage({type:'shaneryn-cms-ready'},location.origin)};
+ document.addEventListener('shaneryn:legacy-ready',ready);ready();
+ document.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation()},true);
  document.addEventListener('click',e=>{
-  if(!window.frameElement)return;
   const target=e.target.closest('[data-cms-src],[data-cms-background],[data-cms-text-refs],[data-cms-href]');
-  if(!target)return;
-  e.preventDefault();e.stopPropagation();
-  const id=target.getAttribute('data-cms-src')||target.getAttribute('data-cms-background')||target.getAttribute('data-cms-text-refs')?.split(' ')[0]||target.getAttribute('data-cms-href');
-  if(id)window.parent.postMessage({type:'shaneryn-cms-select',id},location.origin);
+  if(target){e.preventDefault();e.stopImmediatePropagation();const id=target.getAttribute('data-cms-src')||target.getAttribute('data-cms-background')||target.getAttribute('data-cms-text-refs')?.split(' ')[0]||target.getAttribute('data-cms-href');if(id)window.parent.postMessage({type:'shaneryn-cms-select',id},location.origin);return}
+  if(e.target.closest('a,#ld-enquire-measures,#v119-bespoke-submit,button[type="submit"]')){e.preventDefault();e.stopImmediatePropagation()}
  },true);
 })();

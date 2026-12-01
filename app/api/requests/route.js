@@ -1,3 +1,5 @@
+import {resolvePurchase} from '@/lib/garment-options.mjs';
+import {loadProducts} from '@/lib/cms-data';
 // SHANERYN public enquiries and appointments. Reference images are stored privately.
 import {FieldValue} from '@google-cloud/firestore';
 import {randomUUID} from 'node:crypto';
@@ -46,6 +48,12 @@ export async function POST(request){
    if(file.size>MAX_REFERENCE_BYTES)return send({error:'Reference image must be 3 MB or smaller'},413);
    bytes=Buffer.from(await file.arrayBuffer());
    imageData=validateReferenceImage(file,bytes);
+  }
+  if(f.garmentOptionId||f.formType==='look-garment-measurements'){
+   if(kind!=='enquiry'||!source.startsWith('/look/'))return send({error:'Invalid garment request'},400);
+   const product=(await loadProducts()).find(p=>p.id===f.look);
+   const purchase=resolvePurchase(product,String(f.garmentOptionId||''),f.selectedGarmentPrice);
+   Object.assign(f,purchase);
   }
   const ref=adminDb().collection('cms_requests').doc();
   const reference=`SH-${kind==='appointment'?'APT':'ENQ'}-${new Date().toISOString().slice(0,10).replaceAll('-','')}-${ref.id.slice(0,6).toUpperCase()}`;

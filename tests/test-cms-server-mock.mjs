@@ -6,6 +6,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
 import {passwordHash,passwordVerify,normalizeUsername,validUsername,validPassword} from '../lib/cms-password.mjs';
+import {validateGarmentOptions} from '../lib/garment-options.mjs';
 import {normalizeProductDetails} from '../lib/product-details.mjs';
 import {upgradeLookEditorialPatches} from '../lib/look-editorial-defaults.mjs';
 import {collectionType} from '../lib/catalogue-model.mjs';
@@ -32,7 +33,7 @@ const FieldValue={serverTimestamp:()=>({__timestamp:true}),increment:x=>({__incr
 let source=fs.readFileSync(path.join(ROOT,'lib/cms-server-api.js'),'utf8').replace(/^import .*?;\s*$/gm,'');
 source=source.replace('export async function cmsServerApi','async function cmsServerApi')+'\n globalThis.exportedCmsApi=cmsServerApi;';
 const seedFile=name=>JSON.parse(fs.readFileSync(path.join(ROOT,'data/seed',name),'utf8'));
-const sandbox={adminDb:()=>db,FieldValue,seedProducts:()=>seedFile('products.json'),seedCategories:()=>seedFile('categories.json'),seedCuratedCollections:()=>seedFile('curated-collections.json'),collectionType,seedForms:()=>seedFile('forms.json'),seedSettings:()=>seedFile('settings.json'),pageSeed:slug=>seedFile('pages/'+slug+'.json'),pageManifest:()=>seedFile('manifest.json'),productSlug:x=>x.slug||x.id,normalizeUsername,validUsername,passwordHash,validPassword,normalizeProductDetails,upgradeLookEditorialPatches,crypto:globalThis.crypto,URL,Buffer,console,structuredClone};
+const sandbox={adminDb:()=>db,FieldValue,seedProducts:()=>seedFile('products.json'),seedCategories:()=>seedFile('categories.json'),seedCuratedCollections:()=>seedFile('curated-collections.json'),collectionType,seedForms:()=>seedFile('forms.json'),seedSettings:()=>seedFile('settings.json'),pageSeed:slug=>seedFile('pages/'+slug+'.json'),pageManifest:()=>seedFile('manifest.json'),productSlug:x=>x.slug||x.id,normalizeUsername,validUsername,passwordHash,validPassword,normalizeProductDetails,validateGarmentOptions,upgradeLookEditorialPatches,crypto:globalThis.crypto,URL,Buffer,console,structuredClone};
 vm.runInNewContext(source,sandbox,{filename:'cms-server-api.js'});
 const api=sandbox.exportedCmsApi;
 const owner={id:'owner',username:'owner',role:'super_admin',active:true};
@@ -161,3 +162,14 @@ await api('settings',{method:'PUT',body:{...beforeMode,accessories:{mode:'invali
 assert.equal((await api('settings',{method:'GET'},owner)).accessories.mode,'coming-soon');
 assert.equal(docs.get('cms_accessories/pearl-belt').name,'Pearl Belt');
 console.log('PASS: accessory display mode persists without changing accessory records');
+
+const pieceConfig={enabled:true,components:[{id:'qa-top',name:'Top',price:'₹ 6,000',available:true,measurements:['Chest','Shoulder']},{id:'qa-pants',name:'Pants',price:'₹ 8,000',available:false,measurements:['Waist','Hip']}]};
+const priorProduct=await api('products/'+product.id,{method:'GET'},owner);
+await api('products/'+product.id,{method:'PUT',body:{...priorProduct,garmentOptions:pieceConfig}},owner);
+const savedOptions=await api('products/'+product.id,{method:'GET'},owner);
+assert.deepEqual(savedOptions.garmentOptions,pieceConfig);
+assert.equal(savedOptions.price,priorProduct.price);
+assert.deepEqual(savedOptions.gallery,priorProduct.gallery);
+await assert.rejects(api('products/'+product.id,{method:'PUT',body:{...savedOptions,garmentOptions:{enabled:true,components:[{id:'bad',name:'Bad',price:'',measurements:[]}]}}},owner),/price and at least one/);
+assert.deepEqual((await api('products/'+product.id,{method:'GET'},owner)).garmentOptions,pieceConfig);
+console.log('PASS V1.20.19: garment configuration persisted through real mocked CMS API; invalid edits rejected, price and gallery preserved');

@@ -22,7 +22,9 @@
      if(stickyName)stickyName.textContent=n;
      if(mobileName)mobileName.textContent=n;
      if(stickyDescription)stickyDescription.textContent=look?`${look.cat} · ${look.tone||'As photographed'}`:'A considered silhouette';
-     if(mobileSize){const price=String(look?.price||'').trim();mobileSize.textContent=innerWidth<=767?[look?.cat,/^\d+(?:\.\d{1,2})?$/.test(price)?'₹'+Number(price).toLocaleString('en-IN'):price].filter(Boolean).join(' · '):'Personal purchase enquiry';}
+     const chosen=window.SHANERYN_LOOK_PURCHASE?.();
+     if(chosen&&stickyDescription)stickyDescription.textContent=[chosen.name,chosen.price].filter(Boolean).join(' · ');
+     if(mobileSize){const price=String(chosen?chosen.price:look?.price||'').trim();mobileSize.textContent=innerWidth<=767?[chosen?.name||look?.cat,/^\d+(?:\.\d{1,2})?$/.test(price)?'₹'+Number(price).toLocaleString('en-IN'):price].filter(Boolean).join(' · '):'Personal purchase enquiry';}
      const swatch=$('#ld-colour-dot');if(swatch&&stickySwatch)stickySwatch.style.background=swatch.style.background;
      const pressed=mainSave?.getAttribute('aria-pressed')==='true';
      if(stickySave){stickySave.setAttribute('aria-pressed',String(pressed));stickySave.textContent=pressed?'♥':'♡';stickySave.setAttribute('aria-label',pressed?'Remove saved look':'Save this look');}
@@ -31,6 +33,7 @@
    stickySave?.addEventListener('click',()=>{mainSave?.click();syncSelections();});
    $$('#detail-save').forEach(node=>node.addEventListener('click',()=>requestAnimationFrame(syncSelections)));
    $$('#ld-measure-fields').forEach(node=>node.addEventListener('input',syncSelections));
+   document.addEventListener('shaneryn:purchase-selection',syncSelections);
    syncSelections();
    // Important: one normal document scroll. Sticky summary is only shown once
    // the full title is gone, and releases at the end of the gallery/product.

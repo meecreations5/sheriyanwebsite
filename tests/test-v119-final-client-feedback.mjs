@@ -16,7 +16,7 @@ for(const p of products){assert.equal(p.styleNumber,expected[p.id],`display numb
 assert.equal(new Set(products.map(p=>p.id)).size,8,'internal IDs remain unique');
 assert.equal(json('data/seed/categories.json').find(c=>c.id==='gowns').name,'Statement Outfits');
 const final=read('lib/final-feedback-v119.mjs');
-for(const label of ['INCHES (in)','HOW TO MEASURE YOURSELF','Two Ways to Work With Us','Online Bespoke','In-Studio Bespoke','Book Your Appointment','Explore All Looks','Live in Luxury','Effortless movement','WhatsApp','v119-bespoke-submit'])assert.ok(final.includes(label),`final transform includes ${label}`);
+for(const label of ['INCHES (in)','HOW TO MEASURE YOURSELF','Two Ways to Work With Us','Online Bespoke','In-Studio Bespoke','Book Your Appointment','Explore All Looks','GLAM COMFORT','Effortless movement','WhatsApp','v119-bespoke-submit'])assert.ok(final.includes(label),`final transform includes ${label}`);
 assert.ok(!final.includes('$(el).detach()'),'unsupported Cheerio detach never reintroduced');
 assert.match(read('public/shaneryn-final-v119.js'),/Color Analysis is available by in-studio appointment only/);
 assert.match(read('app/api/requests/route.js'),/Color Analysis appointments are available in the studio only/);
