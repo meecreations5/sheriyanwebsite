@@ -1,0 +1,98 @@
+{
+  "scope": "Static seed + actual CSS and legacy site.js; simulated CMS hero selections and script added after initial computed-style check; inline CSS because navigation was blocked. Asset byte sums are calculated from selected local files, not observed network requests. Not live Next/Firebase, no Lighthouse or measured LCP.",
+  "results": [
+    {
+      "width": 1440,
+      "version": "1.22.0",
+      "first": "url(\"/assets/hero-client-shaneryn7231.jpg\")",
+      "after_script": "url(\"/assets/brand/Shaneryn6594.webp\")",
+      "hero_assets": [
+        "/assets/hero-client-shaneryn7231.jpg",
+        "/assets/brand/Shaneryn6594.webp"
+      ],
+      "hero_asset_bytes": 809224,
+      "hero_height": 846,
+      "menu_font": {
+        "family": "Georgia, serif",
+        "weight": "400"
+      }
+    },
+    {
+      "width": 1440,
+      "version": "1.22.1",
+      "first": "url(\"/optimized/brand/Shaneryn6594-1440.webp\")",
+      "after_script": "url(\"/optimized/brand/Shaneryn6594-1440.webp\")",
+      "hero_assets": [
+        "/optimized/brand/Shaneryn6594-1440.webp"
+      ],
+      "hero_asset_bytes": 253998,
+      "hero_height": 846,
+      "menu_font": {
+        "family": "Lato, Arial, sans-serif",
+        "weight": "400"
+      }
+    },
+    {
+      "width": 390,
+      "version": "1.22.0",
+      "first": "url(\"/assets/hero-client-shaneryn7231.jpg\")",
+      "after_script": "url(\"/assets/drive-selected/blaze-best-seller.webp\")",
+      "hero_assets": [
+        "/assets/hero-client-shaneryn7231.jpg",
+        "/assets/drive-selected/blaze-best-seller.webp"
+      ],
+      "hero_asset_bytes": 738376,
+      "hero_height": 714,
+      "menu_font": {
+        "family": "Georgia, serif",
+        "weight": "500"
+      }
+    },
+    {
+      "width": 390,
+      "version": "1.22.1",
+      "first": "url(\"/optimized/drive-selected/blaze-best-seller-1440.webp\")",
+      "after_script": "url(\"/optimized/drive-selected/blaze-best-seller-1440.webp\")",
+      "hero_assets": [
+        "/optimized/drive-selected/blaze-best-seller-1440.webp"
+      ],
+      "hero_asset_bytes": 193266,
+      "hero_height": 714,
+      "menu_font": {
+        "family": "Lato, Arial, sans-serif",
+        "weight": "400"
+      }
+    },
+    {
+      "width": 320,
+      "version": "1.22.0",
+      "first": "url(\"/assets/hero-client-shaneryn7231.jpg\")",
+      "after_script": "url(\"/assets/drive-selected/blaze-best-seller.webp\")",
+      "hero_assets": [
+        "/assets/hero-client-shaneryn7231.jpg",
+        "/assets/drive-selected/blaze-best-seller.webp"
+      ],
+      "hero_asset_bytes": 738376,
+      "hero_height": 570,
+      "menu_font": {
+        "family": "Georgia, serif",
+        "weight": "500"
+      }
+    },
+    {
+      "width": 320,
+      "version": "1.22.1",
+      "first": "url(\"/optimized/drive-selected/blaze-best-seller-1440.webp\")",
+      "after_script": "url(\"/optimized/drive-selected/blaze-best-seller-1440.webp\")",
+      "hero_assets": [
+        "/optimized/drive-selected/blaze-best-seller-1440.webp"
+      ],
+      "hero_asset_bytes": 193266,
+      "hero_height": 570,
+      "menu_font": {
+        "family": "Lato, Arial, sans-serif",
+        "weight": "400"
+      }
+    }
+  ]
+}

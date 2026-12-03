@@ -23,5 +23,6 @@ assert.ok(render.indexOf('before(copy)')<render.indexOf('const blocks=new Map(en
 assert.match(render,/select.empty\(\).append\('<option value="">SELECT HERE<\/option>'\)/);
 const group=script.slice(script.indexOf('function selectGroup('),script.indexOf('// Bespoke measurements',script.indexOf('function selectGroup(')));
 assert.doesNotMatch(group,/select\.value|select\.add|select\.options/);
-assert.match(group,/scope===form\?enquiryMessages/);
+// V1.22.4: approved shared instruction replaces service-specific hints.
+assert.match(group,/reasonHintV1224/);
 console.log('PASS V1.20.14: enquiry-only four blocks, 14 retained options, CMS custom choices, unchanged appointment catalogue, independent fields and Bespoke validation');

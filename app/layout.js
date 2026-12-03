@@ -1,3 +1,4 @@
+import {loadSettings} from '@/lib/cms-data';
 import {headers} from 'next/headers';
 import {Cormorant_Garamond, Lato} from 'next/font/google';
 import Script from 'next/script';
@@ -18,6 +19,8 @@ export const metadata = {
 };
 export const viewport={width:'device-width',initialScale:1,viewportFit:'cover',themeColor:'#19141d'};
 export default async function RootLayout({children}) {
-  const bodyPage=(await headers()).get('x-shaneryn-body-page')||undefined;
-  return <html lang="en" data-color-mode="inverse" className={`${headingFont.variable} ${bodyFont.variable}`}><head><base href="/"/><link rel="stylesheet" href="/shaneryn-pwa-privacy-v1198.css"/></head><body className="theme-white" data-page={bodyPage} suppressHydrationWarning>{children}<CookieConsent/><PWAClient/><Script src="/cms-menu-controller.js" strategy="beforeInteractive" /></body></html>;
+  const requestHeaders=await headers();
+  const bodyPage=requestHeaders.get('x-shaneryn-body-page')||undefined;
+  const content=requestHeaders.get('x-shaneryn-path')?.startsWith('/admin')?{}:await loadSettings().then(s=>s.contentControl?.values||{}).catch(()=>({}));
+  return <html lang="en" data-color-mode="inverse" className={`${headingFont.variable} ${bodyFont.variable}`}><head><base href="/"/><link rel="stylesheet" href="/shaneryn-pwa-privacy-v1198.css"/></head><body className="theme-white" data-page={bodyPage} suppressHydrationWarning>{children}<CookieConsent content={content}/><PWAClient/><Script src="/cms-menu-controller.js" strategy="beforeInteractive" /></body></html>;
 }

@@ -1,7 +1,7 @@
 /* SHANERYN public PWA: intentionally minimal/offline-safe caching.
    Never cache CMS/admin, API, requests, personal form submissions or dynamic
    collection HTML. Catalogue content always comes from the live server. */
-const CACHE = 'shaneryn-offline-v120';
+const CACHE = 'shaneryn-offline-v1222';
 const PRELOAD = ['/offline.html','/pwa/icon-192.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(PRELOAD)).then(()=>self.skipWaiting()));

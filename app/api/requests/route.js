@@ -1,3 +1,5 @@
+import {after} from 'next/server';
+import {EVENTS,newEvent,dispatchEvent} from '@/lib/notification-engine.mjs';
 import {resolvePurchase} from '@/lib/garment-options.mjs';
 import {loadProducts} from '@/lib/cms-data';
 // SHANERYN public enquiries and appointments. Reference images are stored privately.
@@ -6,6 +8,7 @@ import {randomUUID} from 'node:crypto';
 import {adminDb,adminBucket} from '@/lib/cms-admin-server';
 import {MAX_REFERENCE_BYTES,validateReferenceImage,needsBespokePhone,validCustomerPhone} from '@/lib/reference-image.mjs';
 export const runtime='nodejs';
+export const maxDuration=60;
 const send=(value,status=200)=>Response.json(value,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const cut=(v,n=1600)=>String(v??'').trim().slice(0,n);
 const validEmail=x=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x);
@@ -53,7 +56,7 @@ export async function POST(request){
    if(kind!=='enquiry'||!source.startsWith('/look/'))return send({error:'Invalid garment request'},400);
    const product=(await loadProducts({fresh:true})).find(p=>p.id===f.look);
    const purchase=resolvePurchase(product,String(f.garmentOptionId||''),f.selectedGarmentPrice);
-   Object.assign(f,purchase);
+   Object.assign(f,purchase,{lookTitle:product.title||product.id});
   }
   const ref=adminDb().collection('cms_requests').doc();
   const reference=`SH-${kind==='appointment'?'APT':'ENQ'}-${new Date().toISOString().slice(0,10).replaceAll('-','')}-${ref.id.slice(0,6).toUpperCase()}`;
@@ -65,8 +68,13 @@ export async function POST(request){
    await stored.save(bytes,{resumable:false,validation:'crc32c',contentType:imageData.contentType,metadata:{cacheControl:'private, no-store'}});
    record.referenceImage={path:objectPath,name:imageData.name,contentType:imageData.contentType,size:imageData.size};
   }
-  await ref.set(record);
+  const db=adminDb();
+  const batch=db.batch();
+  batch.set(ref,record);
+  batch.create(db.collection(EVENTS).doc(ref.id),newEvent(ref.id,record));
+  await batch.commit();
   stored=null;
+  try{after(async()=>{try{await dispatchEvent(db,ref.id)}catch{console.error('SHANERYN notification dispatch pending')}})}catch{console.error('SHANERYN notification scheduled for queue processing')}
   return send({ok:true,reference},201);
  }catch(error){
   if(stored)try{await stored.delete({ignoreNotFound:true})}catch(e){console.error('Could not clean up failed reference upload:',e.message)}

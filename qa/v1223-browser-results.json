@@ -1,0 +1,32 @@
+[
+  {
+    "viewport": 1440,
+    "mode": "offline controlled image state fixture",
+    "same_image_preview": "pass",
+    "dynamic_image": "pass",
+    "svg_arrow": "pass",
+    "retry_mutations": 3,
+    "failure_state": "pass",
+    "browser_errors": []
+  },
+  {
+    "viewport": 390,
+    "mode": "offline controlled image state fixture",
+    "same_image_preview": "pass",
+    "dynamic_image": "pass",
+    "svg_arrow": "pass",
+    "retry_mutations": 3,
+    "failure_state": "pass",
+    "browser_errors": []
+  },
+  {
+    "viewport": 320,
+    "mode": "offline controlled image state fixture",
+    "same_image_preview": "pass",
+    "dynamic_image": "pass",
+    "svg_arrow": "pass",
+    "retry_mutations": 3,
+    "failure_state": "pass",
+    "browser_errors": []
+  }
+]

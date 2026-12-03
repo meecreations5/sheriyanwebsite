@@ -22,7 +22,7 @@ check(!needsBespokePhone({source:'/styling-services',fields:{service:'Occasion S
 check(validCustomerPhone('+91 98765 43210')&&!validCustomerPhone('123'),'Phone format validation');
 const api=read('app/api/requests/route.js');
 check(api.includes('request.formData()')&&api.includes('adminBucket().file(objectPath)'), 'Private multipart reference images accepted and saved');
-check(api.includes("private/customer-references/")&&api.includes('await ref.set(record)'),'Image metadata attached to saved enquiry');
+check(api.includes("private/customer-references/")&&api.includes('batch.set(ref,record)')&&api.includes('await batch.commit()'),'Image metadata attached to saved enquiry');
 check(api.includes('await stored.delete({ignoreNotFound:true})'),'Failed writes clean up uploaded photos');
 check(api.includes('needsBespokePhone(input)&&!validCustomerPhone(phone)'),'Server rejects Bespoke enquiries with missing phone');
 const imageRoute=read('app/api/admin/requests/reference/[id]/route.js');

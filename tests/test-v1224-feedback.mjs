@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {FEEDBACK_FIELDS,feedbackValue,validFeedbackValue,feedbackContactLinks} from '../lib/client-feedback-v1224.mjs';
+import {CONTENT_FIELDS,validateContentValues} from '../lib/content-control.mjs';
+import {defaultSettings,renderEmail,sampleRecord} from '../lib/notification-templates.mjs';
+const read=p=>fs.readFileSync(p,'utf8');
+for(const k of Object.keys(FEEDBACK_FIELDS)){assert.deepEqual(CONTENT_FIELDS[k],FEEDBACK_FIELDS[k]);assert.equal(feedbackValue({},k),FEEDBACK_FIELDS[k].default);}
+assert.equal(feedbackValue({},'lookSignatureV1224'),'HANDCRAFTED');
+assert.equal(feedbackValue({},'lookRelatedTitleV1224'),'');
+assert.equal(feedbackValue({},'savedAdded'),'Added to Saved Looks');
+assert.equal(feedbackValue({},'measurementHeadingV1224'),'Body measurements in inches (in)');
+assert.equal(feedbackValue({},'menuOrderV1224').split(',').length,9);
+assert.equal(validFeedbackValue('menuOrderV1224','home,home'),false);
+assert.throws(()=>validateContentValues({menuOrderV1224:'home,unknown'}));
+assert.throws(()=>validateContentValues({founderDesktopSize:'100'}));
+assert.throws(()=>validateContentValues({bespokeStepDescriptions:'maybe'}));
+assert.throws(()=>validateContentValues({footerDeliveryLinkV1224:'javascript:alert(1)'}));
+assert.deepEqual(validateContentValues({lookSignatureV1224:'Handmade',lookRelatedTitleV1224:'',menuOrderV1224:'home,collection,saved'}),{lookSignatureV1224:'Handmade',lookRelatedTitleV1224:'',menuOrderV1224:'home,collection,saved'});
+console.log('PASS V1.22.4: feedback defaults, complete registry registration, explicit blank values, safe menu order, sizes and URLs');
+const cfg={contact:{email:'studio@example.com',whatsapp:'+91 90000 00000'},social:{instagram:'https://www.instagram.com/example/'},contentControl:{values:{contactWhatsAppV1224:'Chat with us'}}};
+assert.deepEqual(feedbackContactLinks(cfg).map(x=>x.href),['mailto:studio@example.com','https://wa.me/919000000000','https://www.instagram.com/example/']);
+assert.deepEqual(feedbackContactLinks({contact:{email:'bad',whatsapp:'https://evil.example/919000000000'},social:{instagram:'https://instagram.com.evil.example/test'}}),[]);
+const templates=defaultSettings({}).templates;for(const [id,t] of Object.entries(templates)){const audience=id.endsWith('_customer')?'customer':'internal';const output=renderEmail(t,sampleRecord,audience,undefined,undefined,{siteSettings:cfg});if(audience==='customer'){assert.match(output.htmlContent,/https:\/\/wa\.me\/919000000000/);assert.match(output.textContent,/Chat with us/);assert.match(output.htmlContent,/https:\/\/www\.instagram\.com\/example\//);}else assert.doesNotMatch(output.htmlContent,/wa\.me/);}
+console.log('PASS V1.22.4: configured contact channels, invalid URL rejection and all 22 email renders (customer contact links only)');
+assert.ok(read('lib/render-page.js').indexOf('applyClientFeedback($,page,settings)')>read('lib/render-page.js').indexOf('applyAppointmentContent($,page)'));
+assert.match(read('public/desktop-v49.js'),/garmentInstructionV1224/);
+assert.match(read('public/signature-v51.js'),/savedAdded/);
+assert.match(read('public/feedback-v3.js'),/measurementGroupV1224/);
+assert.match(read('lib/client-feedback-v1224.mjs'),/data-sh-appointment-privacy/);
+assert.match(read('public/cms-public-forms.js'),/data-sh-appointment-privacy/);
+assert.match(read('lib/client-feedback-v1224.mjs'),/\[name=requirements\].*remove\(\)/);
+assert.match(read('lib/notification-engine.mjs'),/\.\.\.media,siteSettings/);
+assert.match(read('app/api/admin/notifications/route.js'),/\{siteSettings,productPhoto/);
+assert.match(read('lib/page-presentation.mjs'),/client-feedback-v1224.css/);
+console.log('PASS V1.22.4: post-legacy rendering, dynamic messages, privacy-note deduplication, email preview/dispatch and CSS wiring (source checks)');

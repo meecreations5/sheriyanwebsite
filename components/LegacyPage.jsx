@@ -1,5 +1,7 @@
-import {optimiseMarkup} from '@/lib/optimise-markup';
-import {publicMediaPath} from '@/lib/seo-utils';
+import {mediaPreview} from '@/lib/media-optimisation.mjs';
+import {heroSources} from '@/lib/hero-performance.mjs';
+import imageManifest from '@/data/optimized-images.json';
+import mediaPreviews from '@/data/media-previews.json';
 import {publicSiteOrigin} from '@/lib/seo-utils';
 import {structuredData,safeJsonLd} from '@/lib/structured-data.mjs';
 import {accessoryPath,accessoryCollectionPath,accessoryCategoryPath} from '@/lib/catalogue-model.mjs';
@@ -28,9 +30,10 @@ export default async function LegacyPage({slug,activeProductId=null,curatedColle
  const products=slug==='look'?decorateLookAccessories(baseProducts,accessories):baseProducts;
  if(!page||page.visible===false)notFound();
  const appointmentServices=['appointment','styling-services'].includes(slug)?await Promise.all([loadPage('styling-services'),loadPage('bespoke')]):[];
+ const hero=slug==='index'?heroSources(page,imageManifest,process.env.SHANERYN_IMAGE_OPTIMIZER==='1'):null;
  const markup=withBespokeRenderFallback(slug,
   ()=>renderPage(page,products,settings,forms,curatedCollections,curatedCollection,categories,activeProductId,
-    {appointmentServices,accessories,accessoryCategories,accessoryCollection,accessoryCategory,activeClothingCategory,activeAccessory:accessories.find(a=>a.id===activeAccessoryId)||null}),
+    {heroSources:hero,appointmentServices,accessories,accessoryCategories,accessoryCollection,accessoryCategory,activeClothingCategory,activeAccessory:accessories.find(a=>a.id===activeAccessoryId)||null}),
   ()=>pageSeed('bespoke')?.bodyHtml||'<main id="main-content"><p>Our Bespoke collection is temporarily unavailable. Please try again.</p></main>'
  );
  // The CMS may contain Firestore Timestamp instances (e.g. product.updatedAt).
@@ -38,13 +41,13 @@ export default async function LegacyPage({slug,activeProductId=null,curatedColle
  const clientProps=toPlainClientData({
   scripts:page.scripts,
   products:products.map(p=>({...p,publicPath:productPath(p)})),
-  settings:{founderLinkedin:settings.founderLinkedin,social:settings.social,contact:settings.contact},collections:categories,curatedCollections,
+  settings:{contentValues:settings.contentControl?.values||{},founderLinkedin:settings.founderLinkedin,social:settings.social,contact:settings.contact},collections:categories,curatedCollections,
   page:{slug:page.slug,name:page.name,title:page.title,bodyAttrs:page.bodyAttrs,heroImages:page.heroImages,filmMedia:page.filmMedia,fields:(page.fields||[]).filter(f=>f.kind==='background'&&f.section==='s-000'),patches:Object.fromEntries((page.fields||[]).filter(f=>f.kind==='background'&&f.section==='s-000'&&page.patches?.[f.id]).map(f=>[f.id,page.patches[f.id]]))},activeProductId,activeClothingCategoryId:activeClothingCategory?.id||null,remoteImageOptimisation:process.env.SHANERYN_IMAGE_OPTIMIZER==='1'
  });
- const heroField=page.fields?.find(f=>f.kind==='background'&&f.section==='s-000');
- const defaultHero=page.patches?.[heroField?.id]?.value||heroField?.value;
- const desktopHero=slug==='index'?publicMediaPath(page.heroImages?.desktop||defaultHero):'';
- const mobileHero=slug==='index'?publicMediaPath(page.heroImages?.mobile||page.heroImages?.desktop||defaultHero):'';
+ const remote=process.env.SHANERYN_IMAGE_OPTIMIZER==='1';
+ const desktopPreview=mediaPreview(hero?.desktopOriginal,mediaPreviews,remote);const mobilePreview=mediaPreview(hero?.mobileOriginal,mediaPreviews,remote);
+ const desktopHero=hero&&!hero.hidden?hero.desktop:'';
+ const mobileHero=hero&&!hero.hidden?hero.mobile:'';
  const brandAccent=String(settings?.branding?.accent||'').trim();
  const customAccent=/^#[a-f0-9]{6}$/i.test(brandAccent)&&brandAccent.toLowerCase()!=='#c33583'?brandAccent:null;
  const product=activeProductId?products.find(p=>p.id===activeProductId):null;
@@ -52,11 +55,12 @@ export default async function LegacyPage({slug,activeProductId=null,curatedColle
  const path=product?productPath(product):accessory?accessoryPath(accessory):activeClothingCategory?clothingCategoryPath(activeClothingCategory):curatedCollection?'/collections/'+encodeURIComponent(curatedCollection.id):accessoryCollection?accessoryCollectionPath(accessoryCollection):accessoryCategory?accessoryCategoryPath(accessoryCategory):slug==='index'?'/':'/'+slug;
  const schema=structuredData({origin:publicSiteOrigin(),slug:page.name||slug,settings,product,accessory,category:activeClothingCategory||accessoryCategory,collection:curatedCollection||accessoryCollection,path});
  return <>
-  {desktopHero&&desktopHero===mobileHero?<link rel="preload" as="image" href={desktopHero}/>:<>{desktopHero&&<link rel="preload" as="image" href={desktopHero} media="(min-width: 721px)"/>}{mobileHero&&<link rel="preload" as="image" href={mobileHero} media="(max-width: 720px)"/>}</>}
+  {desktopHero&&desktopHero===mobileHero?<link rel="preload" as="image" fetchPriority="high" href={desktopHero}/>:<>{desktopHero&&<link rel="preload" as="image" fetchPriority="high" href={desktopHero} media="(min-width: 721px)"/>}{mobileHero&&<link rel="preload" as="image" fetchPriority="high" href={mobileHero} media="(max-width: 720px)"/>}</>}
+  {hero&&<style>{`#hero-image[data-sh-server-hero]:not([data-sh-draft-hero]){background-image:var(--sh-hero-desktop)${desktopPreview?',url("'+desktopPreview+'")':''}}@media(max-width:720px){#hero-image[data-sh-server-hero]:not([data-sh-draft-hero]){background-image:var(--sh-hero-mobile)${mobilePreview?',url("'+mobilePreview+'")':''}}}#hero-image[data-sh-draft-hero]{background-image:var(--sh-hero-desktop)}@media(max-width:720px){#hero-image[data-sh-draft-hero]{background-image:var(--sh-hero-mobile)}}`}</style>}
   {schema&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:safeJsonLd(schema)}}/>}
   {customAccent&&<style>{`:root{--accent:${customAccent};--ep-accent:${customAccent};--home-accent:${customAccent};--signature-magenta:${customAccent}}`}</style>}
-  {publicPageStyles(page,slug).map(sheet=><link rel="stylesheet" href={'/'+sheet+'?v='+(['footer-redesign.css','shaneryn-forms-labels-v1208.css'].includes(sheet)?'1221':['shaneryn-final-v119.css','shaneryn-feedback-v1195.css','shaneryn-typography-v1205.css'].includes(sheet)?'1216':sheet==='shaneryn-catalogue-v1193.css'?'1217':sheet==='contact-v67.css'?'1215':sheet==='signature-v51.css'?'1220':'1213')} key={sheet}/>)}
-  <div className="shaneryn-public-site" data-cms-page={slug} data-legacy-page={page.bodyAttrs?.['data-page']||slug} dangerouslySetInnerHTML={{__html:optimiseMarkup(markup)}} suppressHydrationWarning/>
+  {publicPageStyles(page,slug).map(sheet=><link rel="stylesheet" href={'/'+sheet+'?v='+(['footer-redesign.css','shaneryn-forms-labels-v1208.css'].includes(sheet)?'12201':['shaneryn-final-v119.css','shaneryn-feedback-v1195.css','shaneryn-typography-v1205.css'].includes(sheet)?'1216':sheet==='shaneryn-catalogue-v1193.css'?'1217':sheet==='contact-v67.css'?'1215':sheet==='signature-v51.css'?'1220':sheet==='media-loader-v1222.css'?'12203':'1213')} key={sheet}/>)}
+  <div className="shaneryn-public-site" data-cms-page={slug} data-legacy-page={page.bodyAttrs?.['data-page']||slug} dangerouslySetInnerHTML={{__html:markup}} suppressHydrationWarning/>
   <LegacyScripts {...clientProps}/>
  </>
 }

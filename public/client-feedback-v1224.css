@@ -1,0 +1,12 @@
+/* Targeted changes only; keep original responsive geometry and typography. */
+html body[data-page="story-page"] .shaneryn-public-site .v63-story-founder .shaneryn-my-story p.shaneryn-my-story-paragraph{font-size:var(--sh-founder-desktop,16px)!important;font-weight:400!important}
+@media(max-width:767px){html body[data-page="story-page"] .shaneryn-public-site .v63-story-founder .shaneryn-my-story p.shaneryn-my-story-paragraph{font-size:var(--sh-founder-mobile,14px)!important}}
+.sh1224-related .ep-card-caption{display:none!important}
+.sh1224-measure-legend[data-sh-visually-hidden]{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important}
+.site-footer .sh1224-footer-grid{grid-template-columns:repeat(5,minmax(0,1fr));max-width:1100px;gap:24px}
+.site-footer .sh1224-footer-grid p{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.sh1224-assistance{margin:20px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:13px}.sh1224-assistance p{width:100%;margin:0}.sh1224-assistance a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:767px){body[data-page] .site-footer .sh1224-footer-grid .footer-col{padding:8px 0!important}.site-footer .sh1224-footer-grid p{text-align:left}}
+
+.site-footer .sh1224-footer-location a svg{width:16px;height:16px;vertical-align:middle;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.5}
+@media(max-width:767px){body[data-page] .site-footer .sh1224-footer-location.sh120-collapsed>:not(h4){display:block!important}.site-footer .sh1224-footer-location .sh120-footer-toggle{pointer-events:none}.site-footer .sh1224-footer-location .sh120-footer-heading{display:block!important}.site-footer .sh1224-footer-location .sh120-footer-toggle{display:none!important}}

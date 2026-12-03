@@ -33,7 +33,7 @@
   document.body.classList.toggle('sh1207-after-gallery',hide);
   document.body.classList.toggle('sh1207-overlay-active',blocked);
  };
- const detailsButton=document.createElement('button');detailsButton.type='button';detailsButton.className='sh1203-panel-details';detailsButton.textContent='View details & measurements';
+ const detailsButton=document.createElement('button');detailsButton.type='button';detailsButton.className='sh1203-panel-details';detailsButton.textContent=(window.SHANERYN_COPY?.("viewMeasurements","View details & measurements")??"View details & measurements");
  const nav=$('.sh120-nav');
  const go=(node)=>{if(!node)return;const y=node.getBoundingClientRect().top-scroll.getBoundingClientRect().top+scroll.scrollTop-(nav?.offsetHeight||0);scroll.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
  detailsButton.addEventListener('click',()=>go(detail));

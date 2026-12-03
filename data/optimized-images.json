@@ -203,5 +203,696 @@
         "bytes": 41556
       }
     ]
+  },
+  "/assets/visual_17.jpg": {
+    "width": 1200,
+    "height": 1900,
+    "originalBytes": 171357,
+    "variants": [
+      {
+        "src": "/optimized/media-f5c4b90905a02b57-480.webp",
+        "width": 480,
+        "bytes": 28620
+      },
+      {
+        "src": "/optimized/media-f5c4b90905a02b57-960.webp",
+        "width": 960,
+        "bytes": 80588
+      },
+      {
+        "src": "/optimized/media-f5c4b90905a02b57-1200.webp",
+        "width": 1200,
+        "bytes": 82670
+      }
+    ]
+  },
+  "/assets/visual_03.jpg": {
+    "width": 1968,
+    "height": 1848,
+    "originalBytes": 229523,
+    "variants": [
+      {
+        "src": "/optimized/media-b5a62adb29892873-480.webp",
+        "width": 480,
+        "bytes": 16704
+      },
+      {
+        "src": "/optimized/media-b5a62adb29892873-960.webp",
+        "width": 960,
+        "bytes": 54810
+      },
+      {
+        "src": "/optimized/media-b5a62adb29892873-1440.webp",
+        "width": 1440,
+        "bytes": 64340
+      }
+    ]
+  },
+  "/assets/visual_14.jpg": {
+    "width": 1888,
+    "height": 1900,
+    "originalBytes": 207693,
+    "variants": [
+      {
+        "src": "/optimized/media-7c4ffc05520b15b0-480.webp",
+        "width": 480,
+        "bytes": 18140
+      },
+      {
+        "src": "/optimized/media-7c4ffc05520b15b0-960.webp",
+        "width": 960,
+        "bytes": 50192
+      },
+      {
+        "src": "/optimized/media-7c4ffc05520b15b0-1440.webp",
+        "width": 1440,
+        "bytes": 67980
+      }
+    ]
+  },
+  "/assets/visual_10.jpg": {
+    "width": 1900,
+    "height": 1667,
+    "originalBytes": 150453,
+    "variants": [
+      {
+        "src": "/optimized/media-65614b76d34fb6c7-480.webp",
+        "width": 480,
+        "bytes": 10460
+      },
+      {
+        "src": "/optimized/media-65614b76d34fb6c7-960.webp",
+        "width": 960,
+        "bytes": 32908
+      },
+      {
+        "src": "/optimized/media-65614b76d34fb6c7-1440.webp",
+        "width": 1440,
+        "bytes": 44176
+      }
+    ]
+  },
+  "/assets/hero-mobile-03.jpg": {
+    "width": 900,
+    "height": 1350,
+    "originalBytes": 157404,
+    "variants": [
+      {
+        "src": "/optimized/media-73cdd750dd786391-480.webp",
+        "width": 480,
+        "bytes": 37092
+      },
+      {
+        "src": "/optimized/media-73cdd750dd786391-900.webp",
+        "width": 900,
+        "bytes": 93708
+      }
+    ]
+  },
+  "/assets/visual_13.jpg": {
+    "width": 1968,
+    "height": 1848,
+    "originalBytes": 229523,
+    "variants": [
+      {
+        "src": "/optimized/media-72df448b04ad0c03-480.webp",
+        "width": 480,
+        "bytes": 16704
+      },
+      {
+        "src": "/optimized/media-72df448b04ad0c03-960.webp",
+        "width": 960,
+        "bytes": 54810
+      },
+      {
+        "src": "/optimized/media-72df448b04ad0c03-1440.webp",
+        "width": 1440,
+        "bytes": 64340
+      }
+    ]
+  },
+  "/assets/hero-desktop-03.jpg": {
+    "width": 1920,
+    "height": 1080,
+    "originalBytes": 201568,
+    "variants": [
+      {
+        "src": "/optimized/media-1b367fa99563a781-480.webp",
+        "width": 480,
+        "bytes": 14924
+      },
+      {
+        "src": "/optimized/media-1b367fa99563a781-960.webp",
+        "width": 960,
+        "bytes": 48416
+      },
+      {
+        "src": "/optimized/media-1b367fa99563a781-1440.webp",
+        "width": 1440,
+        "bytes": 69000
+      }
+    ]
+  },
+  "/assets/visual_05.jpg": {
+    "width": 1888,
+    "height": 1900,
+    "originalBytes": 207693,
+    "variants": [
+      {
+        "src": "/optimized/media-00ee2718318a88dc-480.webp",
+        "width": 480,
+        "bytes": 18140
+      },
+      {
+        "src": "/optimized/media-00ee2718318a88dc-960.webp",
+        "width": 960,
+        "bytes": 50192
+      },
+      {
+        "src": "/optimized/media-00ee2718318a88dc-1440.webp",
+        "width": 1440,
+        "bytes": 67980
+      }
+    ]
+  },
+  "/assets/hero_reference.jpg": {
+    "width": 1394,
+    "height": 762,
+    "originalBytes": 160426,
+    "variants": [
+      {
+        "src": "/optimized/media-45b87f135ec42386-480.webp",
+        "width": 480,
+        "bytes": 11300
+      },
+      {
+        "src": "/optimized/media-45b87f135ec42386-960.webp",
+        "width": 960,
+        "bytes": 44788
+      },
+      {
+        "src": "/optimized/media-45b87f135ec42386-1394.webp",
+        "width": 1394,
+        "bytes": 62970
+      }
+    ]
+  },
+  "/assets/visual_16.jpg": {
+    "width": 1270,
+    "height": 1900,
+    "originalBytes": 182555,
+    "variants": [
+      {
+        "src": "/optimized/media-c70dc3c5e5a43dcf-480.webp",
+        "width": 480,
+        "bytes": 24904
+      },
+      {
+        "src": "/optimized/media-c70dc3c5e5a43dcf-960.webp",
+        "width": 960,
+        "bytes": 82922
+      },
+      {
+        "src": "/optimized/media-c70dc3c5e5a43dcf-1270.webp",
+        "width": 1270,
+        "bytes": 84712
+      }
+    ]
+  },
+  "/assets/hero-desktop-01.jpg": {
+    "width": 1920,
+    "height": 1080,
+    "originalBytes": 221139,
+    "variants": [
+      {
+        "src": "/optimized/media-e645e7578d9bac03-480.webp",
+        "width": 480,
+        "bytes": 14640
+      },
+      {
+        "src": "/optimized/media-e645e7578d9bac03-960.webp",
+        "width": 960,
+        "bytes": 51844
+      },
+      {
+        "src": "/optimized/media-e645e7578d9bac03-1440.webp",
+        "width": 1440,
+        "bytes": 77228
+      }
+    ]
+  },
+  "/assets/occasion-drive/starlight-editorial.webp": {
+    "width": 1200,
+    "height": 1600,
+    "originalBytes": 192822,
+    "variants": [
+      {
+        "src": "/optimized/media-3fbc688c7d1b2396-480.webp",
+        "width": 480,
+        "bytes": 35306
+      },
+      {
+        "src": "/optimized/media-3fbc688c7d1b2396-960.webp",
+        "width": 960,
+        "bytes": 139476
+      },
+      {
+        "src": "/optimized/media-3fbc688c7d1b2396-1200.webp",
+        "width": 1200,
+        "bytes": 169406
+      }
+    ]
+  },
+  "/assets/occasion-drive/blaze-editorial.webp": {
+    "width": 1200,
+    "height": 1800,
+    "originalBytes": 155458,
+    "variants": [
+      {
+        "src": "/optimized/media-748d4bd0bece0e85-480.webp",
+        "width": 480,
+        "bytes": 33862
+      },
+      {
+        "src": "/optimized/media-748d4bd0bece0e85-960.webp",
+        "width": 960,
+        "bytes": 114558
+      },
+      {
+        "src": "/optimized/media-748d4bd0bece0e85-1200.webp",
+        "width": 1200,
+        "bytes": 132960
+      }
+    ]
+  },
+  "/assets/drive-selected/fire-heart-new-drop.webp": {
+    "width": 1450,
+    "height": 2175,
+    "originalBytes": 178494,
+    "variants": [
+      {
+        "src": "/optimized/media-807fc6ba0836cf5e-480.webp",
+        "width": 480,
+        "bytes": 19060
+      },
+      {
+        "src": "/optimized/media-807fc6ba0836cf5e-960.webp",
+        "width": 960,
+        "bytes": 81638
+      },
+      {
+        "src": "/optimized/media-807fc6ba0836cf5e-1440.webp",
+        "width": 1440,
+        "bytes": 124008
+      }
+    ]
+  },
+  "/assets/past-work/past-work-11.webp": {
+    "width": 800,
+    "height": 1066,
+    "originalBytes": 186800,
+    "variants": [
+      {
+        "src": "/optimized/media-ceb872515aea69e2-480.webp",
+        "width": 480,
+        "bytes": 86150
+      },
+      {
+        "src": "/optimized/media-ceb872515aea69e2-800.webp",
+        "width": 800,
+        "bytes": 171904
+      }
+    ]
+  },
+  "/assets/past-work/past-work-05.webp": {
+    "width": 856,
+    "height": 1280,
+    "originalBytes": 180590,
+    "variants": [
+      {
+        "src": "/optimized/media-eda238e97a6e0d8f-480.webp",
+        "width": 480,
+        "bytes": 70122
+      },
+      {
+        "src": "/optimized/media-eda238e97a6e0d8f-856.webp",
+        "width": 856,
+        "bytes": 163718
+      }
+    ]
+  },
+  "/assets/past-work/past-work-16.webp": {
+    "width": 960,
+    "height": 1280,
+    "originalBytes": 210326,
+    "variants": [
+      {
+        "src": "/optimized/media-512116bc84ade4b3-480.webp",
+        "width": 480,
+        "bytes": 66444
+      },
+      {
+        "src": "/optimized/media-512116bc84ade4b3-960.webp",
+        "width": 960,
+        "bytes": 187024
+      }
+    ]
+  },
+  "/assets/past-work/past-work-02.webp": {
+    "width": 800,
+    "height": 1066,
+    "originalBytes": 175356,
+    "variants": [
+      {
+        "src": "/optimized/media-cc27a8a58960efa1-480.webp",
+        "width": 480,
+        "bytes": 80354
+      },
+      {
+        "src": "/optimized/media-cc27a8a58960efa1-800.webp",
+        "width": 800,
+        "bytes": 161714
+      }
+    ]
+  },
+  "/assets/collection-full/blaze.webp": {
+    "width": 1250,
+    "height": 1875,
+    "originalBytes": 205478,
+    "variants": [
+      {
+        "src": "/optimized/media-9461033f09f408d3-480.webp",
+        "width": 480,
+        "bytes": 34008
+      },
+      {
+        "src": "/optimized/media-9461033f09f408d3-960.webp",
+        "width": 960,
+        "bytes": 118694
+      },
+      {
+        "src": "/optimized/media-9461033f09f408d3-1250.webp",
+        "width": 1250,
+        "bytes": 154474
+      }
+    ]
+  },
+  "/assets/collection-full/starlight.webp": {
+    "width": 1250,
+    "height": 1667,
+    "originalBytes": 241210,
+    "variants": [
+      {
+        "src": "/optimized/media-c4e6ed63ee2638cf-480.webp",
+        "width": 480,
+        "bytes": 35526
+      },
+      {
+        "src": "/optimized/media-c4e6ed63ee2638cf-960.webp",
+        "width": 960,
+        "bytes": 142886
+      },
+      {
+        "src": "/optimized/media-c4e6ed63ee2638cf-1250.webp",
+        "width": 1250,
+        "bytes": 191738
+      }
+    ]
+  },
+  "/assets/collection-full/urashima-taro.webp": {
+    "width": 1250,
+    "height": 1875,
+    "originalBytes": 238824,
+    "variants": [
+      {
+        "src": "/optimized/media-e0ce1e4562f2c7c5-480.webp",
+        "width": 480,
+        "bytes": 38488
+      },
+      {
+        "src": "/optimized/media-e0ce1e4562f2c7c5-960.webp",
+        "width": 960,
+        "bytes": 152278
+      },
+      {
+        "src": "/optimized/media-e0ce1e4562f2c7c5-1250.webp",
+        "width": 1250,
+        "bytes": 197718
+      }
+    ]
+  },
+  "/assets/collection-full/dawn-and-dusk.webp": {
+    "width": 1250,
+    "height": 1875,
+    "originalBytes": 230782,
+    "variants": [
+      {
+        "src": "/optimized/media-76ca537940cab133-480.webp",
+        "width": 480,
+        "bytes": 34804
+      },
+      {
+        "src": "/optimized/media-76ca537940cab133-960.webp",
+        "width": 960,
+        "bytes": 125806
+      },
+      {
+        "src": "/optimized/media-76ca537940cab133-1250.webp",
+        "width": 1250,
+        "bytes": 179074
+      }
+    ]
+  },
+  "/assets/collection-full/sunshine.webp": {
+    "width": 1250,
+    "height": 1875,
+    "originalBytes": 180110,
+    "variants": [
+      {
+        "src": "/optimized/media-375453528c7c2877-480.webp",
+        "width": 480,
+        "bytes": 30232
+      },
+      {
+        "src": "/optimized/media-375453528c7c2877-960.webp",
+        "width": 960,
+        "bytes": 108814
+      },
+      {
+        "src": "/optimized/media-375453528c7c2877-1250.webp",
+        "width": 1250,
+        "bytes": 141604
+      }
+    ]
+  },
+  "/assets/brand/Shaneryn6834.webp": {
+    "width": 1365,
+    "height": 2048,
+    "originalBytes": 207850,
+    "variants": [
+      {
+        "src": "/optimized/media-62fd89386085d676-480.webp",
+        "width": 480,
+        "bytes": 33452
+      },
+      {
+        "src": "/optimized/media-62fd89386085d676-960.webp",
+        "width": 960,
+        "bytes": 112012
+      },
+      {
+        "src": "/optimized/media-62fd89386085d676-1365.webp",
+        "width": 1365,
+        "bytes": 158050
+      }
+    ]
+  },
+  "/assets/brand/Shaneryn7243.webp": {
+    "width": 1365,
+    "height": 2048,
+    "originalBytes": 208536,
+    "variants": [
+      {
+        "src": "/optimized/media-d3bff19764a3c5f2-480.webp",
+        "width": 480,
+        "bytes": 29414
+      },
+      {
+        "src": "/optimized/media-d3bff19764a3c5f2-960.webp",
+        "width": 960,
+        "bytes": 103036
+      },
+      {
+        "src": "/optimized/media-d3bff19764a3c5f2-1365.webp",
+        "width": 1365,
+        "bytes": 164586
+      }
+    ]
+  },
+  "/assets/brand/Shaneryn7047.webp": {
+    "width": 1365,
+    "height": 2048,
+    "originalBytes": 152136,
+    "variants": [
+      {
+        "src": "/optimized/media-21f29fc09c8b570e-480.webp",
+        "width": 480,
+        "bytes": 21746
+      },
+      {
+        "src": "/optimized/media-21f29fc09c8b570e-960.webp",
+        "width": 960,
+        "bytes": 88612
+      },
+      {
+        "src": "/optimized/media-21f29fc09c8b570e-1365.webp",
+        "width": 1365,
+        "bytes": 136576
+      }
+    ]
+  },
+  "/assets/brand/Shaneryn7061.webp": {
+    "width": 1365,
+    "height": 2048,
+    "originalBytes": 156136,
+    "variants": [
+      {
+        "src": "/optimized/media-301c5106c900cebf-480.webp",
+        "width": 480,
+        "bytes": 18834
+      },
+      {
+        "src": "/optimized/media-301c5106c900cebf-960.webp",
+        "width": 960,
+        "bytes": 80792
+      },
+      {
+        "src": "/optimized/media-301c5106c900cebf-1365.webp",
+        "width": 1365,
+        "bytes": 134310
+      }
+    ]
+  },
+  "/assets/brand/Shaneryn6713.webp": {
+    "width": 1535,
+    "height": 2048,
+    "originalBytes": 242022,
+    "variants": [
+      {
+        "src": "/optimized/media-1dcf1d3bb28607a3-480.webp",
+        "width": 480,
+        "bytes": 32060
+      },
+      {
+        "src": "/optimized/media-1dcf1d3bb28607a3-960.webp",
+        "width": 960,
+        "bytes": 108834
+      },
+      {
+        "src": "/optimized/media-1dcf1d3bb28607a3-1440.webp",
+        "width": 1440,
+        "bytes": 164014
+      }
+    ]
+  },
+  "/assets/product-detail/fire-and-heart/05.webp": {
+    "width": 1680,
+    "height": 2100,
+    "originalBytes": 211688,
+    "variants": [
+      {
+        "src": "/optimized/media-91fef9b6b171bd6c-480.webp",
+        "width": 480,
+        "bytes": 22292
+      },
+      {
+        "src": "/optimized/media-91fef9b6b171bd6c-960.webp",
+        "width": 960,
+        "bytes": 93162
+      },
+      {
+        "src": "/optimized/media-91fef9b6b171bd6c-1440.webp",
+        "width": 1440,
+        "bytes": 151852
+      }
+    ]
+  },
+  "/assets/product-detail/fire-and-heart/04.webp": {
+    "width": 1680,
+    "height": 2100,
+    "originalBytes": 200002,
+    "variants": [
+      {
+        "src": "/optimized/media-c28a4aa8686089ce-480.webp",
+        "width": 480,
+        "bytes": 17938
+      },
+      {
+        "src": "/optimized/media-c28a4aa8686089ce-960.webp",
+        "width": 960,
+        "bytes": 81158
+      },
+      {
+        "src": "/optimized/media-c28a4aa8686089ce-1440.webp",
+        "width": 1440,
+        "bytes": 140668
+      }
+    ]
+  },
+  "/assets/product-detail/bellona/04.webp": {
+    "width": 1200,
+    "height": 1800,
+    "originalBytes": 219020,
+    "variants": [
+      {
+        "src": "/optimized/media-0cc8cf33d62eae63-480.webp",
+        "width": 480,
+        "bytes": 41274
+      },
+      {
+        "src": "/optimized/media-0cc8cf33d62eae63-960.webp",
+        "width": 960,
+        "bytes": 167926
+      },
+      {
+        "src": "/optimized/media-0cc8cf33d62eae63-1200.webp",
+        "width": 1200,
+        "bytes": 200064
+      }
+    ]
+  },
+  "/assets/product-detail/lozen/04.webp": {
+    "width": 1400,
+    "height": 2100,
+    "originalBytes": 173454,
+    "variants": [
+      {
+        "src": "/optimized/media-e33f291b23b0bfd5-480.webp",
+        "width": 480,
+        "bytes": 36042
+      },
+      {
+        "src": "/optimized/media-e33f291b23b0bfd5-960.webp",
+        "width": 960,
+        "bytes": 115538
+      }
+    ]
+  },
+  "/assets/product-detail/starlight/04.webp": {
+    "width": 1400,
+    "height": 2100,
+    "originalBytes": 150642,
+    "variants": [
+      {
+        "src": "/optimized/media-711ccec06512afcd-480.webp",
+        "width": 480,
+        "bytes": 35724
+      },
+      {
+        "src": "/optimized/media-711ccec06512afcd-960.webp",
+        "width": 960,
+        "bytes": 92926
+      }
+    ]
   }
 }

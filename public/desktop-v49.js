@@ -14,7 +14,7 @@
    const refresh=()=>{
      if(!help)return;
      const active=buttons.find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.measureMode||'garment';
-     help.textContent=messages[active];
+     help.textContent=active==='garment'?(globalThis.window?.SHANERYN_COPY?.("garmentInstructionV1224","Select a garment, then enter its measurements.")??"Select a garment, then enter its measurements."):messages[active];
    };
    buttons.forEach(button=>button.addEventListener('click',()=>requestAnimationFrame(refresh)));
    refresh();
@@ -25,13 +25,13 @@
    const context=$('#v49-contact-context');
    if(context && (service||look)){
      let text='Your enquiry is ready to personalise.';
-     if(service && look)text=`You're enquiring about ${service}, regarding ${look}. You can edit every field before preparing an email.`;
+     if(service && look)text=`You're enquiring about ${service}, regarding ${look}. You can edit every field before submitting your enquiry.`;
      else if(service)text=`You're enquiring about ${service}. Please tell us what you have in mind.`;
      else if(look)text=`You're enquiring about ${look}. You can add any details or questions below.`;
      context.textContent=text;context.hidden=false;
    }
    // Let the user know exactly what the website will do before they type.
    const submit=$('#ep-contact-submit');
-   if(submit){submit.setAttribute('aria-label','Open an email draft to SHANERYN (does not send automatically)');}
+   if(submit&&!submit.hasAttribute('aria-label'))submit.setAttribute('aria-label',submit.textContent.trim());
  }
 })();

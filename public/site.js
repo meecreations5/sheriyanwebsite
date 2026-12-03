@@ -26,6 +26,8 @@
     const config=(window.SHANERYN_SITE_CONFIG||{}).hero||{};
     const slides=(config.slides||[]).filter(p=>p.desktop&&p.mobile); if(!slides.length)return;
     const single=config.mode==='single'||slides.length===1;
+    // The published single hero is already rendered by the server, including responsive CSS.
+    if(single&&image.hasAttribute('data-sh-server-hero'))return;
     const indicators=all('[data-slide-index]',el);let idx=0,locked=false,changeTimer=null;
     const nav=el.querySelector('.hero-bottom'),side=el.querySelector('.hero-side');
     if(nav)nav.hidden=single;if(side)side.hidden=single;

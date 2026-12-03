@@ -11,7 +11,7 @@
   const zone=$('#v67-book-zone');
   const email=String(window.SHANERYN_CONTACT?.email||'').trim();
   const emailReady=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  if (submit) submit.innerHTML='SEND APPOINTMENT REQUEST'+' <span aria-hidden="true">↗</span>';
+  // Server owns the published button wording and its CMS markers.
   if(!emailReady && copyButton){copyButton.hidden=true;copyButton.style.display='none';}
   try {
     zone.value=Intl.DateTimeFormat().resolvedOptions().timeZone||'';

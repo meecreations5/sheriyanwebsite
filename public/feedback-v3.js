@@ -71,7 +71,7 @@
    function fields(){
      review.hidden=true;
      const groups=currentGroups()||{};
-     fieldRoot.innerHTML=Object.entries(groups).map(([group,names])=>`<fieldset class="cv3-measure-group"><legend>${esc(group)}</legend><div class="cv3-measure-fields">${names.map(name=>{
+     fieldRoot.innerHTML=Object.entries(groups).map(([group,names])=>`<fieldset class="cv3-measure-group"><legend class="sh1224-measure-legend"${(globalThis.window?.SHANERYN_COPY?.("measurementGroupV1224","")??"").trim()?"":" data-sh-visually-hidden"}>${esc(globalThis.window?.SHANERYN_COPY?.("measurementGroupV1224","")||group)}</legend><div class="cv3-measure-fields">${names.map(name=>{
        const key=group+' / '+name,stored=valueStore.get(scope()+key);
        const value=stored==null?'':round1(stored);
        const htmlId='meas-'+(mode+'-'+select.value+'-'+key).replace(/[^a-zA-Z0-9]+/g,'-').toLowerCase();

@@ -73,7 +73,7 @@
    if(phone.replace(/\D/g,'').length<7||phone.replace(/\D/g,'').length>15){status.textContent='Please enter a valid phone number.';qs('#v119-bespoke-phone')?.focus();return}
    const other=qs('#v119-bespoke-other')?.value.trim()||'';
    if(qs('#v119-bespoke-other')?.required&&!other){status.textContent='Please describe your garment under Other.';qs('#v119-bespoke-other')?.focus();return}
-   if(!measurements.length&&!requirement&&!occasion&&!other){status.textContent='Please add measurements or describe your bespoke requirements.';qs('#v119-bespoke-requirements')?.focus();return}
+   if(!measurements.length&&!requirement&&!occasion&&!other){status.textContent='Please add measurements or describe your bespoke requirements.';(qs('#v119-bespoke-requirements')||qs('#v119-bespoke-occasion'))?.focus();return}
    if(send.disabled)return;send.disabled=true;status.textContent='Sending your bespoke request securely…';
    const mode=all('[data-measure-mode]').find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.measureMode||'garment';
    const chosen=qs('#measure-select')?.value||'';

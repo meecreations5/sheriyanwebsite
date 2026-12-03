@@ -43,6 +43,7 @@
       : ` aria-label="${label}"`;
     return `<${tag} class="v5-tabbar-item" ${attr} data-v5-tab="${name}"${chosen}${chatAttrs}>${svg(name)}<span>${label}</span></${tag}>`;
   }).join('');
+  for(const [name,label] of tabs){const item=nav.querySelector(`[data-v5-tab="${name}"]`);const text=window.SHANERYN_COPY?.("dock_"+name,label)??label;if(item){item.querySelector("span").textContent=text;item.setAttribute("aria-label",text);}}
   document.body.appendChild(nav);
   const menuToggle = document.getElementById('menu-toggle');
   const menu = document.getElementById('mobile-menu');

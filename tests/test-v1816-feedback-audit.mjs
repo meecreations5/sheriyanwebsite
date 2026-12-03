@@ -56,7 +56,7 @@ assert.ok(lookHtml.includes('SUBMIT YOUR MEASUREMENTS'));
 for (const id of ['ld-customer-name','ld-customer-email','ld-enquire-measures']) assert.ok(lookHtml.includes('id="'+id+'"'),id);
 assert.match(lookJs,/fetch\('\/api\/requests'/);
 assert.match(lookJs,/measurementSummary:values\.join/);
-assert.match(read('app/api/requests/route.js'),/await ref\.set\(/);
+assert.match(read('app/api/requests/route.js'),/batch\.set\(ref,record\)/);
 // 08 / Related imagery retains natural height.
 assert.match(lookCss,/\.ep-related-grid \.ep-card>a:first-child img\{[^}]*height:auto;[^}]*aspect-ratio:auto;[^}]*object-fit:contain;/);
 // 09 / Bespoke overlapping photos borderless without changing positioning.
@@ -92,12 +92,13 @@ console.log('PASS V1.18.16: 14 written requirements audited in source; three tem
 // Exercise customer measurement requests against the real server handler with
 // in-memory Firestore mocks. No live customer data or credentials are accessed.
 const rawRoute=read('app/api/requests/route.js');
-const routeJs=rawRoute.replace(/^import [^\n]*\n/gm,'').replace('export const runtime=', 'const runtime=').replace('export async function POST','async function POST');
+const routeJs=rawRoute.replace(/^import [^\n]*\n/gm,'').replace(/export const (runtime|maxDuration)=/g, 'const $1=').replace('export async function POST','async function POST');
 const writes=[];
-const fakeDb=()=>({collection:name=>({doc:()=>({id:'abc123456',set:async data=>{writes.push({name,data})}})})});
+const events=[];
+const fakeDb=()=>({collection:name=>({doc:()=>({name,id:'abc123456'})}),batch:()=>{const ops=[];return {set:(ref,data)=>ops.push(()=>writes.push({name:ref.name,data})),create:(ref,data)=>ops.push(()=>events.push({name:ref.name,data})),commit:async()=>ops.forEach(op=>op())}}});
 const uploaded=[];
 const adminBucket=()=>({file:path=>({save:async (bytes,options)=>{uploaded.push({path,bytes,options})},delete:async()=>{uploaded.push({path,deleted:true})}})});
-const context={MAX_REFERENCE_BYTES,validateReferenceImage,needsBespokePhone,validCustomerPhone,File,Buffer,randomUUID:()=> 'mocked-photo-uuid',adminBucket,adminDb:fakeDb,FieldValue:{serverTimestamp:()=>'<server-timestamp>'},Response,Date,URL,Map,Number,Object,String,Error,console,Math};
+const context={EVENTS:'cms_notification_events',newEvent:(id,r)=>({id,reference:r.reference}),dispatchEvent:async()=>{},after:()=>{},MAX_REFERENCE_BYTES,validateReferenceImage,needsBespokePhone,validCustomerPhone,File,Buffer,randomUUID:()=> 'mocked-photo-uuid',adminBucket,adminDb:fakeDb,FieldValue:{serverTimestamp:()=>'<server-timestamp>'},Response,Date,URL,Map,Number,Object,String,Error,console,Math};
 vm.runInNewContext(routeJs+'\nglobalThis.submitRequest=POST;',context);
 const domain='https://shanerynwebsite.vercel.app';
 const request=fields=>new Request(domain+'/api/requests',{method:'POST',headers:{'Content-Type':'application/json',Origin:domain,Host:'shanerynwebsite.vercel.app'},body:JSON.stringify({kind:'enquiry',source:'/look/starlight',fields})});
@@ -105,6 +106,7 @@ const submitted=await context.submitRequest(request({name:'Example Customer',ema
 assert.equal(submitted.status,201,'valid measurement enquiry persisted');
 assert.equal((await submitted.json()).ok,true);
 assert.equal(writes.length,1);
+assert.equal(events.length,1);
 assert.equal(writes[0].name,'cms_requests');
 assert.equal(writes[0].data.fields.measurementSummary,'Waist: 32 in');
 const rejected=await context.submitRequest(request({name:'X',email:'bad@',message:'Waist: 32 in'}));

@@ -1,3 +1,15 @@
+# SHANERYN V1.22.4 — Client Feedback & Customer Experience Refinement
+
+See [V1.22.4 release notes](UPDATE_V1_22_4_CLIENT_FEEDBACK.md) for changes, content controls and integration test requirements.
+
+# V1.22.3 release candidate
+
+See [stabilisation release notes](UPDATE_V1_22_3_STABILISATION.md) for changes, limitations and UAT.
+
+**V1.22.2 release candidate:** Intelligent Media Loading, CMS & Email Experience. See `UPDATE_V1_22_2_MEDIA_CMS_EMAIL.md` for scope, limitations and testing.
+
+**V1.21.2:** Brevo transactional email and notification outbox, editable templates, admin inbox, and delivery status. See `UPDATE_V1_21_2_BREVO_NOTIFICATIONS.md`.
+
 **V1.21.1:** Cookie consent wording: Accept All / Reject All; essential storage remains active. See `UPDATE_V1_21_1_COOKIE_CONSENT.md`.
 
 **V1.20.8:** Customer form spacing and semantic supporting labels. See `UPDATE_V1_20_8_FORM_TYPOGRAPHY.md`.
@@ -164,3 +176,10 @@ Footer logo colour rollback: restore the original magenta artwork (#A6066A for t
 
 ## V1.21.0
 See [consolidated performance, SEO and analytics release notes](UPDATE_V1_21_PERFORMANCE_SEO_ANALYTICS.md) for configuration, testing limitations and deployment checklist.
+
+## V1.22.0 — Content Control release candidate
+See [release notes](UPDATE_V1_22_CONTENT_CONTROL.md) and [coverage audit](qa/v122-content-coverage.md).
+
+## V1.22.1 — Performance & Visual Stability
+
+See [release notes and UAT](UPDATE_V1_22_1_PERFORMANCE_VISUAL_STABILITY.md). This is a release candidate.

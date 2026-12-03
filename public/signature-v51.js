@@ -24,11 +24,11 @@
     $$('[data-saved-count]').forEach(el=>el.textContent=String(active.length));
     $$('[data-save-id]').forEach(el=>{const selected=active.includes(el.dataset.saveId);el.setAttribute('aria-pressed',String(selected));el.textContent=selected?'♥':'♡';});
     const previewSave=$('#v51-preview-save');
-    if(previewSave?.dataset.id){const selected=active.includes(previewSave.dataset.id);previewSave.textContent=selected?'♥  SAVED TO MY EDIT':'♡  SAVE TO MY EDIT';previewSave.setAttribute('aria-pressed',String(selected));}
+    if(previewSave?.dataset.id){const selected=active.includes(previewSave.dataset.id);previewSave.textContent=selected?'♥  '+(window.SHANERYN_COPY?.('savedAction','SAVED TO SAVED LOOKS')??'SAVED TO SAVED LOOKS'):'♡  '+(window.SHANERYN_COPY?.('saveAction','SAVE TO SAVED LOOKS')??'SAVE TO SAVED LOOKS');previewSave.setAttribute('aria-pressed',String(selected));}
     const savedAction=$('#v51-edit-enquire');
-    if(savedAction){savedAction.hidden=!active.length;savedAction.textContent=`ENQUIRE ABOUT MY EDIT (${active.length}) ↗`;}
+    if(savedAction){savedAction.hidden=!active.length;savedAction.textContent=`${(window.SHANERYN_COPY?.("savedEnquireV1224","ENQUIRE ABOUT SAVED LOOKS")??"ENQUIRE ABOUT SAVED LOOKS")} (${active.length}) ↗`;}
   };
-  function toggleSaved(id){if(!findLook(id))return;const list=getSaved();setSaved(list.includes(id)?list.filter(x=>x!==id):[...list,id]);showFeedback(getSaved().includes(id)?'Added to My Edit':'Removed from My Edit');}
+  function toggleSaved(id){if(!findLook(id))return;const list=getSaved();setSaved(list.includes(id)?list.filter(x=>x!==id):[...list,id]);showFeedback(getSaved().includes(id)?(window.SHANERYN_COPY?.('savedAdded','Added to Saved Looks')??'Added to Saved Looks'):(window.SHANERYN_COPY?.('savedRemoved','Removed from Saved Looks')??'Removed from Saved Looks'));}
   let feedbackTimer;
   function showFeedback(text){
     const el=$('#toast');if(!el)return;el.textContent=text;el.classList.add('show');clearTimeout(feedbackTimer);feedbackTimer=setTimeout(()=>el.classList.remove('show'),2500);
@@ -58,7 +58,7 @@
     const link=$('a[href="collections.html"]',windowEl);
     if(!link)return;
     const block=document.createElement('div');block.className='v51-edit-actions';
-    block.innerHTML='<button type="button" class="v51-main-action" id="v51-edit-enquire">ENQUIRE ABOUT MY EDIT ↗</button><span>Saved locally in this browser; no account is required.</span>';
+    block.innerHTML='<button type="button" class="v51-main-action" id="v51-edit-enquire">ENQUIRE ABOUT SAVED LOOKS ↗</button><span>Saved locally in this browser; no account is required.</span>';block.querySelector('button').textContent=(window.SHANERYN_COPY?.("savedEnquireV1224","ENQUIRE ABOUT SAVED LOOKS")??"ENQUIRE ABOUT SAVED LOOKS")+' ↗';block.querySelector('span').textContent=(window.SHANERYN_COPY?.("savedHelp","Saved locally in this browser; no account is required.")??"Saved locally in this browser; no account is required.");
     link.before(block);
     block.querySelector('button').addEventListener('click',()=>{
       const ids=getSaved().filter(id=>!!findLook(id));if(!ids.length)return;
@@ -74,7 +74,7 @@
     const dialog=document.createElement('dialog');dialog.id='v51-quick-dialog';dialog.className='v51-preview-dialog';dialog.setAttribute('aria-label','Quick look preview');
     dialog.innerHTML=`<div class="v51-preview-shell"><button type="button" class="v51-preview-close" aria-label="Close quick look">×</button>
       <div class="v51-preview-visual"><img id="v51-preview-image" alt=""/><div class="v51-preview-switch"><button type="button" id="v51-preview-prev" aria-label="Previous photograph">←</button><span id="v51-preview-position">01 / 02</span><button type="button" id="v51-preview-next" aria-label="Next photograph">→</button></div></div>
-      <div class="v51-preview-copy"><span class="ep-kicker">THE SHANERYN EDIT / QUICK LOOK</span><h2 id="v51-preview-title"></h2><span class="v51-preview-code" id="v51-preview-code"></span><p id="v51-preview-description"></p><div class="v51-preview-cta"><a class="v51-main-action" id="v51-preview-full" href="/collections">EXPLORE FULL LOOK ↗</a><a class="v51-underline-link" id="v51-preview-enquire" href="contact.html">BUY IT ↗</a><button type="button" class="v51-preview-save" id="v51-preview-save" aria-pressed="false">♡ SAVE TO MY EDIT</button></div><p class="v51-preview-note">The full gallery, fit details and enquiry preferences are available on the Look Detail page.</p></div>
+      <div class="v51-preview-copy"><span class="ep-kicker">THE SHANERYN EDIT / QUICK LOOK</span><h2 id="v51-preview-title"></h2><span class="v51-preview-code" id="v51-preview-code"></span><p id="v51-preview-description"></p><div class="v51-preview-cta"><a class="v51-main-action" id="v51-preview-full" href="/collections">EXPLORE FULL LOOK ↗</a><a class="v51-underline-link" id="v51-preview-enquire" href="contact.html">BUY IT ↗</a><button type="button" class="v51-preview-save" id="v51-preview-save" aria-pressed="false">♡ SAVE TO SAVED LOOKS</button></div><p class="v51-preview-note">The full gallery, fit details and enquiry preferences are available on the Look Detail page.</p></div>
     </div>`;
     document.body.append(dialog);
     let active=null,slide=0,images=[];
@@ -146,14 +146,14 @@
     const link=getUrl(p.id);
     ['#detail-enquire','#ld-sticky-request','#ld-mobile-request','#detail-details-request'].forEach(selector=>{
       const anchor=$(selector);if(!anchor)return;anchor.href=link;
-      if(selector!=='#detail-details-request')anchor.innerHTML='BUY IT NOW <span aria-hidden="true">↗</span>';
+      if(selector!=='#detail-details-request'){anchor.innerHTML='BUY IT NOW <span aria-hidden="true">↗</span>';anchor.firstChild.textContent=(window.SHANERYN_COPY?.("buyNow","BUY IT NOW")??"BUY IT NOW")+' ';};
     });
     const personalise=$('#v51-personalise'),ask=$('#v51-ask-designer');
     if(personalise)personalise.href='bespoke.html?look='+encodeURIComponent(p.id)+'#measurement-studio';
     if(ask)ask.href=getUrl(p.id,'Styling Enquiry');
     // Lightweight tactile feedback only; no price or confirmation of inventory.
     const btn=$('#detail-save');
-    btn?.addEventListener('click',()=>setTimeout(()=>{syncSavedUI();showFeedback(btn.getAttribute('aria-pressed')==='true'?'Added to My Edit':'Removed from My Edit');},0));
+    btn?.addEventListener('click',()=>setTimeout(()=>{syncSavedUI();showFeedback(btn.getAttribute('aria-pressed')==='true'?(window.SHANERYN_COPY?.('savedAdded','Added to Saved Looks')??'Added to Saved Looks'):(window.SHANERYN_COPY?.('savedRemoved','Removed from Saved Looks')??'Removed from Saved Looks'));},0));
   }
   function initBespokeHandoff(){
     const review=$('#cv3-measure-review');if(!review)return;
@@ -179,7 +179,7 @@
       buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v51Intent===group)));
       const selected=buttons.find(b=>b.dataset.v51Intent===group);
       const field=scope.elements.namedItem('serviceCategory');if(field)field.value=selected?.textContent.trim()||'';
-      const note=scope.querySelector('.v51-intent-hint');if(note&&group)note.textContent=(scope===form?enquiryMessages[group]:messages[group])||messages.general;
+      const note=scope.querySelector('.v51-intent-hint');if(note&&group)note.textContent=window.SHANERYN_COPY?.("reasonHintV1224","Select a reason. Your selection stays saved.")??"Select a reason. Your selection stays saved.";
     }
     for(const scope of [form,$('#v67-appointment-form')].filter(Boolean)){
       const note=scope.querySelector('.v51-intent-hint'),initialNote=note?.textContent;
@@ -207,7 +207,7 @@
     if(!slot)return;
     // Security and credibility: show only an actual, configured HTTPS profile.
     if(typeof url==='string' && /^https:\/\/(www\.)?linkedin\.com\/(in|company)\//i.test(url)){
-      const a=document.createElement('a');a.className='v51-founder-linkedin';a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='CONNECT WITH SHIVANI ON LINKEDIN ↗';slot.replaceWith(a);
+      const a=document.createElement('a');a.className='v51-founder-linkedin';a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=(window.SHANERYN_COPY?.("founderLinkedin","CONNECT WITH SHIVANI ON LINKEDIN ↗")??"CONNECT WITH SHIVANI ON LINKEDIN ↗");slot.replaceWith(a);
     } else slot.hidden=true;
   }
   initIntro();

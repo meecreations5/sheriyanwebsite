@@ -49,3 +49,12 @@ html body[data-page="bespoke-page"] .shaneryn-public-site .cv3-measure-intro sma
 .sh1219-purchase option{background:#201923;color:#f4e9ef}
 .sh1219-selection-note{font-size:14px!important;margin:0;line-height:1.5}
 .ld-product-price[hidden]{display:none!important}
+
+/* V1.22.1: restore Lato Regular across customer-facing menu controls only. */
+html body[data-page] .shaneryn-public-site :is(#mobile-menu,.mobile-menu,.nav-primary,.nav-right,.site-footer,.mobile-bottom-nav,.sh120-bottom-nav) :is(a,button),
+html body[data-page] .shaneryn-public-site #mobile-menu > :is(a,button),
+html body[data-page] .shaneryn-public-site #menu-toggle,
+html body[data-page] .v5-tabbar .v5-tabbar-item,
+html body[data-page] .v5-tabbar .v5-tabbar-item span {
+ font-family:var(--sh-body-font,Lato),Arial,sans-serif!important;font-weight:400!important;
+}

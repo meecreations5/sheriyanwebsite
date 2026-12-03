@@ -60,7 +60,7 @@
   if(garmentField && selectedType && [...garmentField.options].some(o=>o.value===selectedType))garmentField.value=selectedType;
   const status=$('#ep-contact-status');
   const contact=window.SHANERYN_CONTACT||{};
-  $('#ep-contact-submit').innerHTML='SEND ENQUIRY <span>↗</span>';
+  // Contact submit copy is resolved by the server, including page-owned CMS overrides.
   function build(){const d=new FormData(form);return `SHANERYN / REQUEST DETAILS\nName: ${d.get('name')||''}\nEmail: ${d.get('email')||''}\nPhone: ${d.get('phone')||'Not provided'}\nInterest: ${d.get('interest')||''}\nGarment type: ${d.get('garmentType')||'Not specified'}\nLook reference: ${d.get('look')||'Not specified'}\n\nMessage:\n${d.get('message')||''}`;}
   function valid(){const needed=[...form.querySelectorAll('[required]')];needed.forEach(el=>el.setAttribute('aria-invalid',String(!el.value.trim() || (el.type==='email' && !el.checkValidity()))));const bad=needed.find(el=>el.getAttribute('aria-invalid')==='true');if(bad){bad.focus();status.textContent='Please complete your name, valid email and message.';return false}return true}
   async function copy(){const text=build();try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}else{let ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();if(!document.execCommand('copy'))throw new Error('No clipboard access');ta.remove()}status.textContent='Request copied. Share it with SHANERYN using the confirmed business contact channel.';}catch{status.textContent='Clipboard unavailable in this browser. Please copy your details manually.';}}

@@ -3,6 +3,7 @@ import {publicBodyPage} from './lib/page-presentation.mjs';
 export function proxy(request){
  const headers=new Headers(request.headers);
  headers.delete('x-shaneryn-body-page');
+ headers.set('x-shaneryn-path',request.nextUrl.pathname);
  const page=publicBodyPage(request.nextUrl.pathname);
  if(page)headers.set('x-shaneryn-body-page',page);
  const response=NextResponse.next({request:{headers}});

@@ -39,7 +39,7 @@
     }catch{return ''}
   };
   const ytId=extractYoutube(media.video||'');
-  const videoMedia=media.video?(ytId?`<div class="sh-external-video"><button type="button" data-sh-load-video="${esc(ytId)}" aria-label="Load ${esc(look.title)} video from YouTube">Play video on YouTube ↗</button></div>`:`<video id="ld-motion-video" src="${esc(media.video)}" poster="${esc(images[1]?.src||images[0]?.src||'')}" muted playsinline loop controls preload="metadata" aria-label="Film for ${esc(look.title)}"></video>`):'';
+  const videoMedia=media.video?(ytId?`<div class="sh-external-video"><button type="button" data-sh-load-video="${esc(ytId)}" aria-label="Load ${esc(look.title)} video from YouTube">Play video on YouTube ↗</button></div>`:`<video id="ld-motion-video" src="${esc(media.video)}" poster="${esc(images[1]?.src||images[0]?.src||'')}" muted playsinline loop controls preload="none" aria-label="Film for ${esc(look.title)}"></video>`):'';
   // Final client sequence: three principal views, followed by video in equal
   // square frames. Remaining photographs appear in a separate detail strip.
   const mainViews=images.slice(0,3);
@@ -58,7 +58,7 @@
     if(detailViews.length){strips.innerHTML='<section class="v119-detail-photos" aria-label="Detail photographs"><h2 class="v1195-details-heading">Details</h2><div class="v119-horizontal-media">'+detailViews.map((item,i)=>`<button type="button" class="v119-detail-tile" data-ld-open="${i+3}"><img loading="lazy" src="${esc(item.src)}" ${responsive(item.src)} alt="${esc(item.alt||'Product detail')}"/><span>DETAIL ${String(i+1).padStart(2,'0')}</span></button>`).join('')+'</div></section>'}
     const accessories=Array.isArray(look.accessories)?look.accessories.filter(a=>a.visible!==false&&a.image):[];
     if(accessories.length){const fmt=raw=>{const t=String(raw||'').trim();return /^\d+(?:\.\d{1,2})?$/.test(t)?'₹'+Number(t).toLocaleString('en-IN'):t};
-      strips.innerHTML+='<section class="v119-look-accessories" aria-label="Accessories"><p class="v119-eyebrow">ACCESSORIES</p><div class="v119-horizontal-media">'+accessories.map(a=>`<article class="v119-accessory-tile">${a.publicPath?`<a class="v1193-look-accessory-link" href="${esc(a.publicPath)}">`: ''}<img loading="lazy" src="${esc(a.image)}" alt="${esc(a.name||'Accessory')}"/>${a.publicPath?'</a>':''}<h3>${esc(a.name||'Accessory')}</h3>${a.price?`<p>${esc(fmt(a.price))}</p>`:''}${a.publicPath?`<a class="v1193-look-accessory-cta" href="${esc(a.publicPath)}">VIEW ACCESSORY ↗</a>`:''}</article>`).join('')+'</div></section>';
+      strips.innerHTML+='<section class="v119-look-accessories" aria-label="Accessories"><p class="v119-eyebrow">ACCESSORIES</p><div class="v119-horizontal-media">'+accessories.map(a=>`<article class="v119-accessory-tile">${a.publicPath?`<a class="v1193-look-accessory-link" href="${esc(a.publicPath)}">`: ''}<img loading="lazy" decoding="async" src="${esc(a.image)}" ${responsive(a.image)} alt="${esc(a.name||'Accessory')}"/>${a.publicPath?'</a>':''}<h3>${esc(a.name||'Accessory')}</h3>${a.price?`<p>${esc(fmt(a.price))}</p>`:''}${a.publicPath?`<a class="v1193-look-accessory-cta" href="${esc(a.publicPath)}">VIEW ACCESSORY ↗</a>`:''}</article>`).join('')+'</div></section>';
     }
     gallery.parentElement?.appendChild(strips);
   }
@@ -203,7 +203,7 @@
       const message=['Measurements for '+look.title+' ('+(look.styleNumber||look.id)+')',...(selectedPurchase?[selectedPurchase.name+' · '+selectedPurchase.price]:[]),'Units: inches',...values].join('\n').slice(0,1600);
       const response=await fetch('/api/requests',{
         method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({kind:'enquiry',source:location.pathname,fields:{name,email,phone,look:look.id,message,...purchaseState(),measurementSummary:values.join(' | ').slice(0,1600)}})
+        body:JSON.stringify({kind:'enquiry',source:location.pathname,fields:{name,email,phone,look:look.id,lookTitle:look.title,message,...purchaseState(),measurementSummary:values.join(' | ').slice(0,1600)}})
       });
       const data=await response.json().catch(()=>({}));
       if(!response.ok||!data.ok)throw Error(data.error||'Unable to submit measurements. Please try again.');

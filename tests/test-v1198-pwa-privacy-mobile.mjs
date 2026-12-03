@@ -46,7 +46,7 @@ ok(true,'dynamic catalogue HTML is network-first, never cached');
 const legacy=read('public/look-detail-v45.js');
 ok(legacy.includes('data-sh-load-video')&&!legacy.includes('src="https://www.youtube-nocookie.com/embed/${esc(ytId)}'),'Look Details YouTube loads only by visitor interaction');
 const shell=read('app/layout.js');
-ok(shell.includes('<CookieConsent/>')&&shell.includes('<PWAClient/>')&&shell.includes('viewportFit'), 'PWA and privacy included in global layout with safe-area viewport');
+ok(shell.includes('<CookieConsent content={content}/>')&&shell.includes('<PWAClient/>')&&shell.includes('viewportFit'), 'PWA and privacy included in global layout with safe-area viewport');
 for(const file of ['app/privacy/page.js','app/cookies/page.js','app/terms/page.js'])ok(fs.existsSync(file),'public policy page '+file);
 const mobile=read('public/mobile-v5.css'),mobileInner=read('public/mobile-inner-v69.css'),pwaCss=read('public/shaneryn-pwa-privacy-v1198.css');
 ok(mobile.includes('@media(max-width:767px)')&&mobile.includes('env(safe-area-inset-bottom')&&mobile.includes('font-size:16px!important'),'existing mobile layout, safe area and input zoom safeguards preserved');

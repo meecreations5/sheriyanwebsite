@@ -1,0 +1,22 @@
+289 original asset, optimized media and seed files preserved byte-for-byte.
+Modified base files:
+app/api/admin/notifications/route.js
+app/cookies/page.js
+app/privacy/page.js
+app/terms/page.js
+components/LegacyScripts.jsx
+components/LegalShell.jsx
+components/admin/ContentControl.jsx
+lib/content-control.mjs
+lib/notification-engine.mjs
+lib/notification-templates.mjs
+lib/page-presentation.mjs
+lib/render-page.js
+package.json
+public/cms-public-forms.js
+public/desktop-v49.js
+public/feedback-v3.js
+public/shaneryn-final-v119.js
+public/shaneryn-mobile-v120.js
+public/signature-v51.js
+tests/test-v1214-contact-enquiry.mjs
