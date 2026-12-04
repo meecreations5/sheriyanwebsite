@@ -4,7 +4,7 @@
  const original=new WeakMap();
  function show(el,visible){if(!original.has(el))original.set(el,{display:el.style.display,hidden:el.getAttribute('aria-hidden')});const prior=original.get(el);if(visible){el.style.removeProperty('display');if(prior.display&&prior.display!=='none')el.style.display=prior.display;el.removeAttribute('aria-hidden')}else{el.style.setProperty('display','none','important');el.setAttribute('aria-hidden','true')}}
  function apply(data){
-  const {patches={},sectionSettings={},heroImages={}}=data;
+  const {patches={},sectionSettings={},heroImages={},homeFilmMedia={},filmMedia={}}=data;
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_COMMENT),comments=[];
   while(walker.nextNode())comments.push(walker.currentNode);
   for(const comment of comments){const id=String(comment.data||'');if(!id.startsWith('cms:'))continue;const patch=patches[id.slice(4)];if(!patch)continue;const end='/'+id;let n=comment.nextSibling;const nodes=[];while(n&&(n.nodeType===Node.TEXT_NODE||(n.nodeType===Node.ELEMENT_NODE&&n.classList.contains('sh-action-arrow')))){nodes.push(n);n=n.nextSibling}if(n?.nodeType===Node.COMMENT_NODE&&n.data===end){nodes.forEach(node=>node.remove());comment.after(document.createTextNode(patch.visible===false&&!/f1222-appointment-(?:submit|serviceDisplay|\w+Label)$/.test(id)?'':String(patch.value??'')))}const parent=comment.parentElement;if(parent){if(patch.fontSize)parent.style.fontSize=Number(patch.fontSize)+'px';if(['left','center','right'].includes(patch.textAlign))parent.style.textAlign=patch.textAlign;if([300,400,500,600,700].includes(Number(patch.fontWeight)))parent.style.fontWeight=String(patch.fontWeight)}}
@@ -16,6 +16,8 @@
   }}
   if(heroImages.mobile||heroImages.desktop){const banner=document.querySelector('#hero-image');const desktop=heroImages.desktop||heroImages.mobile,mobile=heroImages.mobile||desktop;if(banner&&allowedUrl(desktop)&&allowedUrl(mobile)){if(banner.hasAttribute('data-sh-server-hero')){banner.setAttribute('data-sh-draft-hero','true');banner.style.removeProperty('background-image');banner.style.setProperty('--sh-hero-desktop','url('+JSON.stringify(desktop)+')');banner.style.setProperty('--sh-hero-mobile','url('+JSON.stringify(mobile)+')')}else{banner.style.backgroundImage='url('+JSON.stringify(window.matchMedia('(max-width:720px)').matches?mobile:desktop)+')'}}}
   for(const [id,p] of Object.entries(sectionSettings)){if(!/^[-\w]+$/.test(id))continue;const section=document.querySelector(`[data-cms-section="${id}"]`);if(section)show(section,p.visible!==false)}
+  if(Object.hasOwn(filmMedia,'poster')){const film=document.querySelector('[data-film-motion]');if(film)film.setAttribute('poster',filmMedia.poster&&allowedUrl(filmMedia.poster)?filmMedia.poster:'/assets/brand/Shaneryn7047.webp');}
+  document.dispatchEvent(new CustomEvent("shaneryn:home-film-preview",{detail:homeFilmMedia}));
  }
  let last=null;
  const receive=ev=>{if(ev.origin!==location.origin||ev.source!==window.parent||ev.data?.type!=='shaneryn-cms-preview')return;last=ev.data;apply(last)};

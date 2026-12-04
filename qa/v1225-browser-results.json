@@ -1,0 +1,66 @@
+[
+  {
+    "test": "intro 1440x900",
+    "pass": true,
+    "complete": true,
+    "uncut": true,
+    "inside": true,
+    "opacity": 1
+  },
+  {
+    "test": "footer 1440",
+    "pass": true
+  },
+  {
+    "test": "intro 390x844",
+    "pass": true,
+    "complete": true,
+    "uncut": true,
+    "inside": true,
+    "opacity": 1
+  },
+  {
+    "test": "footer 390",
+    "pass": true
+  },
+  {
+    "test": "intro 320x568",
+    "pass": true,
+    "complete": true,
+    "uncut": true,
+    "inside": true,
+    "opacity": 1
+  },
+  {
+    "test": "footer 320",
+    "pass": true
+  },
+  {
+    "test": "intro 568x320",
+    "pass": true,
+    "complete": true,
+    "uncut": true,
+    "inside": true,
+    "opacity": 1
+  },
+  {
+    "test": "footer 568",
+    "pass": true
+  },
+  {
+    "test": "film deferred load, device selection and offscreen pause 1440",
+    "pass": true
+  },
+  {
+    "test": "film deferred load, device selection and offscreen pause 390",
+    "pass": true
+  },
+  {
+    "test": "reduced motion manual play",
+    "pass": true
+  },
+  {
+    "test": "video error restores underlying poster layer",
+    "pass": true
+  }
+]

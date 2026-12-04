@@ -1,3 +1,7 @@
+# V1.22.5 release candidate
+
+See [V1.22.5 stabilisation notes](UPDATE_V1_22_5_STABILISATION.md) for changes, checks, deployment and outstanding items.
+
 # SHANERYN V1.22.4 — Client Feedback & Customer Experience Refinement
 
 See [V1.22.4 release notes](UPDATE_V1_22_4_CLIENT_FEEDBACK.md) for changes, content controls and integration test requirements.

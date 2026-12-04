@@ -28,12 +28,12 @@ body:not([data-page="home"]) .v51-section-header p,body:not([data-page="home"]) 
 .v51-signature-intro{position:fixed;inset:0;z-index:30000;background:#171219;color:#fff;display:grid;place-items:center;opacity:1;transition:opacity .28s ease;overflow:hidden}
 .v51-signature-intro::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(167,117,153,.08),transparent 67%);pointer-events:none}
 .v51-signature-intro.is-leaving{opacity:0;pointer-events:none}
-.v51-intro-center{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;width:min(65vw,310px)}
-.v51-intro-monogram{width:91px;height:110px;display:grid;place-items:center;clip-path:inset(0 100% 0 0);animation:v51-trace .85s cubic-bezier(.4,0,.2,1) forwards}
+.v51-intro-center{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;width:min(85vw,310px);max-height:65vh}
+.v51-intro-monogram{width:min(91px,22vw,18vh);aspect-ratio:315/488;display:grid;place-items:center;opacity:0;animation:v51-trace .42s ease forwards}
 .v51-intro-monogram img{width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1);opacity:.75}
-.v51-intro-wordmark{display:block;width:min(245px,66vw);height:auto;max-height:80px;object-fit:contain;opacity:0;animation:v51-wordmark .75s ease .55s forwards}
+.v51-intro-wordmark{display:block;width:min(245px,76vw,62vh);height:auto;max-height:80px;object-fit:contain;opacity:0;animation:v51-wordmark .42s ease .15s forwards}
 .v51-intro-skip{position:absolute;right:clamp(20px,4vw,68px);bottom:calc(31px + env(safe-area-inset-bottom,0px));border:0;background:transparent;color:#d6c7d2;cursor:pointer;letter-spacing:.17em;font:600 10px/1.6 Arial,sans-serif;padding:14px}
-@keyframes v51-trace{to{clip-path:inset(0 0 0 0)}}
+@keyframes v51-trace{to{opacity:1}}
 @keyframes v51-wordmark{to{opacity:1;transform:translateY(0)}}
 /* Collections: small touch-friendly Quick Look that does not replace photo links. */
 body[data-page="collections"] .look-card{position:relative}

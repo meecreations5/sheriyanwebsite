@@ -55,8 +55,8 @@
     const nav=document.createElement('nav');
     nav.className='v66-social';nav.setAttribute('aria-label','SHANERYN social media');
     fillIcons(nav);
-    const divider=masthead.querySelector('.footer-rule');
-    if (divider) masthead.insertBefore(nav,divider); else masthead.appendChild(nav);
+    const logo=masthead.querySelector('.footer-logo');
+    if (logo) masthead.insertBefore(nav,logo); else masthead.prepend(nav);
   }
 
   const contactNav=document.getElementById('v67-contact-social');

@@ -42,12 +42,15 @@
     try {if(sessionStorage.getItem('shaneryn_v51_intro_seen')==='yes')return;sessionStorage.setItem('shaneryn_v51_intro_seen','yes');}catch{}
     const layer=document.createElement('div');layer.id='v51-signature-intro';layer.className='v51-signature-intro';
     layer.setAttribute('aria-label','SHANERYN signature introduction');
-    layer.innerHTML='<div class="v51-intro-center"><div class="v51-intro-monogram"><img alt="" src="assets/brand/shaneryn-monogram-outline.svg"/></div><img class="v51-intro-wordmark" src="assets/brand/shaneryn-wordmark-light.png" alt="SHANERYN"/></div><button class="v51-intro-skip" type="button">SKIP INTRO ↗</button>';
+    layer.innerHTML='<div class="v51-intro-center"><div class="v51-intro-monogram"><img alt="" src="/assets/brand/shaneryn-monogram-outline.svg"/></div><img class="v51-intro-wordmark" src="/assets/brand/shaneryn-wordmark-light.png" alt="SHANERYN"/></div><button class="v51-intro-skip" type="button">SKIP INTRO ↗</button>';
     document.body.appendChild(layer);
     let done=false;
-    const hide=()=>{if(done)return;done=true;layer.classList.add('is-leaving');setTimeout(()=>layer.remove(),300);};
+    const onEscape=e=>{if(e.key==='Escape')hide();};
+    const hide=()=>{if(done)return;done=true;document.removeEventListener('keydown',onEscape);layer.classList.add('is-leaving');setTimeout(()=>layer.remove(),300);};
     layer.querySelector('button').addEventListener('click',hide);
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();},{once:true});
+    document.addEventListener('keydown',onEscape);
+    // Start with the complete assets; do not extend the existing maximum intro duration.
+    Promise.all(Array.from(layer.querySelectorAll('img'),img=>img.decode?.()||Promise.resolve())).then(()=>{if(!done)layer.classList.add('assets-ready')}).catch(hide);
     setTimeout(hide,1650);
   }
   function initSavedJourney(){

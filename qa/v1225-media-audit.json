@@ -1,0 +1,86 @@
+[
+  {
+    "page": "accessories",
+    "images": 0,
+    "backgrounds": 0,
+    "nativeVideo": 0,
+    "unmappedStaticMedia": []
+  },
+  {
+    "page": "appointment",
+    "images": 0,
+    "backgrounds": 0,
+    "nativeVideo": 0,
+    "unmappedStaticMedia": []
+  },
+  {
+    "page": "bespoke",
+    "images": 24,
+    "backgrounds": 0,
+    "nativeVideo": 0,
+    "unmappedStaticMedia": []
+  },
+  {
+    "page": "collection",
+    "images": 1,
+    "backgrounds": 0,
+    "nativeVideo": 0,
+    "unmappedStaticMedia": []
+  },
+  {
+    "page": "collections",
+    "images": 1,
+    "backgrounds": 0,
+    "nativeVideo": 0,
+    "unmappedStaticMedia": []
+  },
+  {
+    "page": "contact",
+    "images": 1,
+    "backgrounds": 0,
+    "nativeVideo": 0,
+    "unmappedStaticMedia": []
+  },
+  {
+    "page": "film",
+    "images": 4,
+    "backgrounds": 0,
+    "nativeVideo": 1,
+    "unmappedStaticMedia": []
+  },
+  {
+    "page": "index",
+    "images": 12,
+    "backgrounds": 2,
+    "nativeVideo": 0,
+    "unmappedStaticMedia": []
+  },
+  {
+    "page": "look",
+    "images": 4,
+    "backgrounds": 0,
+    "nativeVideo": 0,
+    "unmappedStaticMedia": []
+  },
+  {
+    "page": "story",
+    "images": 1,
+    "backgrounds": 0,
+    "nativeVideo": 0,
+    "unmappedStaticMedia": []
+  },
+  {
+    "page": "styling-services",
+    "images": 3,
+    "backgrounds": 0,
+    "nativeVideo": 0,
+    "unmappedStaticMedia": []
+  },
+  {
+    "page": "testimonials",
+    "images": 0,
+    "backgrounds": 0,
+    "nativeVideo": 0,
+    "unmappedStaticMedia": []
+  }
+]
