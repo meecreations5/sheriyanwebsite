@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {contactVisualConfig} from '../lib/contact-visual.mjs';
+const read=p=>readFileSync(p,'utf8');
+const css=read('public/contact-visual-v1226.css');
+const asset='/assets/brand/shaneryn-monogram-outline.svg';
+assert.ok(read('public/signature-v51.js').includes(asset));
+assert.ok(css.includes(`background:url('${asset}') center/contain no-repeat`));
+assert.ok(!css.includes('shaneryn-wordmark-light.png'));
+assert.match(css,/aspect-ratio:315\/488/);
+assert.match(read('public'+asset),/viewBox="0 0 315 488"/);
+assert.deepEqual(contactVisualConfig(),{enabled:true,opacity:.06});
+assert.deepEqual(contactVisualConfig({contactWatermarkEnabled:'no',contactWatermarkOpacity:'8'}),{enabled:false,opacity:.08});
+console.log('PASS V1.22.7: original intro monogram, correct aspect ratio, contain fit, existing saved opacity and visibility');

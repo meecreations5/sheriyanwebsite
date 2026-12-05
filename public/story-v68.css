@@ -4,7 +4,7 @@ body[data-page="story-page"] .v68-purpose {
   isolation: isolate;
   position: relative;
   background: #1d171f;
-  color: #f2e9ef;
+  color: var(--sh-text-primary,#F2EEE6);
   border-top: 1px solid rgba(255,255,255,.11);
   border-bottom: 1px solid rgba(255,255,255,.11);
   padding: clamp(78px, 7.6vw, 124px) 0 clamp(84px, 8.3vw, 138px);
@@ -27,7 +27,7 @@ body[data-page="story-page"] .v68-purpose-heading .ep-kicker {
   flex: 0 0 auto;
 }
 body[data-page="story-page"] .v68-purpose-heading h2 {
-  color: #f0e7ec;
+  color: var(--sh-text-primary,#F2EEE6);
   font: 400 clamp(55px, 6.2vw, 98px)/1.04 var(--serif);
   letter-spacing: -.045em;
   margin: 0;
@@ -66,7 +66,7 @@ body[data-page="story-page"] .v68-purpose-copy h3 {
   margin: 2px 0 clamp(16px,2vw,26px);
 }
 body[data-page="story-page"] .v68-purpose-copy p {
-  color: #eee7eb;
+  color: var(--sh-text-primary,#F2EEE6);
   font: 400 clamp(29px,2.72vw,47px)/1.25 var(--serif);
   letter-spacing: -.018em;
   max-width: 580px;

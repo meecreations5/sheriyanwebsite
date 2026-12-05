@@ -74,7 +74,7 @@ assert.match(homepageCss,/#closure \.closure-v62-kicker em\s*\{\s*font-style:\s*
 // 12 / Closing copy matches all 3 lines; light-theme headline is actually legible.
 for (const text of ['clothes to empower','effortless moments','for fun celebrations']) assert.ok(lookHtml.includes(text),text);
 assert.match(closingCss,/background:\s*#241e26/);
-assert.match(closingCss,/\.ld-interlude-headline,\s*\n\.shaneryn-public-site\[data-cms-page="look"\] \.ld-interlude \.ld-interlude-note\s*\{\s*color:\s*#fff/);
+assert.match(closingCss,/\.ld-interlude-headline,\s*\n\.shaneryn-public-site\[data-cms-page="look"\] \.ld-interlude \.ld-interlude-note\s*\{\s*color:\s*var\(--sh-text-primary,#F2EEE6\)/);
 assert.match(closingCss,/color:\s*#e4a9c9 !important/);
 assert.ok(publicPageStyles({styles:[]},'look').includes('shaneryn-v1816-feedback-audit.css'));
 assert.ok(publicPageStyles({styles:[]},'look').indexOf('cms-bridges.css')<publicPageStyles({styles:[]},'look').indexOf('shaneryn-v1816-feedback-audit.css'));

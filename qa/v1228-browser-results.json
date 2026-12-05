@@ -1,0 +1,127 @@
+[
+  {
+    "viewport": 1440,
+    "status": "pass",
+    "columns": "306px 306px 306px 306px",
+    "display": "grid",
+    "open": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "gridTop": 121.390625,
+    "socialTop": 427.890625,
+    "logoTop": 485.890625,
+    "bottomTop": 692.078125,
+    "overflow": false,
+    "description": "rgb(242, 238, 230)",
+    "price": "rgb(168, 163, 152)",
+    "lineHeight": "32.4px",
+    "fontSize": "18px",
+    "footerColor": "rgb(242, 238, 230)",
+    "footerWeight": "300"
+  },
+  {
+    "viewport": 1024,
+    "status": "pass",
+    "columns": "212px 212px 212px 212px",
+    "display": "grid",
+    "open": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "gridTop": 121.390625,
+    "socialTop": 427.890625,
+    "logoTop": 485.890625,
+    "bottomTop": 692.078125,
+    "overflow": false,
+    "description": "rgb(242, 238, 230)",
+    "price": "rgb(168, 163, 152)",
+    "lineHeight": "32.4px",
+    "fontSize": "18px",
+    "footerColor": "rgb(242, 238, 230)",
+    "footerWeight": "300"
+  },
+  {
+    "viewport": 820,
+    "status": "pass",
+    "columns": "352px 352px",
+    "display": "grid",
+    "open": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "gridTop": 121.390625,
+    "socialTop": 691.390625,
+    "logoTop": 749.390625,
+    "bottomTop": 955.578125,
+    "overflow": false,
+    "description": "rgb(242, 238, 230)",
+    "price": "rgb(168, 163, 152)",
+    "lineHeight": "32.4px",
+    "fontSize": "18px",
+    "footerColor": "rgb(242, 238, 230)",
+    "footerWeight": "300"
+  },
+  {
+    "viewport": 390,
+    "status": "pass",
+    "columns": "repeat(4, minmax(0px, 1fr))",
+    "display": "block",
+    "open": [
+      false,
+      false,
+      false,
+      true
+    ],
+    "gridTop": 129.59375,
+    "socialTop": 682.59375,
+    "logoTop": 752.59375,
+    "bottomTop": 891.953125,
+    "overflow": false,
+    "description": "rgb(242, 238, 230)",
+    "price": "rgb(168, 163, 152)",
+    "lineHeight": "30.6px",
+    "fontSize": "17px",
+    "footerColor": "rgb(242, 238, 230)",
+    "footerWeight": "300"
+  },
+  {
+    "viewport": 320,
+    "status": "pass",
+    "columns": "repeat(4, minmax(0px, 1fr))",
+    "display": "block",
+    "open": [
+      false,
+      false,
+      false,
+      true
+    ],
+    "gridTop": 127.796875,
+    "socialTop": 680.796875,
+    "logoTop": 750.796875,
+    "bottomTop": 875.375,
+    "overflow": false,
+    "description": "rgb(242, 238, 230)",
+    "price": "rgb(168, 163, 152)",
+    "lineHeight": "28.8px",
+    "fontSize": "16px",
+    "footerColor": "rgb(242, 238, 230)",
+    "footerWeight": "300"
+  },
+  {
+    "viewport": 1440,
+    "type": "legal footer",
+    "status": "pass"
+  },
+  {
+    "viewport": 390,
+    "type": "legal footer",
+    "status": "pass"
+  }
+]

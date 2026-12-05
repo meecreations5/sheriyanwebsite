@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {CONTENT_FIELDS,validateContentValues} from '../lib/content-control.mjs';
+import {POLICY_FIELDS,POLICY_SLUGS,policyMarkup,showStylingIntro} from '../lib/policy-consistency-v1229.mjs';
+import {footerColumns} from '../lib/footer-typography-v1228.mjs';
+import {publicBodyPage} from '../lib/page-presentation.mjs';
+const read=p=>fs.readFileSync(p,'utf8');
+for(const [k,v] of Object.entries(POLICY_FIELDS))assert.deepEqual(CONTENT_FIELDS[k],v);
+assert.equal(showStylingIntro({}),false);assert.equal(showStylingIntro({stylingShowAppointmentIntroV1229:'yes'}),true);assert.throws(()=>validateContentValues({stylingShowAppointmentIntroV1229:'maybe'}));
+assert.match(read('lib/render-page.js'),/page.slug==='styling-services'&&!showStylingIntro/);
+assert.match(read('lib/client-feedback-v1224.mjs'),/data-sh-appointment-privacy/);
+console.log('PASS V1.22.9 styling-only appointment description visibility and confirmation note wiring');
+for(const slug of POLICY_SLUGS){assert.equal(publicBodyPage('/'+slug),'legal-page');const html=policyMarkup(slug,{},CONTENT_FIELDS);assert.match(html,/<main id="main-content"/);assert.doesNotMatch(html,/undefined/);assert.match(read('app/'+slug+'/page.js'),/robots:\{index:false,follow:false\}/);assert.match(read('app/'+slug+'/page.js'),new RegExp('slug="'+slug+'"'));}
+assert.match(policyMarkup('cookies',{},CONTENT_FIELDS),/<h1>Cookie Policy<\/h1>/);assert.match(policyMarkup('cookies',{},CONTENT_FIELDS),/data-sh-cookie-preferences/);assert.match(policyMarkup('terms',{},CONTENT_FIELDS),/<h1>Terms &amp; Conditions<\/h1>/);assert.match(policyMarkup('terms',{},CONTENT_FIELDS),/id="delivery-exchange"/);assert.match(policyMarkup('terms',{},CONTENT_FIELDS),/id="return-exchange"/);
+assert.match(policyMarkup('privacy',{privacyText1:'<script>custom</script>'},CONTENT_FIELDS),/&lt;script&gt;custom&lt;\/script&gt;/);assert.match(policyMarkup('cookies',{cookiesTitle:'Custom cookie title'},CONTENT_FIELDS),/<h1>Custom cookie title<\/h1>/);
+for(const [slug,key] of [['delivery-shipping','deliveryPolicyBodyV1224'],['return-exchange','footerExchangeBodyV1228']])assert.match(policyMarkup(slug,{[key]:'Custom studio policy'},CONTENT_FIELDS),/Custom studio policy/);
+const old={contentControl:{values:{footerDeliveryLinkV1224:'/terms#delivery-exchange',footerExchangeLinkV1228:'/terms#return-exchange'}}};assert.match(footerColumns(old),/href="\/delivery-shipping"/);assert.match(footerColumns(old),/href="\/return-exchange"/);assert.match(footerColumns({contentControl:{values:{footerDeliveryLinkV1224:'/custom-policy'}}}),/href="\/custom-policy"/);
+console.log('PASS V1.22.9 five policy routes, existing copy keys, escaped custom content, old anchors and migrated footer defaults');
+assert.match(read('components/LegalShell.jsx'),/<LegacyPage slug=\{slug\} policySlug=\{slug\}/);assert.match(read('components/LegacyPage.jsx'),/policySlug,heroSources:hero/);assert.match(read('lib/render-page.js'),/replaceWith\(policyMarkup/);assert.match(read('components/LegacyPage.jsx'),/<LegacyScripts/);assert.match(read('app/layout.js'),/<CookieConsent content=\{content\}/);assert.match(read('public/policy-consistency-v1229.css'),/margin:0/);
+console.log('PASS V1.22.9 shared public chrome and cookie consent wiring (source checks)');

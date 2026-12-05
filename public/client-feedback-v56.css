@@ -44,7 +44,7 @@ body[data-page="home"] .hero-v54-single .hero-v54-copy {
 body[data-page="home"] .hero-v54-single .hero-tagline {
   margin:0 0 clamp(14px,1.45vw,24px) !important;
   max-width:none !important;
-  color:#fff !important;
+  color:var(--sh-text-primary,#F2EEE6) !important;
   font:400 clamp(59px,5.1vw,96px)/.995 var(--serif) !important;
   letter-spacing:-.055em !important;
   text-shadow:0 2px 22px rgba(0,0,0,.18) !important;
@@ -59,7 +59,7 @@ body[data-page="home"] .hero-v54-single .hero-v54-cta {
   gap:30px;
   background:rgba(36,24,32,.84);
   border:1px solid rgba(255,255,255,.62);
-  color:#fff;
+  color:var(--sh-text-primary,#F2EEE6);
 }
 body[data-page="home"] .hero-v54-single .hero-v54-cta:is(:hover,:focus-visible) {background:#fff;color:#2c1d27}
 

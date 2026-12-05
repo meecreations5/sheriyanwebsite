@@ -47,7 +47,7 @@ body[data-page="look"] .ld-mobile-cta { display:none; }
     font:600 10px/1.4 var(--sans);letter-spacing:.08em;
     background:var(--ep-ink);color:var(--ep-bg);border:1px solid var(--ep-ink);
   }
-  .ld-sticky-request:hover {background:var(--ep-accent);border-color:var(--ep-accent);color:#fff;}
+  .ld-sticky-request:hover {background:var(--ep-accent);border-color:var(--ep-accent);color:var(--sh-text-primary,#F2EEE6);}
   .ld-sticky-save {
     display:grid;place-items:center;min-height:47px;border:1px solid var(--ep-hair);
     background:transparent;color:var(--ep-ink);font-size:20px;cursor:pointer;

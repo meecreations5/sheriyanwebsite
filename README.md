@@ -1,3 +1,15 @@
+# V1.22.8 release candidate
+
+See [Global Footer & Typography Refinement](UPDATE_V1_22_8_FOOTER_TYPOGRAPHY.md).
+
+# V1.22.7 release candidate
+
+See [Contact monogram correction](UPDATE_V1_22_7_CONTACT_MONOGRAM.md).
+
+# V1.22.6 release candidate
+
+See [V1.22.6 Contact form visual correction](UPDATE_V1_22_6_CONTACT_VISUAL.md) for changes, checks and deployment.
+
 # V1.22.5 release candidate
 
 See [V1.22.5 stabilisation notes](UPDATE_V1_22_5_STABILISATION.md) for changes, checks, deployment and outstanding items.
@@ -187,3 +199,9 @@ See [release notes](UPDATE_V1_22_CONTENT_CONTROL.md) and [coverage audit](qa/v12
 ## V1.22.1 — Performance & Visual Stability
 
 See [release notes and UAT](UPDATE_V1_22_1_PERFORMANCE_VISUAL_STABILITY.md). This is a release candidate.
+
+## V1.22.9 — Appointment & Policy Page Consistency
+See [release notes](UPDATE_V1_22_9_APPOINTMENT_POLICY.md).
+
+## V1.22.10 — Global CMS Dynamic Content & Spacing Correction
+See [release notes and verification](UPDATE_V1_22_10_CMS_SPACING.md).

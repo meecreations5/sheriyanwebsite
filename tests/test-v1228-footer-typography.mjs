@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {FOOTER_TYPOGRAPHY_FIELDS,typographyTokens,contrast,footerColumns,footerSocial,legalFooterMarkup} from '../lib/footer-typography-v1228.mjs';
+import {CONTENT_FIELDS,validateContentValues} from '../lib/content-control.mjs';
+import {publicPageStyles} from '../lib/page-presentation.mjs';
+for(const [k,f] of Object.entries(FOOTER_TYPOGRAPHY_FIELDS))assert.deepEqual(CONTENT_FIELDS[k],f);
+assert.deepEqual(typographyTokens(),{'--sh-text-primary':'#F2EEE6','--sh-text-secondary':'#A8A398'});
+assert.ok(contrast('#F2EEE6','#211B23')>4.5);assert.ok(contrast('#A8A398','#211B23')>4.5);
+for(const c of ['red','#000000','url(javascript:alert(1))','#fff;display:none'])assert.throws(()=>validateContentValues({primaryTextV1228:c}));
+assert.deepEqual(validateContentValues({primaryTextV1228:'#EEEEEE'}),{primaryTextV1228:'#EEEEEE'});
+assert.equal(typographyTokens({primaryTextV1228:'bad'})['--sh-text-primary'],'#F2EEE6');
+console.log('PASS V1.22.8 typography registry, colour validation and contrast on existing dark background');
+const settings={contact:{address:'Studio <test>',email:'studio@example.com',phone:'+91 90000 00000',whatsapp:'+91 90000 00000',mapsUrl:'https://maps.example/studio'},social:{instagram:'https://www.instagram.com/test/',facebook:'https://facebook.com/test'},contentControl:{values:{footerDetailsV1228:'Our studio',footerStory:'Our custom story',footerShippingV1228:'Delivery policy',footerNoCodV1224:'No COD'}}};
+const html=footerColumns(settings,{footerSaved:'<button data-open-saved>Saved Looks</button>'});
+assert.deepEqual([...html.matchAll(/data-sh-footer-section="([^"]+)"/g)].map(m=>m[1]),['details','policies','information','help']);
+for(const text of ['Our studio','Our custom story','Delivery policy','Studio &lt;test&gt;','mailto:studio@example.com','tel:+919000000000','https://wa.me/919000000000','https://www.instagram.com/test/','data-open-saved','/return-exchange'])assert.ok(html.includes(text),text);
+assert.ok(!footerColumns({contact:{mapsUrl:'javascript:alert(1)',email:'bad'},social:{instagram:'https://evil.example/test'}}).includes('javascript:'));
+assert.ok(!footerSocial({social:{facebook:'https://evil.example/test'}}).includes('evil.example'));
+assert.ok(legalFooterMarkup(settings).indexOf('sh1228-social')<legalFooterMarkup(settings).indexOf('footer-logo'));
+assert.ok(legalFooterMarkup(settings).includes('data-sh-cookie-preferences'));
+console.log('PASS V1.22.8 four columns, saved labels and contact settings, safe links, original logo and cookie controls');
+for(const f of fs.readdirSync('data/seed/pages').filter(x=>x.endsWith('.json'))){const p=JSON.parse(fs.readFileSync('data/seed/pages/'+f));assert.equal(publicPageStyles(p,p.slug).at(-1),'footer-typography-v1228.css');}
+assert.match(fs.readFileSync('lib/render-page.js','utf8'),/applyFooterRefinement\(\$,settings\)/);
+assert.match(fs.readFileSync('app/layout.js','utf8'),/style=\{typographyTokens\(content\)\}/);
+console.log('PASS V1.22.8 public and legal page wiring');

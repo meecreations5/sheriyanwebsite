@@ -1,0 +1,8 @@
+Original assets/data files unchanged: 172
+Changed existing files:
+README.md
+components/LegacyPage.jsx
+lib/contact-visual.mjs
+package.json
+public/contact-visual-v1226.css
+tests/test-v1226-contact-visual.mjs

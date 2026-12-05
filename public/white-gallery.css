@@ -12,10 +12,10 @@ body{background:#fff;color:var(--ink)}
 .nav-primary a:hover,.nav-right a:hover,.nav-primary a.active{color:#a6066a}
 .eyebrow{color:#8b426e}
 .underline-link:hover{color:#a6066a}
-.filled-btn{background:#28212a;color:#fff;border-color:#28212a}
+.filled-btn{background:#28212a;color:var(--sh-text-primary,#F2EEE6);border-color:#28212a}
 .filled-btn:hover{background:#a6066a;border-color:#a6066a}
 .outlined-btn{border-color:#332b33;color:#332b33}
-.outlined-btn:hover{background:#30232c;color:white}
+.outlined-btn:hover{background:#30232c;color:var(--sh-text-primary,#F2EEE6)}
 .hero{background:#fff}
 .hero::before{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.99) 21%,rgba(255,255,255,.91) 34%,rgba(255,255,255,.58) 43%,rgba(255,255,255,.07) 63%,rgba(255,255,255,0) 75%)}
 .hero h1{color:#262027}
@@ -24,10 +24,10 @@ body{background:#fff;color:var(--ink)}
 .hero-bottom button.active{color:#a6066a;border-color:#a6066a}
 .hero-progress{background:#dccbd5}
 .hero-progress i{background:#a6066a}
-.hero-caption-vert{color:#fff;text-shadow:0 1px 8px #140911}
+.hero-caption-vert{color:var(--sh-text-primary,#F2EEE6);text-shadow:0 1px 8px #140911}
 .occasion-section{background:#fff}
 .occasion-card{background:#eee7ec}
-.occasion-info{color:#fff}
+.occasion-info{color:var(--sh-text-primary,#F2EEE6)}
 .bespoke{background:#fff;border-top:1px solid #f0ebef;border-bottom:1px solid #f0ebef}
 .bespoke-visual>img,.bespoke-visual .bespoke-inset{border-color:#fff}
 .bespoke-copy .mini-rule{background:#a6066a}
@@ -55,7 +55,7 @@ body{background:#fff;color:var(--ink)}
 .look-image-btn{background:#f8f6f7}
 .look-info h3{color:#28212a}
 .filter-btn{background:#fff;border-color:#e8e1e6;color:#604b59}
-.filter-btn[aria-pressed="true"],.filter-btn:hover{color:#fff;background:#a6066a;border-color:#a6066a}
+.filter-btn[aria-pressed="true"],.filter-btn:hover{color:var(--sh-text-primary,#F2EEE6);background:#a6066a;border-color:#a6066a}
 .catalogue-preview-note{border-left-color:#a6066a;color:#72616d}
 .modal-window{background:#fff}
 .modal-close{background:#fff}

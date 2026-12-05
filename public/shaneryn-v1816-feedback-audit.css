@@ -4,7 +4,7 @@
    This does not change the text hierarchy, spacing, or any other page section. */
 .shaneryn-public-site[data-cms-page="look"] .ld-interlude {
   background: #241e26;
-  color: #fff;
+  color: var(--sh-text-primary,#F2EEE6);
 }
 .shaneryn-public-site[data-cms-page="look"] .ld-interlude .ld-interlude-kicker {
   color: #e4a9c9 !important;
@@ -12,7 +12,7 @@
 }
 .shaneryn-public-site[data-cms-page="look"] .ld-interlude .ld-interlude-headline,
 .shaneryn-public-site[data-cms-page="look"] .ld-interlude .ld-interlude-note {
-  color: #fff;
+  color: var(--sh-text-primary,#F2EEE6);
   font-style: normal;
 }
 /* Compatibility safety for any cached or legacy Look Details markup.

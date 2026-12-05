@@ -1,4 +1,5 @@
 'use client';
+import {refreshCmsPreviewSpacing} from '@/lib/cms-spacing.mjs';
 import {responsiveSources,mediaPreview} from '@/lib/media-optimisation.mjs';
 import imageManifest from '@/data/optimized-images.json';
 import mediaPreviews from '@/data/media-previews.json';
@@ -38,13 +39,15 @@ export default function LegacyScripts({scripts,products,settings,collections,cur
   window.SHANERYN_SITE_CONFIG={hero:{mode:'single',slides:[{desktop:heroDesktop,mobile:heroMobile,alt:page.heroImages?.alt||'SHANERYN fashion campaign'}]},fashionFilm:{youtubeId:getYoutubeVideoId(filmUrl),autoplayOnView:false},founder:{linkedin:settings.founderLinkedin||''},social:settings.social||{},studioAddress:settings.contact?.address||''};
   window.SHANERYN_CONTACT={email:settings.contact?.email||'',whatsapp:settings.contact?.whatsapp||''};
   const cmsPreview = new URLSearchParams(location.search).has('cmsPreview');
+  const previewSpacing=e=>{if(cmsPreview)refreshCmsPreviewSpacing(legacyRoot,e.detail?.patches||{});};
+  if(cmsPreview)document.addEventListener('shaneryn:cms-spacing-preview',previewSpacing);
   const files=[...new Set((scripts||[]).filter(src=>src&&!SKIP.has(src)&&(src!=='cms-preview.js'||cmsPreview)))];
   if(page.slug==='bespoke'&&!files.includes('contact-v67.js'))files.push('contact-v67.js');
   files.push('cms-public-forms.js',...(cmsPreview?['cms-preview.js']:[]),'shaneryn-final-v119.js','shaneryn-feedback-v1195.js','shaneryn-mobile-v120.js','shaneryn-mobile-v1202.js','shaneryn-mobile-v1203.js','shaneryn-service-v1210.js','media-loader-v1222.js',...(page.slug==='index'?['home-film-v1225.js']:[]));
   // Dynamically inserted scripts with async=false execute in insertion order,
   // but browsers may fetch them concurrently rather than one round trip at a time.
-  const run=()=>Promise.all([...new Set(files)].map(src=>new Promise(resolve=>{const el=document.createElement('script');el.src='/'+src+'?v=12205&base='+(['site.js','editorial-pages.js','cms-preview.js','look-detail-v45.js'].includes(src)?'12100':['feedback-v3.js','social-v66.js'].includes(src)?'1215':src==='signature-v51.js'?'1225':['cms-preview.js','look-detail-v45.js','ux-v48.js','editorial-pages.js','cms-public-forms.js','shaneryn-final-v119.js'].includes(src)?'1219':'1213');el.dataset.cmsLegacy='true';el.async=false;el.onload=resolve;el.onerror=()=>{console.warn('Legacy script failed:',src);resolve()};document.body.appendChild(el);loaded.push(el)})));
-  run().then(()=>{if(!cancelled)document.dispatchEvent(new Event('shaneryn:legacy-ready'))});
+  const run=()=>Promise.all([...new Set(files)].map(src=>new Promise(resolve=>{const el=document.createElement('script');el.src='/'+src+'?v=12210&base='+(['site.js','editorial-pages.js','cms-preview.js','look-detail-v45.js'].includes(src)?'12100':['feedback-v3.js','social-v66.js'].includes(src)?'1215':src==='signature-v51.js'?'1225':src==='mobile-inner-v69.js'?'1226':['cms-preview.js','look-detail-v45.js','ux-v48.js','editorial-pages.js','cms-public-forms.js','shaneryn-final-v119.js'].includes(src)?'1219':'1213');el.dataset.cmsLegacy='true';el.async=false;el.onload=resolve;el.onerror=()=>{console.warn('Legacy script failed:',src);resolve()};document.body.appendChild(el);loaded.push(el)})));
+  run().then(()=>{if(!cancelled){document.dispatchEvent(new Event('shaneryn:legacy-ready'));if(new URLSearchParams(location.search).get('openSaved')==='1'){legacyRoot?.querySelector('button[data-open-saved]')?.click();const url=new URL(location.href);url.searchParams.delete('openSaved');history.replaceState(history.state,'',url.pathname+url.search+url.hash);}}});
   const imageObserver=new MutationObserver(records=>{for(const record of records){const img=record.target;if(img.hasAttribute('data-sh-original-src')&&img.getAttribute('src')!==img.getAttribute('data-sh-original-src')){img.removeAttribute('srcset');img.removeAttribute('data-sh-original-src');}}});
   if(legacyRoot)imageObserver.observe(legacyRoot,{attributes:true,subtree:true,attributeFilter:['src']});
   const onImageError=e=>{const img=e.target;if(img.tagName==='IMG'&&img.hasAttribute('srcset')&&img.currentSrc.includes('/_next/image?'))img.removeAttribute('srcset');};
@@ -96,7 +99,7 @@ export default function LegacyScripts({scripts,products,settings,collections,cur
   const onWishlist=e=>track(e.detail?.saved?'add_to_wishlist':'remove_from_wishlist',{item_id:e.detail?.id});
   document.addEventListener('shaneryn:request-sent',onRequest);
   document.addEventListener('click',onClick,true);document.addEventListener('focusin',onFocus);document.addEventListener('change',onChange);document.addEventListener('play',onPlay,true);document.addEventListener('shaneryn:wishlist',onWishlist);
-  return()=>{cancelled=true;heroMedia.removeEventListener('change',checkHero);if(heroProbe)heroProbe.onerror=null;imageObserver.disconnect();document.removeEventListener('error',onImageError,true);legacyRoot?.dispatchEvent(new Event('shaneryn:legacy-cleanup'));window.removeEventListener('shaneryn:consent-updated',onConsentChange);loaded.forEach(el=>el.remove());document.removeEventListener('shaneryn:request-sent',onRequest);document.removeEventListener('click',onClick,true);document.removeEventListener('focusin',onFocus);document.removeEventListener('change',onChange);document.removeEventListener('play',onPlay,true);document.removeEventListener('shaneryn:wishlist',onWishlist)};
+  return()=>{cancelled=true;document.removeEventListener('shaneryn:cms-spacing-preview',previewSpacing);heroMedia.removeEventListener('change',checkHero);if(heroProbe)heroProbe.onerror=null;imageObserver.disconnect();document.removeEventListener('error',onImageError,true);legacyRoot?.dispatchEvent(new Event('shaneryn:legacy-cleanup'));window.removeEventListener('shaneryn:consent-updated',onConsentChange);loaded.forEach(el=>el.remove());document.removeEventListener('shaneryn:request-sent',onRequest);document.removeEventListener('click',onClick,true);document.removeEventListener('focusin',onFocus);document.removeEventListener('change',onChange);document.removeEventListener('play',onPlay,true);document.removeEventListener('shaneryn:wishlist',onWishlist)};
  },[scripts,products,settings,collections,curatedCollections,page,activeProductId,activeClothingCategoryId,remoteImageOptimisation]);
  return null;
 }

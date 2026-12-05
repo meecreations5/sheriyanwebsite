@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {EMPTY,hasText,reconcileSpacing,affectedPatchIds} from '../lib/cms-spacing.mjs';
+import {publicPageStyles} from '../lib/page-presentation.mjs';
+import {footerColumns} from '../lib/footer-typography-v1228.mjs';
+const text=data=>({type:'text',data});
+const el=(name,attribs={},children=[])=>{const node={type:'tag',name,attribs,children};children.forEach(c=>c.parent=node);return node;};
+const flat=n=>[n,...(n.children||[]).flatMap(flat)];
+const run=(n,p)=>reconcileSpacing(flat(n).filter(n=>n.type==='tag'),p);
+const hidden=n=>n.attribs[EMPTY]==='true';
+assert.equal(hasText(' \n\u00a0\u200b\ufeff'),false);assert.equal(hasText('Couture'),true);
+assert.deepEqual([...affectedPatchIds({a:{visible:false},b:{value:' '},c:{value:false},d:{fontSize:18},e:{value:'Visible'}})],['a','b','c']);
+const titleText=text(''),emText=text('');const em=el('em',{'data-cms-text-refs':'second'},[emText]);const br=el('br');const title=el('h1',{'data-cms-text-refs':'first'},[titleText,br,em]);
+const gallery=el('div',{id:'gallery'});const live=el('p',{'data-cms-text-refs':'live','aria-live':'polite'});const button=el('button',{'data-cms-text-refs':'submit'});const image=el('img',{src:'/x.jpg'});const media=el('div',{'data-cms-text-refs':'media'},[image]);const label=el('label',{'data-cms-text-refs':'label'},[el('input',{required:''})]);const form=el('form',{},[label,button,live]);const main=el('main',{},[title,gallery,form,media]);
+run(main,{first:{value:''},second:{visible:false},live:{value:''},submit:{value:''},media:{value:''},label:{value:''}});
+assert.ok(hidden(title)&&hidden(em)&&hidden(br));for(const n of [gallery,live,button,media,image,label,form,main])assert.ok(!hidden(n));
+emText.data='with you.';run(main,{first:{value:''},second:{value:'with you.',visible:true}});assert.ok(!hidden(title)&&!hidden(em)&&hidden(br));
+titleText.data="Let's begin";run(main,{first:{value:"Let's begin"},second:{value:'with you.'}});assert.ok(!hidden(title)&&!hidden(br));
+console.log('PASS V1.22.10 nested blank headings, partial line collapse, reversible content and protected dynamic/form/media elements');
+const p=el('p',{'data-sh-cms-copy':'intro'},[text('   ')]);const heading=el('h2',{'data-sh-feedback-key':'headline'},[text('')]);const row=el('div',{'data-sh-cms-spacing-group':'true'},[heading,p]);run(row,{});assert.ok(hidden(p)&&hidden(heading)&&hidden(row));p.children[0].data='Visible';run(row,{});assert.ok(!hidden(row)&&!hidden(p));
+const nonCms=el('p',{},[text('')]);run(nonCms,{});assert.ok(!hidden(nonCms));
+const status=el('div',{'data-cms-text-refs':'status',role:'status'});run(status,{status:{value:''}});assert.ok(!hidden(status));
+assert.match(footerColumns({contentControl:{values:{footerHelpV1228:' '}}}),/<summary>NEED HELP\?<\/summary>/);
+console.log('PASS V1.22.10 shared content controls, explicitly opted-in empty groups, and accessible accordion fallback');
+for(const file of fs.readdirSync('data/seed/pages')){const p=JSON.parse(fs.readFileSync('data/seed/pages/'+file));assert.ok(publicPageStyles(p,p.slug).includes('cms-spacing-v12210.css'));}
+const read=p=>fs.readFileSync(p,'utf8');assert.match(read('lib/render-page.js'),/applyCmsSpacing\(\$,page,accessoryContext.policySlug\);\s*return/);assert.match(read('public/cms-preview.js'),/shaneryn:cms-spacing-preview/);assert.match(read('components/LegacyScripts.jsx'),/refreshCmsPreviewSpacing/);assert.match(read('public/cms-spacing-v12210.css'),/data-sh-cms-empty="true"\]\{display:none!important/);assert.match(read('lib/cms-spacing.mjs'),/data-sh-cms-heading-fallback/);
+console.log('PASS V1.22.10 all 12 template stylesheet scopes, final server render, preview event and accessible heading fallback wiring');

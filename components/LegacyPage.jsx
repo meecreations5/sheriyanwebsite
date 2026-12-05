@@ -16,8 +16,8 @@ import {decorateLookAccessories} from '@/lib/catalogue-model.mjs';
 import {normalizeClothingProducts} from '@/lib/clothing-catalogue.mjs';
 import LegacyScripts from '@/components/LegacyScripts';
 import {toPlainClientData} from '@/lib/plain-client-data';
-export default async function LegacyPage({slug,activeProductId=null,curatedCollection=null,activeClothingCategory=null,accessoryCollection=null,accessoryCategory=null,activeAccessoryId=null}){
- const [page,allProducts,settings,categories,curatedCollections,forms,accessories,accessoryCategories]=await withBespokeReadFallback(slug,
+export default async function LegacyPage({slug,activeProductId=null,curatedCollection=null,activeClothingCategory=null,accessoryCollection=null,accessoryCategory=null,activeAccessoryId=null,policySlug=null}){
+ const [page,allProducts,settings,categories,curatedCollections,forms,accessories,accessoryCategories]=policySlug?await Promise.all([Promise.resolve({...pageSeed('testimonials'),slug,bodyAttrs:{class:'theme-white','data-page':'legal-page'}}),loadProducts().catch(()=>[]),loadSettings().catch(()=>({})),loadCategories().catch(()=>[]),[],{},[],[]]):await withBespokeReadFallback(slug,
   ()=>Promise.all([loadPage(slug),loadProducts(),loadSettings(),loadCategories(),['index','collections','accessories'].includes(slug)?loadCuratedCollections():Promise.resolve([]),['contact','bespoke','appointment','styling-services'].includes(slug)?loadForms():Promise.resolve({}),
     ['accessories','look'].includes(slug)?loadAccessories().catch(error=>{console.error('Accessory CMS read unavailable',error.message);return []}):Promise.resolve([]),
     slug==='accessories'?loadAccessoryCategories().catch(error=>{console.error('Accessory category CMS read unavailable',error.message);return []}):Promise.resolve([])]),
@@ -33,7 +33,7 @@ export default async function LegacyPage({slug,activeProductId=null,curatedColle
  const hero=slug==='index'?heroSources(page,imageManifest,process.env.SHANERYN_IMAGE_OPTIMIZER==='1'):null;
  const markup=withBespokeRenderFallback(slug,
   ()=>renderPage(page,products,settings,forms,curatedCollections,curatedCollection,categories,activeProductId,
-    {heroSources:hero,appointmentServices,accessories,accessoryCategories,accessoryCollection,accessoryCategory,activeClothingCategory,activeAccessory:accessories.find(a=>a.id===activeAccessoryId)||null}),
+    {policySlug,heroSources:hero,appointmentServices,accessories,accessoryCategories,accessoryCollection,accessoryCategory,activeClothingCategory,activeAccessory:accessories.find(a=>a.id===activeAccessoryId)||null}),
   ()=>pageSeed('bespoke')?.bodyHtml||'<main id="main-content"><p>Our Bespoke collection is temporarily unavailable. Please try again.</p></main>'
  );
  // The CMS may contain Firestore Timestamp instances (e.g. product.updatedAt).
@@ -58,9 +58,10 @@ export default async function LegacyPage({slug,activeProductId=null,curatedColle
   {desktopHero&&desktopHero===mobileHero?<link rel="preload" as="image" fetchPriority="high" href={desktopHero}/>:<>{desktopHero&&<link rel="preload" as="image" fetchPriority="high" href={desktopHero} media="(min-width: 721px)"/>}{mobileHero&&<link rel="preload" as="image" fetchPriority="high" href={mobileHero} media="(max-width: 720px)"/>}</>}
   {hero&&<style>{`#hero-image[data-sh-server-hero]:not([data-sh-draft-hero]){background-image:var(--sh-hero-desktop)${desktopPreview?',url("'+desktopPreview+'")':''}}@media(max-width:720px){#hero-image[data-sh-server-hero]:not([data-sh-draft-hero]){background-image:var(--sh-hero-mobile)${mobilePreview?',url("'+mobilePreview+'")':''}}}#hero-image[data-sh-draft-hero]{background-image:var(--sh-hero-desktop)}@media(max-width:720px){#hero-image[data-sh-draft-hero]{background-image:var(--sh-hero-mobile)}}`}</style>}
   {slug!=='index'&&<><link rel="preload" as="image" href="/assets/brand/shaneryn-monogram-outline.svg"/><link rel="preload" as="image" href="/assets/brand/shaneryn-wordmark-light.png"/></>}
-  {schema&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:safeJsonLd(schema)}}/>}
+  {!policySlug&&schema&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:safeJsonLd(schema)}}/>}
   {customAccent&&<style>{`:root{--accent:${customAccent};--ep-accent:${customAccent};--home-accent:${customAccent};--signature-magenta:${customAccent}}`}</style>}
-  {publicPageStyles(page,slug).map(sheet=><link rel="stylesheet" href={'/'+sheet+'?v='+(['footer-redesign.css','shaneryn-forms-labels-v1208.css'].includes(sheet)?'12201':['shaneryn-final-v119.css','shaneryn-feedback-v1195.css','shaneryn-typography-v1205.css'].includes(sheet)?'1216':sheet==='shaneryn-catalogue-v1193.css'?'1217':sheet==='contact-v67.css'?'1215':sheet==='signature-v51.css'?'1225':sheet==='media-loader-v1222.css'?'12203':sheet==='home-film-v1225.css'?'1225':'1213')} key={sheet}/>)}
+  {publicPageStyles(page,slug).map(sheet=><link rel="stylesheet" href={'/'+sheet+'?v='+(['footer-redesign.css','shaneryn-forms-labels-v1208.css'].includes(sheet)?'12201':['shaneryn-final-v119.css','shaneryn-feedback-v1195.css','shaneryn-typography-v1205.css'].includes(sheet)?'1216':sheet==='shaneryn-catalogue-v1193.css'?'1217':sheet==='contact-v67.css'?'1215':sheet==='signature-v51.css'?'1225':sheet==='media-loader-v1222.css'?'12203':sheet==='home-film-v1225.css'?'1225':sheet==='contact-visual-v1226.css'?'1227':'1228')+'&theme=12210'} key={sheet}/>)}
+  {policySlug&&<link rel="stylesheet" href="/policy-consistency-v1229.css?v=1229"/>}
   <div className="shaneryn-public-site" data-cms-page={slug} data-legacy-page={page.bodyAttrs?.['data-page']||slug} dangerouslySetInnerHTML={{__html:markup}} suppressHydrationWarning/>
   <LegacyScripts {...clientProps}/>
  </>

@@ -30,13 +30,13 @@ body[data-page="styling-services"] .v119-service-notes{
 body[data-page="appointment"] main.v119-standalone{
   box-sizing:border-box;display:grid;grid-template-columns:minmax(0,46%) minmax(0,54%);
   min-height:calc(100svh - var(--bar,80px));padding:0!important;
-  background:#241d26;color:#fcf8fa;align-items:stretch;
+  background:#241d26;color:var(--sh-text-primary,#F2EEE6);align-items:stretch;
 }
 body[data-page="appointment"] main.v119-standalone>.v119-page-intro{
   box-sizing:border-box;position:relative;isolation:isolate;display:flex!important;
   flex-direction:column;justify-content:flex-end;align-items:flex-start;
   min-height:780px;padding:clamp(32px,5.1vw,90px)!important;
-  background:#5e384d;border:0!important;color:#fff;overflow:hidden;
+  background:#5e384d;border:0!important;color:var(--sh-text-primary,#F2EEE6);overflow:hidden;
 }
 body[data-page="appointment"] main.v119-standalone>.v119-page-intro:after{
   content:"";position:absolute;inset:0;z-index:-1;
@@ -60,16 +60,16 @@ body[data-page="appointment"] .v119-page-intro>.v119-eyebrow{
 body[data-page="appointment"] .v119-page-intro>h1{
   z-index:1;max-width:100%;margin:0 0 18px;
   font:400 clamp(48px,5.5vw,89px)/1.04 var(--serif,Georgia,serif);
-  letter-spacing:-.048em;color:#fff;overflow-wrap:normal;word-break:normal;
+  letter-spacing:-.048em;color:var(--sh-text-primary,#F2EEE6);overflow-wrap:normal;word-break:normal;
 }
 body[data-page="appointment"] .v119-page-intro>p:not(.v119-eyebrow){
   z-index:1;max-width:43ch;margin:0!important;
-  color:#f1e1e9!important;font:400 14px/1.85 var(--sans,Arial,sans-serif);
+  color:var(--sh-text-primary,#F2EEE6)!important;font:400 14px/1.85 var(--sans,Arial,sans-serif);
 }
 body[data-page="appointment"] main.v119-standalone>#book-appointment{
   box-sizing:border-box;display:block!important;min-width:0;
   padding:clamp(38px,5vw,84px) clamp(28px,5.2vw,100px)!important;
-  margin:0!important;border:0!important;background:#241d26!important;color:#f9edf4!important;
+  margin:0!important;border:0!important;background:#241d26!important;color:var(--sh-text-primary,#F2EEE6)!important;
 }
 body[data-page="appointment"] #book-appointment>.v67-appointment-layout{
   display:block!important;box-sizing:border-box;width:100%!important;
@@ -80,21 +80,21 @@ body[data-page="appointment"] #book-appointment .v67-book-editorial{display:none
 body[data-page="appointment"] #book-appointment .v67-appointment-form{
   display:block!important;box-sizing:border-box;width:100%;max-width:690px;
   margin:0 auto;padding:0!important;border:0!important;
-  background:transparent!important;color:#f9edf4!important;
+  background:transparent!important;color:var(--sh-text-primary,#F2EEE6)!important;
 }
 body[data-page="appointment"] #book-appointment .v67-appointment-form>.ep-kicker{
   display:block!important;margin:0 0 30px;color:#e8a7c8!important;
   letter-spacing:.17em;
 }
 body[data-page="appointment"] #book-appointment .v67-appointment-form label{
-  color:#f4e9f0!important;
+  color:var(--sh-text-primary,#F2EEE6)!important;
 }
 body[data-page="appointment"] #book-appointment .v67-appointment-form :is(input,select,textarea){
-  background:transparent!important;color:#fff!important;
+  background:transparent!important;color:var(--sh-text-primary,#F2EEE6)!important;
   border-bottom:1px solid #695767!important;color-scheme:dark!important;
 }
 body[data-page="appointment"] #book-appointment .v67-appointment-form select option{
-  background:#241d26!important;color:#fff!important;
+  background:#241d26!important;color:var(--sh-text-primary,#F2EEE6)!important;
 }
 body[data-page="appointment"] #book-appointment .v67-appointment-form :is(input,textarea)::placeholder{
   color:#bdaab7!important;opacity:.9;
@@ -147,7 +147,7 @@ body[data-page="contact-page"] .v67-contact-social .v66-social-icon svg{
 }
 .site-footer .v66-social a.v66-social-icon:hover,
 body[data-page="contact-page"] .v67-contact-social a.v66-social-icon:hover{
-  background:#382531;border-color:#d586b2;color:#fff;
+  background:#382531;border-color:#d586b2;color:var(--sh-text-primary,#F2EEE6);
 }
 
 /* V1.20.9: restore original photographs inside service selectors without changing the booking flow. */

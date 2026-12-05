@@ -7,7 +7,7 @@ body[data-page="collections"] .look-info p.catalogue-price {
   color: var(--ep-ink, #302631);
 }
 html[data-color-mode="inverse"] body[data-page="collections"] .look-info p.catalogue-price {
-  color: #f6eaf0;
+  color: var(--sh-text-primary,#F2EEE6);
 }
 body[data-page="collection-edit"] .ep-card-caption p.ep-card-price {
   margin: 7px 0 0;
@@ -17,7 +17,7 @@ body[data-page="collection-edit"] .ep-card-caption p.ep-card-price {
   color: var(--ep-ink, #302631);
 }
 html[data-color-mode="inverse"] body[data-page="collection-edit"] .ep-card-caption p.ep-card-price {
-  color: #f6eaf0;
+  color: var(--sh-text-primary,#F2EEE6);
 }
 @media(max-width:720px){
   body[data-page="collections"] .look-info p.catalogue-price,

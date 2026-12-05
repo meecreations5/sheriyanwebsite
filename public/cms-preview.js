@@ -18,6 +18,7 @@
   for(const [id,p] of Object.entries(sectionSettings)){if(!/^[-\w]+$/.test(id))continue;const section=document.querySelector(`[data-cms-section="${id}"]`);if(section)show(section,p.visible!==false)}
   if(Object.hasOwn(filmMedia,'poster')){const film=document.querySelector('[data-film-motion]');if(film)film.setAttribute('poster',filmMedia.poster&&allowedUrl(filmMedia.poster)?filmMedia.poster:'/assets/brand/Shaneryn7047.webp');}
   document.dispatchEvent(new CustomEvent("shaneryn:home-film-preview",{detail:homeFilmMedia}));
+  document.dispatchEvent(new CustomEvent("shaneryn:cms-spacing-preview",{detail:{patches}}));
  }
  let last=null;
  const receive=ev=>{if(ev.origin!==location.origin||ev.source!==window.parent||ev.data?.type!=='shaneryn-cms-preview')return;last=ev.data;apply(last)};

@@ -10,6 +10,6 @@ for(const file of readdirSync(new URL('../data/seed/pages/',import.meta.url))){
  assert.equal(publicBodyPage(slug==='index'?'/':'/'+slug),base.bodyAttrs['data-page']);
  const styles=publicPageStyles(page,slug);assert.equal(new Set(styles).size,styles.length);assert.ok(styles.includes('client-feedback-v63.css'));for(const css of styles)assert.ok(existsSync(new URL('../public/'+css,import.meta.url)),css);
 }
-for(const [url,page] of [['/look/sunshine','look'],['/collections/edit','collections'],['/category/pants','collection-edit'],['/accessories/category/bags','accessories'],['/admin',null],['/privacy',null],['/api/foo',null]])assert.equal(publicBodyPage(url),page);
+for(const [url,page] of [['/look/sunshine','look'],['/collections/edit','collections'],['/category/pants','collection-edit'],['/accessories/category/bags','accessories'],['/admin',null],['/privacy','legal-page'],['/api/foo',null]])assert.equal(publicBodyPage(url),page);
 assert.match(read('app/layout.js'),/data-page=\{bodyPage\}/);assert.match(read('proxy.js'),/headers.delete\('x-shaneryn-body-page'\)/);assert.match(read('components/LegacyScripts.jsx'),/useLayoutEffect/);
 console.log('PASS V1.20.12: canonical template metadata, 12 page scopes, nested routes, unique stylesheet cascade and preserved CMS edits');

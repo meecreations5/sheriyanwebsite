@@ -1,0 +1,36 @@
+{
+  "protected_files_identical": 172,
+  "changed_existing": [
+    "README.md",
+    "app/cookies/page.js",
+    "app/privacy/page.js",
+    "app/terms/page.js",
+    "components/LegacyPage.jsx",
+    "components/LegalShell.jsx",
+    "lib/client-feedback-v1224.mjs",
+    "lib/content-control.mjs",
+    "lib/footer-typography-v1228.mjs",
+    "lib/page-presentation.mjs",
+    "lib/render-page.js",
+    "package.json",
+    "public/footer-typography-v1228.css",
+    "tests/test-v1205-typography.mjs",
+    "tests/test-v1212-presentation.mjs",
+    "tests/test-v1228-footer-typography.mjs"
+  ],
+  "new_files": [
+    "UPDATE_V1_22_9_APPOINTMENT_POLICY.md",
+    "lib/policy-consistency-v1229.mjs",
+    "qa/v1229-urls.log",
+    "qa/v1229-regression.log",
+    "qa/v1229-browser.log",
+    "qa/v1229-policy-browser.py",
+    "qa/v1229-build.log",
+    "qa/v1229-browser-results.json",
+    "public/policy-consistency-v1229.css",
+    "tests/test-v1229-policy-consistency.mjs",
+    "app/return-exchange/page.js",
+    "app/delivery-shipping/page.js"
+  ],
+  "missing": []
+}

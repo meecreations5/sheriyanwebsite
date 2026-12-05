@@ -11,5 +11,5 @@ assert.match(css,/font-size:var\(--sh-copy-size\)!important;font-weight:300!impo
 assert.match(css,/font-size:var\(--sh-sub-size\)!important;font-weight:400!important/);
 assert.match(css,/\.sh1203-founder-type,\.founder-v55-vertical-title/);
 assert.match(read('public/shaneryn-final-v119.css'),/@media\(min-width:851px\)[\s\S]+\.ld-film-tile video[^}]+object-fit:cover!important/);
-assert.ok(read('lib/page-presentation.mjs').includes('shaneryn-typography-v1205.css'));assert.ok(read('components/LegalShell.jsx').includes('/shaneryn-typography-v1205.css'));
+assert.ok(read('lib/page-presentation.mjs').includes('shaneryn-typography-v1205.css'));assert.ok(read('components/LegalShell.jsx').includes('<LegacyPage'));
 console.log('PASS V1.20.5 typography sizes, font wiring, decorative type preservation, desktop video cover and stylesheet integration');

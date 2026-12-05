@@ -13,7 +13,7 @@
         button.classList.toggle('is-selected',active);
         button.setAttribute('aria-pressed',String(active));
       });
-      if(shouldScroll){
+      if(shouldScroll && matchMedia('(max-width:767px)').matches){
         const choices=document.querySelector('.v69-contact-choices');
         choices?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
       }

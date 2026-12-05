@@ -1,0 +1,55 @@
+/* V1.22.8: public theme only. Do not recolour original brand artwork or backgrounds. */
+.shaneryn-public-site,.sh-legal-page,.sh-consent-root{color:var(--sh-text-primary,#F2EEE6)}
+html body[data-page] .shaneryn-public-site :is(.ld-product-price,.ld-product-price span,.ld-product-price strong,.ep-card-price,.ld-product-detail-block p,.ld-product-detail-block li,.ld-product-detail-block dd,.ld-price,.look-price,.sh1203-panel-price,.ld-measure-contact-note,.ep-smallnote,.v51-intent-hint){color:var(--sh-text-secondary,#A8A398)!important}
+html body[data-page] .shaneryn-public-site :is(input,textarea)::placeholder{color:var(--sh-text-secondary,#A8A398)!important;opacity:1}
+html body[data-page] .shaneryn-public-site :is(.hero-v54-description,.bodycopy,.hero-copy,.ld-description,.shaneryn-my-story-paragraph,.ep-support-copy,.v119-service-editorial p,.v119-journey-card li>span,.v119-journey-card>p:not(.v119-eyebrow),.v119-page-intro>p:not(.v119-eyebrow),.v63-service-card p,.cv3-measure-intro p,.v67-book-editorial>p,.cms-new-section p,.v49-measuring-guide p,.v119-booking-cta p:not(.v119-eyebrow)){color:var(--sh-text-primary,#F2EEE6)!important}
+/* The existing type scale retains 18px / 17px / 16px prose and the founder exception. */
+html .sh-legal-page .sh-legal-main :is(h1,h2,p:not(.sh-legal-eyebrow):not(.sh-legal-updated),li){color:var(--sh-text-primary,#F2EEE6)}
+html .sh-legal-page .sh-legal-updated{color:var(--sh-text-secondary,#A8A398)!important}
+html .sh-legal-page .sh1228-footer{background:#211B23;border-top:1px solid #51454F}
+html .sh1228-footer{font-family:var(--sh-body-font,Lato,Arial),sans-serif;color:var(--sh-text-primary,#F2EEE6)!important;padding:44px 0 24px!important;position:relative}
+html .sh1228-footer>.wrap{display:flex!important;flex-direction:column!important;width:min(1320px,calc(100% - 80px))!important;max-width:1320px!important;margin-inline:auto!important;gap:24px!important}
+html body .sh1228-footer>.wrap>.sh1228-footer-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:32px!important;width:100%!important;max-width:none!important;margin:0!important;padding:0 0 24px!important;text-align:left!important;border-bottom:1px solid #51454F!important;order:0!important}
+.sh1228-footer-col{min-width:0;text-align:left}
+.sh1228-footer-col summary{list-style:none;color:var(--sh-text-primary,#F2EEE6);font-size:14px;font-weight:400;letter-spacing:.08em;line-height:1.5;text-transform:uppercase;margin:0 0 18px;cursor:default}
+.sh1228-footer-col summary::-webkit-details-marker{display:none}
+.sh1228-footer-links{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+html .sh1228-footer .sh1228-footer-links :is(a,button,p){color:var(--sh-text-primary,#F2EEE6)!important;font:300 15px/1.65 var(--sh-body-font,Lato,Arial),sans-serif!important;letter-spacing:.02em!important;display:flex;align-items:flex-start;gap:8px;background:none;border:0;padding:0;margin:0;text-align:left;text-decoration:none;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+html .sh1228-footer .sh1228-footer-links :is(a,button){cursor:pointer}
+html .sh1228-footer .sh1228-footer-links :is(a,button):hover{text-decoration:underline;text-underline-offset:4px}
+.sh1228-footer-links svg{width:17px;height:17px;flex:none;margin-top:4px}
+.sh1228-footer-links span{min-width:0;overflow-wrap:anywhere}
+html body[data-page] .site-footer.sh1228-footer>.wrap>.footer-masthead,html .sh1228-footer>.wrap>.footer-masthead{order:1!important;display:flex!important;position:static!important;flex-direction:column!important;align-items:center!important;width:100%!important;margin:0!important;gap:10px!important}
+html .sh1228-footer .v66-social{display:flex!important;justify-content:center;flex-wrap:wrap;gap:12px;margin:0!important;order:-1!important}
+html .sh1228-footer .v66-social:empty{display:none!important}
+html .sh1228-footer .v66-social-icon{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border:1px solid #88727F;border-radius:50%;color:var(--sh-text-primary,#F2EEE6)!important}
+html .sh1228-footer .v66-social-icon svg{width:20px;height:20px}
+html .sh1228-footer .footer-logo{display:block;width:fit-content;max-width:95%;margin:0 auto;line-height:0}
+html .sh1228-legal-footer .footer-logo img{display:block;width:min(490px,85vw);height:auto;max-width:100%}
+html body .sh1228-footer>.wrap>.footer-bottom{order:2!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:wrap!important;gap:8px 24px!important;margin:0!important;padding:16px 0 0!important;border-top:1px solid #51454F!important;width:100%!important;text-align:center!important;font:400 12px/1.5 var(--sh-body-font,Lato,Arial),sans-serif!important;color:var(--sh-text-secondary,#A8A398)!important}
+.sh1228-footer .footer-bottom button{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sh1228-footer :is(a,button,summary):focus-visible{outline:2px solid var(--sh-text-primary,#F2EEE6);outline-offset:4px}
+@media(min-width:768px) and (max-width:1000px){html body .sh1228-footer>.wrap>.sh1228-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 36px!important}}
+@media(max-width:767px){
+ html .sh1228-footer{padding:28px 0 20px!important}
+ html body[data-page] .site-footer.sh1228-footer>.wrap,html .sh1228-footer>.wrap{width:calc(100% - 36px)!important;gap:20px!important}
+ html body .sh1228-footer>.wrap>.sh1228-footer-grid{display:block!important;padding:0!important;border-bottom:0!important}
+ .sh1228-footer-col{border-bottom:1px solid #51454F;padding:0;margin:0}
+ .sh1228-footer-col summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;margin:0;cursor:pointer}
+ .sh1228-footer-col summary::after{content:'+';font-size:20px;font-weight:300}
+ .sh1228-footer-col[open] summary::after{content:'−'}
+ .sh1228-footer-col:not([open]) .sh1228-footer-links{display:none}
+ .sh1228-footer-col[open] .sh1228-footer-links{padding:0 0 16px;gap:5px}
+ html .sh1228-footer .sh1228-footer-links :is(a,button){min-height:44px;align-items:center}
+ .sh1228-footer-links svg{margin-top:0}
+ html .sh1228-footer .footer-bottom{flex-direction:column!important}
+ html .sh1228-legal-footer .footer-logo img{width:min(340px,80vw)!important}
+}
+/* Override the older navigation-wide Lato Regular rule only inside footer content. */
+html body[data-page] .shaneryn-public-site .sh1228-footer .sh1228-footer-links :is(a,button,p){font-family:var(--sh-body-font,Lato,Arial),sans-serif!important;font-weight:300!important;font-size:15px!important}
+html body[data-page] .shaneryn-public-site :is(#mobile-menu,.sh1228-footer) .sh1228-footer-links :is(a,button,p){font-family:var(--sh-body-font,Lato,Arial),sans-serif!important;font-weight:300!important;font-size:15px!important}
+
+/* V1.22.9: light appointment surfaces must not inherit dark-theme cream/grey copy. */
+html body[data-page="styling-services"] .shaneryn-public-site #book-appointment .v67-book-note{color:#51434d!important}
+html body[data-page="styling-services"] .shaneryn-public-site #book-appointment .v67-appointment-form :is(.ep-smallnote,.v51-intent-hint){color:#51434d!important}
+html body[data-page="styling-services"] .shaneryn-public-site #book-appointment .v67-appointment-form :is(input,textarea)::placeholder{color:#665b62!important}

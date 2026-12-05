@@ -1,0 +1,10 @@
+170/170 original asset and seed files preserved byte-for-byte.
+Changed existing files:
+README.md
+components/LegacyPage.jsx
+components/LegacyScripts.jsx
+lib/content-control.mjs
+lib/page-presentation.mjs
+lib/render-page.js
+package.json
+public/mobile-inner-v69.js

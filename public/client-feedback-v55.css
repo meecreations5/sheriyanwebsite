@@ -18,9 +18,9 @@ body[data-page="home"] .home-v4-hero.hero-v54-single::before,
 html[data-color-mode="inverse"] body[data-page="home"] .home-v4-hero.hero-v54-single::before {
   background:linear-gradient(90deg,rgba(17,12,19,.68) 0%,rgba(17,12,19,.42) 30%,rgba(17,12,19,.08) 65%,transparent 100%) !important;
 }
-body[data-page="home"] .hero-v54-single .hero-tagline { color:#fff !important; text-shadow:0 2px 24px rgba(0,0,0,.35) !important; }
-body[data-page="home"] .hero-v54-single .hero-v54-description { color:#fff !important; text-shadow:0 1px 12px rgba(0,0,0,.35) !important; }
-body[data-page="home"] .hero-v54-single .hero-v54-cta { background:rgba(28,20,28,.78); border-color:rgba(255,255,255,.85); color:#fff; }
+body[data-page="home"] .hero-v54-single .hero-tagline { color:var(--sh-text-primary,#F2EEE6) !important; text-shadow:0 2px 24px rgba(0,0,0,.35) !important; }
+body[data-page="home"] .hero-v54-single .hero-v54-description { color:var(--sh-text-primary,#F2EEE6) !important; text-shadow:0 1px 12px rgba(0,0,0,.35) !important; }
+body[data-page="home"] .hero-v54-single .hero-v54-cta { background:rgba(28,20,28,.78); border-color:rgba(255,255,255,.85); color:var(--sh-text-primary,#F2EEE6); }
 body[data-page="home"] .hero-v54-single .hero-v54-cta:is(:hover,:focus-visible) { background:#fff; color:#261b23; }
 
 /* 05 / Founder: large vertical lowercase chapter word + overlaid city portrait + personal letter. */
@@ -30,7 +30,7 @@ html[data-color-mode="inverse"] body[data-page="home"] .founder-v55 {
   overflow:hidden;
   padding:clamp(50px,4.2vw,68px) 0 !important;
   background:#171319 !important;
-  color:#eee7eb !important;
+  color:var(--sh-text-primary,#F2EEE6) !important;
   border:0 !important;
 }
 body[data-page="home"] .founder-v55::before,
@@ -91,7 +91,7 @@ body[data-page="home"] .founder-v55 .founder-v55-copy {
   width:100% !important;
   padding:0 !important;
   margin:0 !important;
-  color:#e5dde3 !important;
+  color:var(--sh-text-primary,#F2EEE6) !important;
 }
 body[data-page="home"] .founder-v55 .founder-letter {
   border:0 !important;
@@ -106,7 +106,7 @@ body[data-page="home"] .founder-v55 .founder-greeting {
 }
 body[data-page="home"] .founder-v55 .founder-letter p,
 html[data-color-mode="inverse"] body[data-page="home"] .founder-v55 .founder-letter p {
-  color:#e7dfe5 !important;
+  color:var(--sh-text-primary,#F2EEE6) !important;
   font:500 clamp(10px,.75vw,11px)/1.9 var(--sans);
   letter-spacing:.15em;
   max-width:590px;

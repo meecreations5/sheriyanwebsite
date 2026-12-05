@@ -30,7 +30,7 @@ body.theme-blush{
 .hero-image{filter:saturate(.94) contrast(1.035);will-change:opacity}
 .hero-editorial-stamp{
   position:absolute;z-index:3;right:2.2%;top:29px;
-  color:#fff;font-size:9px;letter-spacing:.28em;font-weight:600;
+  color:var(--sh-text-primary,#F2EEE6);font-size:9px;letter-spacing:.28em;font-weight:600;
   writing-mode:vertical-rl;text-shadow:0 2px 9px #250e23a8;
 }
 .hero-content>.eyebrow{display:inline-flex;align-items:center;gap:15px}

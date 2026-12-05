@@ -5,7 +5,7 @@
 #film[data-sh-home-film] .sh-home-film-video.has-controls{pointer-events:auto;z-index:1}
 #film[data-sh-home-film] .sh-home-film-video.has-controls:not(.is-playing){pointer-events:none}
 #film[data-sh-home-film]:has(.sh-home-film-video.has-controls) .sh-home-film-play{bottom:70px}
-#film[data-sh-home-film] .sh-home-film-play{position:absolute;bottom:24px;right:24px;z-index:5;padding:12px 18px;border:1px solid #fff;background:#211a23;color:#fff;cursor:pointer}
+#film[data-sh-home-film] .sh-home-film-play{position:absolute;bottom:24px;right:24px;z-index:5;padding:12px 18px;border:1px solid #fff;background:#211a23;color:var(--sh-text-primary,#F2EEE6);cursor:pointer}
 #film[data-sh-home-film] [hidden]{display:none!important}
 @media(max-width:720px){#film[data-sh-home-film] .sh-home-film-poster img{object-position:68% center}}
 @media(prefers-reduced-motion:reduce){#film[data-sh-home-film] .sh-home-film-video{transition:none}}

@@ -1,0 +1,13 @@
+/* Only legal routes use this sheet. Shared chrome retains the public theme. */
+html body[data-page="legal-page"]{margin:0;background:#1b161e;color:var(--sh-text-primary,#F2EEE6)}
+html body[data-page="legal-page"] .shaneryn-public-site{min-height:100dvh;background:#1b161e;color:var(--sh-text-primary,#F2EEE6)}
+html body[data-page="legal-page"] .sh1229-policy-main{width:min(760px,calc(100% - 40px));margin:0 auto;padding:clamp(42px,5vw,80px) 0 80px;overflow-wrap:anywhere;--sh-copy-size:18px}
+html body[data-page="legal-page"] .sh1229-policy-main h1{font-family:var(--sh-heading-font,Georgia),serif;font-weight:500;font-size:clamp(42px,5.5vw,76px);line-height:1.12;color:var(--sh-text-primary,#F2EEE6);margin:16px 0 32px}
+html body[data-page="legal-page"] .sh1229-policy-main h2{font-family:var(--sh-heading-font,Georgia),serif;font-weight:500;font-size:clamp(24px,2.5vw,30px);line-height:1.2;color:var(--sh-text-primary,#F2EEE6);margin:32px 0 12px}
+html body[data-page="legal-page"] .sh1229-policy-main p:not(.sh-legal-eyebrow):not(.sh-legal-updated){font-family:var(--sh-body-font,Lato,Arial),sans-serif;font-size:var(--sh-copy-size);font-weight:300;line-height:1.8;letter-spacing:.02em;color:var(--sh-text-primary,#F2EEE6)}
+html body[data-page="legal-page"] .sh1229-policy-main .sh-legal-eyebrow{font-family:var(--sh-body-font,Lato,Arial),sans-serif;color:#e7a2c1;font-weight:400;letter-spacing:.16em}
+html body[data-page="legal-page"] .sh1229-policy-main .sh-legal-updated{color:var(--sh-text-secondary,#A8A398)!important}
+html body[data-page="legal-page"] .sh1229-policy-main a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+html body[data-page="legal-page"] .sh1229-policy-main .sh-legal-cta{font-family:var(--sh-body-font,Lato,Arial),sans-serif;color:#251b27;max-width:100%;white-space:normal}
+@media(max-width:720px){html body[data-page="legal-page"] .sh1229-policy-main{--sh-copy-size:17px;padding-bottom:60px}}
+@media(max-width:360px){html body[data-page="legal-page"] .sh1229-policy-main{--sh-copy-size:16px}}

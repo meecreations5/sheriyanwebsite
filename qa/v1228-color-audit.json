@@ -1,0 +1,172 @@
+[
+  {
+    "file": "client-feedback-v55.css",
+    "primary": 6,
+    "secondary": 0
+  },
+  {
+    "file": "client-feedback-v56.css",
+    "primary": 2,
+    "secondary": 0
+  },
+  {
+    "file": "client-feedback-v63.css",
+    "primary": 12,
+    "secondary": 0
+  },
+  {
+    "file": "cms-bridges.css",
+    "primary": 3,
+    "secondary": 0
+  },
+  {
+    "file": "collective-v3.css",
+    "primary": 8,
+    "secondary": 0
+  },
+  {
+    "file": "consultation-page.css",
+    "primary": 3,
+    "secondary": 0
+  },
+  {
+    "file": "desktop-v47.css",
+    "primary": 2,
+    "secondary": 0
+  },
+  {
+    "file": "editorial-pages.css",
+    "primary": 11,
+    "secondary": 1
+  },
+  {
+    "file": "editorial-v3.css",
+    "primary": 1,
+    "secondary": 0
+  },
+  {
+    "file": "hero-single-v54.css",
+    "primary": 4,
+    "secondary": 0
+  },
+  {
+    "file": "home-film-v1225.css",
+    "primary": 1,
+    "secondary": 0
+  },
+  {
+    "file": "homepage-v4-2.css",
+    "primary": 6,
+    "secondary": 0
+  },
+  {
+    "file": "homepage-v4.css",
+    "primary": 9,
+    "secondary": 1
+  },
+  {
+    "file": "inverse-mode.css",
+    "primary": 28,
+    "secondary": 2
+  },
+  {
+    "file": "look-detail-v45.css",
+    "primary": 7,
+    "secondary": 0
+  },
+  {
+    "file": "media-loader-v1222.css",
+    "primary": 1,
+    "secondary": 0
+  },
+  {
+    "file": "mobile-v5.css",
+    "primary": 1,
+    "secondary": 0
+  },
+  {
+    "file": "new-drop.css",
+    "primary": 2,
+    "secondary": 1
+  },
+  {
+    "file": "occasion-reference.css",
+    "primary": 6,
+    "secondary": 0
+  },
+  {
+    "file": "shaneryn-catalogue-v1193.css",
+    "primary": 3,
+    "secondary": 0
+  },
+  {
+    "file": "shaneryn-final-v119.css",
+    "primary": 17,
+    "secondary": 0
+  },
+  {
+    "file": "shaneryn-forms-labels-v1208.css",
+    "primary": 1,
+    "secondary": 0
+  },
+  {
+    "file": "shaneryn-mobile-v120.css",
+    "primary": 1,
+    "secondary": 0
+  },
+  {
+    "file": "shaneryn-my-story-v1192.css",
+    "primary": 3,
+    "secondary": 0
+  },
+  {
+    "file": "shaneryn-pwa-privacy-v1198.css",
+    "primary": 8,
+    "secondary": 1
+  },
+  {
+    "file": "shaneryn-styling-services-v1194.css",
+    "primary": 4,
+    "secondary": 0
+  },
+  {
+    "file": "shaneryn-v1196-page-consistency.css",
+    "primary": 10,
+    "secondary": 0
+  },
+  {
+    "file": "shaneryn-v1815-collection-prices.css",
+    "primary": 2,
+    "secondary": 0
+  },
+  {
+    "file": "shaneryn-v1816-feedback-audit.css",
+    "primary": 2,
+    "secondary": 0
+  },
+  {
+    "file": "signature-v51.css",
+    "primary": 2,
+    "secondary": 0
+  },
+  {
+    "file": "site.css",
+    "primary": 14,
+    "secondary": 0
+  },
+  {
+    "file": "story-v68.css",
+    "primary": 3,
+    "secondary": 0
+  },
+  {
+    "file": "ux-v48.css",
+    "primary": 1,
+    "secondary": 0
+  },
+  {
+    "file": "white-gallery.css",
+    "primary": 5,
+    "secondary": 0
+  }
+]

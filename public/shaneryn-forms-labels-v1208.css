@@ -46,7 +46,7 @@ html body[data-page="bespoke-page"] .shaneryn-public-site .cv3-measure-intro sma
 .sh1219-purchase{margin:16px 0 20px;display:grid;gap:8px;min-width:0}
 .sh1219-purchase label{font-size:14px;font-weight:400;letter-spacing:.06em}
 .sh1219-purchase select{width:100%;min-height:48px;padding:10px 14px;background:transparent;color:inherit;border:1px solid #786572;font:inherit;font-size:16px}
-.sh1219-purchase option{background:#201923;color:#f4e9ef}
+.sh1219-purchase option{background:#201923;color:var(--sh-text-primary,#F2EEE6)}
 .sh1219-selection-note{font-size:14px!important;margin:0;line-height:1.5}
 .ld-product-price[hidden]{display:none!important}
 

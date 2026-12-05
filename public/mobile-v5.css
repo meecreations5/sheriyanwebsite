@@ -308,7 +308,7 @@
   /* 07 / New Drop: individual images remain full-length, not cropped into viewport. */
   body[data-page="new-drop-page"] .v49-drop {display:flex!important;flex-direction:column!important;}
   body[data-page="new-drop-page"] .v49-drop-hero-image>img {width:100%;height:auto!important;max-height:none!important;object-fit:contain!important;}
-  body[data-page="new-drop-page"] .v49-drop-hero-image>span {color:#fff!important;text-shadow:0 2px 8px #000b!important;}
+  body[data-page="new-drop-page"] .v49-drop-hero-image>span {color:var(--sh-text-primary,#F2EEE6)!important;text-shadow:0 2px 8px #000b!important;}
   body[data-page="new-drop-page"] .v49-drop-hero-copy {padding:43px 22px 58px!important;}
   body[data-page="new-drop-page"] .v49-drop-hero-copy .ep-breadcrumb {margin-bottom:25px;}
   body[data-page="new-drop-page"] .v49-drop-hero-copy h1 {font-size:clamp(47px,12vw,65px)!important;}

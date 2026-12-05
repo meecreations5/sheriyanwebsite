@@ -52,7 +52,7 @@
  body[data-page] :is(input:not([type=checkbox]):not([type=radio]),select,textarea){max-width:100%;font-size:16px!important;min-height:44px;box-sizing:border-box}
  body[data-page] .sh120-whatsapp{margin-top:12px;text-decoration:none}
  .sh120-zoom-controls{display:flex;gap:8px;justify-content:center;padding:6px}
- .sh120-zoom-controls button{min-width:44px;min-height:44px;background:#29212b;color:#fff;border:1px solid #a78d9b}
+ .sh120-zoom-controls button{min-width:44px;min-height:44px;background:#29212b;color:var(--sh-text-primary,#F2EEE6);border:1px solid #a78d9b}
  body[data-page] .sh-pwa-install{bottom:auto!important;position:static!important;margin:12px auto!important;display:flex!important;justify-content:center;max-width:220px}
  body[data-page] .sh-consent-banner{z-index:250;bottom:calc(var(--v5-tab-total,76px) + 10px)!important}
  body:has(.sh-consent-banner) .ld-mobile-cta,body.v5-input-focus .ld-mobile-cta,body.sh120-filter-open .v5-tabbar{visibility:hidden!important;pointer-events:none!important}

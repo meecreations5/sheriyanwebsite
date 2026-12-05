@@ -53,6 +53,7 @@ export default function CookieConsent({content={}}) {
     // any editable CMS text/element. The Contact and Story pages share this footer.
     const footer=document.querySelector('.site-footer .footer-bottom, footer .footer-bottom');
     if(!footer) return;
+    if(footer.closest('.sh1228-footer')){if(!footer.querySelector('[data-sh-cookie-preferences]')){const node=document.createElement('button');node.type='button';node.dataset.shCookiePreferences='true';node.textContent=copy("footerPreferences","Cookie preferences");footer.appendChild(node);return ()=>node.remove();}return;}
     let group=footer.querySelector('[data-sh-legal-links]');
     if(!group){
       group=document.createElement('span'); group.className='sh-legal-footer'; group.dataset.shLegalLinks='true';

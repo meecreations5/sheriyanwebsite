@@ -1,3 +1,4 @@
+import {typographyTokens} from '@/lib/footer-typography-v1228.mjs';
 import {loadSettings} from '@/lib/cms-data';
 import {headers} from 'next/headers';
 import {Cormorant_Garamond, Lato} from 'next/font/google';
@@ -22,5 +23,5 @@ export default async function RootLayout({children}) {
   const requestHeaders=await headers();
   const bodyPage=requestHeaders.get('x-shaneryn-body-page')||undefined;
   const content=requestHeaders.get('x-shaneryn-path')?.startsWith('/admin')?{}:await loadSettings().then(s=>s.contentControl?.values||{}).catch(()=>({}));
-  return <html lang="en" data-color-mode="inverse" className={`${headingFont.variable} ${bodyFont.variable}`}><head><base href="/"/><link rel="stylesheet" href="/shaneryn-pwa-privacy-v1198.css"/></head><body className="theme-white" data-page={bodyPage} suppressHydrationWarning>{children}<CookieConsent content={content}/><PWAClient/><Script src="/cms-menu-controller.js" strategy="beforeInteractive" /></body></html>;
+  return <html lang="en" data-color-mode="inverse" className={`${headingFont.variable} ${bodyFont.variable}`}><head><base href="/"/><link rel="stylesheet" href="/shaneryn-pwa-privacy-v1198.css?v=1228"/></head><body style={typographyTokens(content)} className="theme-white" data-page={bodyPage} suppressHydrationWarning>{children}<CookieConsent content={content}/><PWAClient/><Script src="/footer-v1228.js" strategy="afterInteractive"/><Script src="/cms-menu-controller.js" strategy="beforeInteractive" /></body></html>;
 }
