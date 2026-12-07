@@ -1,3 +1,4 @@
+import {BESPOKE_GARMENTS,measurementKey,validateBespokeMeasurements,isBespokeMeasurement} from '../lib/bespoke-measurements.mjs';
 import {publicPageStyles} from '../lib/page-presentation.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -50,7 +51,7 @@ assert.ok(!look.fields.some(f=>f?.id==='f00222'),'Unused measurement intro field
 assert.match(render,/\.ld-made \.ld-measure-note'\)\.remove\(\)/);
 assert.match(closingCss,/\.ld-made \.ld-measure-note\s*\{\s*display:\s*none\s*!important/);
 assert.match(lookJs,/const unitName=\(\)=> 'in'/);
-assert.match(lookJs,/\$\{esc\(name\)\} \(in\)/);
+assert.match(lookJs,/sh-measure-label.*\$\{esc\(name\)\}/); // V1.23.0: inches appear in the shared panel heading.
 // 07 / Actual customer submission API, not just a renamed CTA.
 assert.ok(lookHtml.includes('SUBMIT YOUR MEASUREMENTS'));
 for (const id of ['ld-customer-name','ld-customer-email','ld-enquire-measures']) assert.ok(lookHtml.includes('id="'+id+'"'),id);
@@ -98,7 +99,7 @@ const events=[];
 const fakeDb=()=>({collection:name=>({doc:()=>({name,id:'abc123456'})}),batch:()=>{const ops=[];return {set:(ref,data)=>ops.push(()=>writes.push({name:ref.name,data})),create:(ref,data)=>ops.push(()=>events.push({name:ref.name,data})),commit:async()=>ops.forEach(op=>op())}}});
 const uploaded=[];
 const adminBucket=()=>({file:path=>({save:async (bytes,options)=>{uploaded.push({path,bytes,options})},delete:async()=>{uploaded.push({path,deleted:true})}})});
-const context={EVENTS:'cms_notification_events',newEvent:(id,r)=>({id,reference:r.reference}),dispatchEvent:async()=>{},after:()=>{},MAX_REFERENCE_BYTES,validateReferenceImage,needsBespokePhone,validCustomerPhone,File,Buffer,randomUUID:()=> 'mocked-photo-uuid',adminBucket,adminDb:fakeDb,FieldValue:{serverTimestamp:()=>'<server-timestamp>'},Response,Date,URL,Map,Number,Object,String,Error,console,Math};
+const context={validateBespokeMeasurements,isBespokeMeasurement,EVENTS:'cms_notification_events',newEvent:(id,r)=>({id,reference:r.reference}),dispatchEvent:async()=>{},after:()=>{},MAX_REFERENCE_BYTES,validateReferenceImage,needsBespokePhone,validCustomerPhone,File,Buffer,randomUUID:()=> 'mocked-photo-uuid',adminBucket,adminDb:fakeDb,FieldValue:{serverTimestamp:()=>'<server-timestamp>'},Response,Date,URL,Map,Number,Object,String,Error,console,Math};
 vm.runInNewContext(routeJs+'\nglobalThis.submitRequest=POST;',context);
 const domain='https://shanerynwebsite.vercel.app';
 const request=fields=>new Request(domain+'/api/requests',{method:'POST',headers:{'Content-Type':'application/json',Origin:domain,Host:'shanerynwebsite.vercel.app'},body:JSON.stringify({kind:'enquiry',source:'/look/starlight',fields})});
@@ -115,7 +116,7 @@ assert.equal(writes.length,1,'bad form may not create a request');
 console.log('PASS V1.18.16: measurement enquiry reaches the studio requests collection; invalid submissions rejected.');
 // V1.19.5: verify a real multipart shape, storage save, and Firestore attachment.
 const multipart=new FormData();
-multipart.append('payload',JSON.stringify({kind:'enquiry',source:'/bespoke',fields:{name:'Example Bespoke Customer',email:'bespoke@customer.test',phone:'+91 98765 43210',message:'Please customise this look'}}));
+multipart.append('payload',JSON.stringify({kind:'enquiry',source:'/bespoke',fields:{name:'Example Bespoke Customer',email:'bespoke@customer.test',phone:'+91 98765 43210',message:'Please customise this look',garmentType:'garment',look:'Occasion Wear',measurements:Object.fromEntries(BESPOKE_GARMENTS['Occasion Wear'].map(n=>[measurementKey(n),'32.5']))}}));
 multipart.append('referenceImage',new File([Buffer.from([137,80,78,71,13,10,26,10,0,0,0,13])],'reference.png',{type:'image/png'}));
 const withPhoto=new Request(domain+'/api/requests',{method:'POST',headers:{Origin:domain,Host:'shanerynwebsite.vercel.app'},body:multipart});
 const accepted=await context.submitRequest(withPhoto);
@@ -123,8 +124,19 @@ assert.equal(accepted.status,201,'multipart Bespoke enquiry saved');
 assert.equal(uploaded.length,1,'exactly one private reference uploaded');
 assert.match(uploaded[0].path,/^private\/customer-references\/abc123456\//);
 assert.equal(writes.at(-1).data.referenceImage.contentType,'image/png');
+assert.equal(writes.at(-1).data.fields.measurementsValidated,'yes');
+assert.match(writes.at(-1).data.fields.measurementSummary,/Waist: 32.5 in/);
+const incomplete=await context.submitRequest(new Request(domain+'/api/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'enquiry',source:'/bespoke',fields:{name:'Valid Customer',email:'valid@example.com',phone:'+91 98765 43210',message:'Description only',garmentType:'garment',look:'Occasion Wear',measurements:{}}})}));
+assert.equal(incomplete.status,400,'description cannot bypass measurements');
+assert.equal(writes.length,2);
 const invalidPhone=new Request(domain+'/api/requests',{method:'POST',headers:{'Content-Type':'application/json',Origin:domain,Host:'shanerynwebsite.vercel.app'},body:JSON.stringify({kind:'enquiry',source:'/bespoke',fields:{name:'Customer',email:'customer@test.invalid',message:'Fashion request',phone:''}})});
 const rejectedPhone=await context.submitRequest(invalidPhone);
 assert.equal(rejectedPhone.status,400,'Bespoke request with empty phone rejected by API');
 console.log('PASS V1.19.5: private image stored with enquiry and missing Bespoke phone rejected.');
 
+
+const ordinaryAppointment=await context.submitRequest(new Request(domain+'/api/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'appointment',source:'/bespoke',fields:{name:'Valid Customer',email:'valid@example.com',phone:'+91 98765 43210',service:'Bespoke',mode:'Studio appointment',date:'2099-01-01',time:'11:00',timezone:'Asia/Kolkata'}})}));
+assert.equal(ordinaryAppointment.status,201,'ordinary Bespoke appointment does not need measurements');
+assert.equal(writes.at(-1).data.kind,'appointment');
+assert.equal(writes.at(-1).data.fields.measurementsValidated,undefined);
+console.log('PASS V1.22.12: Bespoke measurement API rejects incomplete requests; ordinary appointment stays independent.');

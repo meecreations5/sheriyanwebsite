@@ -71,7 +71,7 @@
       status.textContent='Your request could not be copied automatically. Please use your browser to copy the details from the completed form.';
     }
   }
-  $('#v67-book-copy').addEventListener('click',async()=>{if(valid())await copyRequest();});
+  copyButton?.addEventListener('click',async()=>{if(valid())await copyRequest();});
   form.addEventListener('submit',async event=>{
     event.preventDefault();
     if(!valid())return;

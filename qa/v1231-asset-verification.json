@@ -1,0 +1,25 @@
+{
+  "changed_original_files": [
+    "components/LegacyPage.jsx",
+    "lib/page-presentation.mjs",
+    "package.json",
+    "tests/test-v1226-contact-visual.mjs",
+    "tests/test-v1228-footer-typography.mjs",
+    "tests/test-v1230-design-system.mjs"
+  ],
+  "protected_files_unchanged": 170,
+  "new_files": [
+    "UPDATE_V1_23_1_RHYTHM.md",
+    "public/design-system-v1231.css",
+    "qa/test-v1231-browser.py",
+    "qa/test-v1231-closure.py",
+    "qa/v1231-browser-results.json",
+    "qa/v1231-browser.log",
+    "qa/v1231-build.log",
+    "qa/v1231-closure-results.json",
+    "qa/v1231-closure.log",
+    "qa/v1231-regression.log",
+    "qa/v1231-urls.log",
+    "tests/test-v1231-rhythm.mjs"
+  ]
+}

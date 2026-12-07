@@ -1,0 +1,19 @@
+{
+  "protectedFiles": 291,
+  "unchanged": 291,
+  "protectedChanges": [],
+  "changedBaseFiles": [
+    "README.md",
+    "components/LegacyPage.jsx",
+    "components/LegacyScripts.jsx",
+    "lib/page-presentation.mjs",
+    "lib/render-page.js",
+    "package.json",
+    "public/feedback-v3.js",
+    "public/look-detail-v45.js",
+    "tests/test-v1226-contact-visual.mjs",
+    "tests/test-v1228-footer-typography.mjs",
+    "tests/test-v1816-feedback-audit.mjs",
+    "tests/test-v1817-inches-only.mjs"
+  ]
+}

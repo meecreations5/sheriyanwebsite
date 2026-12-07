@@ -1,0 +1,50 @@
+[
+  {
+    "width": 1440,
+    "status": "pass",
+    "bookingWidth": 778.5,
+    "gridColumns": "429.5px 778.5px",
+    "requiredFields": 9,
+    "incompleteRejected": true,
+    "validPayload": true,
+    "garmentValuesRestored": true,
+    "horizontalOverflow": false,
+    "note": "DOM fixture with actual browser scripts and CSS; server layout transform and Firebase are not live."
+  },
+  {
+    "width": 820,
+    "status": "pass",
+    "bookingWidth": 738,
+    "gridColumns": "738px",
+    "requiredFields": 9,
+    "incompleteRejected": true,
+    "validPayload": true,
+    "garmentValuesRestored": true,
+    "horizontalOverflow": false,
+    "note": "DOM fixture with actual browser scripts and CSS; server layout transform and Firebase are not live."
+  },
+  {
+    "width": 390,
+    "status": "pass",
+    "bookingWidth": 350,
+    "gridColumns": "350px",
+    "requiredFields": 9,
+    "incompleteRejected": true,
+    "validPayload": true,
+    "garmentValuesRestored": true,
+    "horizontalOverflow": false,
+    "note": "DOM fixture with actual browser scripts and CSS; server layout transform and Firebase are not live."
+  },
+  {
+    "width": 320,
+    "status": "pass",
+    "bookingWidth": 280,
+    "gridColumns": "280px",
+    "requiredFields": 9,
+    "incompleteRejected": true,
+    "validPayload": true,
+    "garmentValuesRestored": true,
+    "horizontalOverflow": false,
+    "note": "DOM fixture with actual browser scripts and CSS; server layout transform and Firebase are not live."
+  }
+]

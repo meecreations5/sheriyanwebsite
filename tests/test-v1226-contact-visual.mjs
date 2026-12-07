@@ -15,7 +15,7 @@ const attrs={style:'color:inherit'};const element={length:1,attr(k,v){if(v===und
 applyContactVisual($,'story',{});assert.equal(attrs['data-sh-contact-watermark'],undefined);
 applyContactVisual($,'contact',{contactWatermarkOpacity:'8'});assert.equal(attrs['data-sh-contact-watermark'],'on');assert.match(attrs.style,/color:inherit;--sh-contact-watermark-opacity:0.08/);
 applyContactVisual($,'contact',{contactWatermarkEnabled:'no'});assert.equal(attrs['data-sh-contact-watermark'],'off');
-assert.equal(publicPageStyles({styles:[]},'contact').at(-2),'contact-visual-v1226.css');assert.ok(!publicPageStyles({styles:[]},'appointment').includes('contact-visual-v1226.css'));
+assert.equal(publicPageStyles({styles:[]},'contact').at(-4),'contact-visual-v1226.css');assert.ok(!publicPageStyles({styles:[]},'appointment').includes('contact-visual-v1226.css'));
 assert.match(read('lib/render-page.js'),/applyContactVisual\(\$,page.slug,settings\?\.contentControl\?\.values\)/);
 assert.match(read('public/contact-visual-v1226.css'),/pointer-events:none/);
 assert.match(read('public/mobile-inner-v69.js'),/shouldScroll && matchMedia\('\(max-width:767px\)'\)/);

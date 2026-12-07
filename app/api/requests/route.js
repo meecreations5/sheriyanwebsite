@@ -1,3 +1,4 @@
+import {validateBespokeMeasurements,isBespokeMeasurement} from '@/lib/bespoke-measurements.mjs';
 import {after} from 'next/server';
 import {EVENTS,newEvent,dispatchEvent} from '@/lib/notification-engine.mjs';
 import {resolvePurchase} from '@/lib/garment-options.mjs';
@@ -34,11 +35,16 @@ export async function POST(request){
   if(!input||typeof input!=='object')return send({error:'Invalid request'},400);
   const kind=input.kind;
   if(!['enquiry','appointment'].includes(kind))return send({error:'Invalid request type'},400);
-  const f=input.fields||{};
+  let f=input.fields||{};
+  if(typeof f!=='object'||Array.isArray(f))return send({error:'Invalid request fields'},400);
   if(f.website)return send({ok:true,reference:'REQUEST-RECEIVED'});
-  const name=cut(f.name,120),email=cut(f.email,254),phone=cut(f.phone,35),message=cut(f.message||f.notes,1600);
+  const name=cut(f.name,120),email=cut(f.email,254),phone=cut(f.phone,35);let message=cut(f.message||f.notes,1600);
   if(name.length<2||!validEmail(email))return send({error:'Please enter your name and email'},400);
   if(needsBespokePhone(input)&&!validCustomerPhone(phone))return send({error:'A valid phone number is required for Bespoke enquiries'},400);
+  if(isBespokeMeasurement(input)){
+   const checked=validateBespokeMeasurements(f,f.garmentType==='look'?await loadProducts({fresh:true}):[]);
+   f={...checked,name,email,phone,otherGarment:cut(f.otherGarment,180),occasionWear:cut(f.occasionWear,500),lookReference:cut(f.lookReference,160),requirements:cut(f.requirements,1600)};message=checked.message;
+  }else{delete f.measurementsValidated;}
   if(kind==='enquiry'&&message.length<3)return send({error:'Please enter a short message'},400);
   if(kind==='appointment'&&(!f.date||!f.time||!f.service||!f.mode||!f.timezone))return send({error:'Please provide appointment preferences'},400);
   if(kind==='appointment'&&cut(f.date,10)<new Date().toISOString().slice(0,10))return send({error:'Please select a future date'},400);

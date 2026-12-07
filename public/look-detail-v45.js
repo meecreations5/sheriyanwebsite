@@ -138,7 +138,7 @@
     fields.innerHTML=Object.entries(groups).map(([group,names])=>`<fieldset class="ld-measure-fields-group"><legend>${esc(group)}</legend><div class="ld-measure-fields-grid">${names.map(name=>{
       const key=group+' / '+name;
       const base=canonicalInches.get(key);
-      return `<label>${esc(name)} (in) <input type="number" inputmode="decimal" min="0.1" max="140" step="0.1" data-ld-measure="${esc(key)}" value="${esc(base==null?'':round1(base))}" placeholder="Optional" /></label>`;
+      return `<label><span class="sh-measure-label">${esc(name)}</span><input type="number" inputmode="decimal" min="0.1" max="140" step="0.1" data-ld-measure="${esc(key)}" value="${esc(base==null?'':round1(base))}" placeholder="Optional" /></label>`;
     }).join('')}</div></fieldset>`).join('');
     $('#ld-measure-status').textContent='';
   }

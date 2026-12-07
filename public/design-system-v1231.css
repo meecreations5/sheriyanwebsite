@@ -1,0 +1,45 @@
+/* V1.23.1: final public rhythm layer. Keep CMS content and legacy media layouts. */
+html body[data-page] .shaneryn-public-site {
+ --sh-rhythm-section:64px;--sh-rhythm-copy:24px;--sh-rhythm-cta:28px;
+ --sh-rhythm-action-gap:16px;--sh-rhythm-control:50px;--sh-rhythm-statement:14px;
+ --sh-rhythm-card:20px;--sh-rhythm-form:24px;
+}
+@media(max-width:767px){html body[data-page] .shaneryn-public-site {
+ --sh-rhythm-section:40px;--sh-rhythm-copy:20px;--sh-rhythm-cta:24px;
+ --sh-rhythm-action-gap:12px;--sh-rhythm-control:48px;--sh-rhythm-statement:13px;
+ --sh-rhythm-card:16px;--sh-rhythm-form:16px;
+}}
+/* Home closing statement (the published title may be PARTY LUXE or other CMS copy).
+   Use actual template hooks, never match editable text or replace the artwork. */
+html body[data-page="home"] .shaneryn-public-site #closure:not([hidden]):not([aria-hidden="true"]) {padding-block:var(--sh-rhythm-section)!important;min-height:0!important;}
+html body[data-page="home"] .shaneryn-public-site #closure > .wrap {display:flex;flex-direction:column;align-items:center;gap:var(--sh-rhythm-copy);min-width:0;text-align:center;}
+html body[data-page="home"] .shaneryn-public-site #closure > .wrap > :is(.closure-mark,.closure-v62-kicker,.closure-v59-heading,.closure-actions) {margin-block:0!important;max-width:100%;}
+html body[data-page="home"] .shaneryn-public-site #closure .closure-v62-kicker,
+html body[data-page="home"] .shaneryn-public-site #closure .closure-v62-kicker em {font-family:var(--sans),Lato,sans-serif!important;font-size:var(--sh-rhythm-statement)!important;font-weight:400!important;font-style:normal!important;line-height:1.6!important;white-space:normal!important;}
+html body[data-page="home"] .shaneryn-public-site #closure > .wrap > .closure-actions {margin-top:calc(var(--sh-rhythm-cta) - var(--sh-rhythm-copy))!important;}
+/* A hidden logo or empty CTA pair must not leave its decorative wrapper behind.
+   Test actual visibility flags used by the server and live CMS preview. */
+html body[data-page] .shaneryn-public-site :is(.closure-mark):not(:has(img:not([hidden],[data-sh-cms-empty="true"],[aria-hidden="true"],[style*="display:none"],[style*="display: none"]))) {display:none!important;}
+html body[data-page] .shaneryn-public-site :is(.closure-actions,.ep-contact-actions):not(:has(> :is(a,button):not([hidden],[data-sh-cms-empty="true"],[aria-hidden="true"],[style*="display:none"],[style*="display: none"]))) {display:none!important;}
+html body[data-page="home"] .shaneryn-public-site #closure > .wrap:not(:has(> :is(.closure-v62-kicker,.closure-v59-heading):not([hidden],[data-sh-cms-empty="true"],[aria-hidden="true"],[style*="display:none"],[style*="display: none"]))) > .closure-actions {margin-top:0!important;}
+/* Equal CTA sizing only on verified pure action rows, not on appointment rows
+   that also contain input fields and live feedback. */
+html body[data-page] .shaneryn-public-site :is(#closure .closure-actions,.ep-contact-actions) {display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:var(--sh-rhythm-action-gap)!important;align-items:stretch;width:min(100%,440px);max-width:100%;}
+html body[data-page] .shaneryn-public-site #closure .closure-actions {margin-inline:auto!important;}
+html body[data-page] .shaneryn-public-site :is(#closure .closure-actions,.ep-contact-actions) > :is(a,button) {box-sizing:border-box;min-width:0!important;width:100%!important;min-height:var(--sh-rhythm-control)!important;margin:0!important;display:inline-flex;align-items:center;justify-content:center;white-space:normal!important;text-align:center;overflow-wrap:anywhere;}
+/* Explicit flags win over the action-row display rule. */
+html body[data-page] .shaneryn-public-site :is(#closure .closure-actions,.ep-contact-actions):is([hidden],[data-sh-cms-empty="true"],[aria-hidden="true"]),
+html body[data-page] .shaneryn-public-site :is(#closure .closure-actions,.ep-contact-actions) > :is(a,button):is([hidden],[data-sh-cms-empty="true"],[aria-hidden="true"]) {display:none!important;}
+/* Editorial copy: gap follows the visible children instead of accumulating
+   independent legacy margins. No changes to sticky, image or founder wrappers. */
+html body[data-page] .shaneryn-public-site :is(.v119-page-intro,.v119-quote-inner,.v51-text-band,.ep-wide-quote,.v68-purpose-heading,.v68-purpose-copy,.v67-book-editorial) {--sh-local-gap:var(--sh-rhythm-copy);}
+html body[data-page] .shaneryn-public-site :is(.v119-page-intro,.v119-quote-inner,.v51-text-band,.ep-wide-quote,.v68-purpose-heading,.v68-purpose-copy,.v67-book-editorial):not([hidden],[data-sh-cms-empty="true"],[aria-hidden="true"]) {display:flex;flex-direction:column;gap:var(--sh-local-gap);min-width:0;}
+html body[data-page] .shaneryn-public-site :is(.v119-page-intro,.v119-quote-inner,.v51-text-band,.ep-wide-quote,.v68-purpose-heading,.v68-purpose-copy,.v67-book-editorial) > :is(h1,h2,h3,p,span,a,blockquote) {margin-block:0!important;}
+html body[data-page] .shaneryn-public-site :is(.v119-page-intro,.v119-quote-inner,.v51-text-band,.ep-wide-quote) {align-items:center;text-align:center;}
+html body[data-page] .shaneryn-public-site :is(.v119-service-editorial,.v119-journey-card) > :is(h3,p,a) {margin-block:0!important;}
+html body[data-page] .shaneryn-public-site :is(.v119-service-editorial,.v119-journey-card):not([hidden],[data-sh-cms-empty="true"],[aria-hidden="true"]) {display:flex;flex-direction:column;gap:var(--sh-rhythm-card);min-width:0;}
+html body[data-page] .shaneryn-public-site :is(.v119-service-editorial,.v119-journey-card) > a:last-child {align-self:flex-start;margin-top:auto!important;}
+html body[data-page] .shaneryn-public-site :is(.sh-current-grid,.v63-gallery-grid,.v119-journey-grid,.v63-service-grid) {gap:var(--sh-rhythm-card)!important;}
+html body[data-page] .shaneryn-public-site :is(#ep-contact-form,#v67-appointment-form) :is(.ep-form-row,.ep-contact-grid,.v67-book-grid,.v119-appointment-references) {gap:var(--sh-rhythm-form)!important;}
+@media(max-width:350px){html body[data-page] .shaneryn-public-site :is(#closure .closure-actions,.ep-contact-actions) {grid-template-columns:minmax(0,1fr);}}
+html body[data-page] .shaneryn-public-site :is(#closure .closure-actions,.ep-contact-actions):not(:has(> :is(a,button):not([hidden],[data-sh-cms-empty="true"],[aria-hidden="true"],[style*="display:none"],[style*="display: none"]))) {display:none!important;}

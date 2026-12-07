@@ -1,0 +1,23 @@
+import json, subprocess, time, os, base64
+from pathlib import Path
+module=Path("lib/home-film.mjs").read_text()+"\n"+Path("lib/section-management.mjs").read_text().replace("import {normalizeHomeFilm} from './home-film.mjs';", "")
+uri="data:text/javascript;base64,"+base64.b64encode(module.encode()).decode()
+css=Path("public/section-management-v12211.css").read_text()
+from playwright.sync_api import sync_playwright
+server=subprocess.Popen(['python','-m','http.server','8765','--bind','127.0.0.1'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+results=[]
+try:
+ time.sleep(.6)
+ with sync_playwright() as p:
+  browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+  for width in [1440,820,390,320]:
+   page=browser.new_page(viewport={'width':width,'height':900});page.set_content('<html><head></head><body></body></html>');page.evaluate('''async({uri,css})=>{const mod=await import(uri);window.mod=mod;document.head.innerHTML='<style>'+css+'</style><style>body{margin:0;background:#211b23;color:#f2eee6;font:16px Arial}.wrap{max-width:1100px;margin:0 auto;padding:12px}.v63-gallery{padding:24px}section{min-height:30px}</style>';document.body.innerHTML='<div class="shaneryn-public-site"><main><section data-sh-section-order="s-000">Intro</section><section data-sh-section-order="s-004">Experience</section><div data-sh-section-order="s-001"><section id="measurement-studio">Measurements</section></div><section data-sh-section-order="s-002">Services</section><section id="current-work" data-sh-section-order="s-006" data-sh-current-empty></section><section id="past-work" data-sh-section-order="s-003">Past work</section><section data-sh-section-order="s-005">Appointment</section></main></div>';window.root=document.querySelector('.shaneryn-public-site');mod.attachCurrentViewer(root);mod.previewSectionManagement(root,{sectionOrder:['s-006','s-003','s-000','s-004','s-001','s-002','s-005'],sectionSettings:{'s-001':{visible:false}},currentWork:{heading:'Current Work',media:[{type:'image',src:'/assets/past-work/past-work-01.webp',alt:'Fixture photo'},{type:'video',src:'/assets/test.mp4',poster:'/assets/past-work/past-work-02.webp'},{type:'image',src:'/assets/hidden.jpg',visible:false}]}});await new Promise(r=>setTimeout(r,100));}''',{'uri':uri,'css':css});
+   a=page.evaluate('''()=>({order:[...root.querySelector('main').children].map(n=>n.dataset.shSectionOrder),measurement:getComputedStyle(root.querySelector('[data-sh-section-order="s-001"]')).display,items:root.querySelectorAll('#current-work .sh-current-item').length,overflow:document.documentElement.scrollWidth>innerWidth,columns:getComputedStyle(root.querySelector('.sh-current-grid')).gridTemplateColumns.split(' ').length})''');assert a['order'][0:2]==['s-006','s-003'] and a['measurement']=='none' and a['items']==2 and not a['overflow'];assert a['columns']==(2 if width<768 else 3)
+   page.locator('button.sh-current-item').click();assert page.locator('dialog').evaluate('(d)=>d.open');page.locator('dialog button').click();assert not page.locator('dialog').evaluate('(d)=>d.open')
+   page.evaluate('''()=>mod.previewSectionManagement(root,{sectionOrder:['s-000','s-004','s-001','s-002','s-006','s-003','s-005'],sectionSettings:{'s-001':{visible:true}},currentWork:{media:[]}})''');assert page.locator('#current-work').evaluate('(n)=>getComputedStyle(n).display')=='none';assert page.locator('[data-sh-section-order="s-001"]').evaluate('(n)=>getComputedStyle(n).display')!='none';
+   page.evaluate('''()=>{root.innerHTML='<main data-sh-testimonials-mode="coming-soon"><section class="sh-testimonials-soon"><h1>Coming Soon</h1></section><section data-sh-testimonials-original data-sh-section-order="s-000">Original testimonial</section></main>';mod.previewSectionManagement(root,{testimonialsDisplay:{mode:'coming-soon',heading:'Coming Soon'}})}''');assert page.locator('[data-sh-testimonials-original]').evaluate('(n)=>getComputedStyle(n).display')=='none';assert page.locator('.sh-testimonials-soon').evaluate('(n)=>getComputedStyle(n).display')!='none';page.evaluate("()=>mod.previewSectionManagement(root,{testimonialsDisplay:{mode:'live'}})");assert page.locator('[data-sh-testimonials-original]').evaluate('(n)=>getComputedStyle(n).display')!='none';assert page.locator('.sh-testimonials-soon').evaluate('(n)=>getComputedStyle(n).display')=='none';
+   results.append({'width':width,'status':'pass','checks':a,'note':'Browser DOM fixture; not live Next.js or Firebase rendering.'});page.close()
+  browser.close()
+finally:
+ server.terminate()
+open('qa/v12211-browser-results.json','w').write(json.dumps(results,indent=2));print('Browser fixtures:',len(results),'passed')

@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {extendSectionDefinitions,orderedSections,moveSection,normalizeCurrentWork,currentWorkContent,normalizeTestimonials,testimonialContent} from '../lib/section-management.mjs';
+const base=JSON.parse(fs.readFileSync('data/seed/pages/bespoke.json','utf8'));
+const page=extendSectionDefinitions(base,'bespoke');
+const order=orderedSections(page.sections).map(s=>s.id);
+assert.deepEqual(order,['s-000','s-004','s-001','s-002','s-006','s-003','s-005']);
+assert.equal(new Set(page.sections.map(s=>s.order)).size,7);
+const state=moveSection(page.sections,{'s-001':{visible:false,order:1},'s-004':{order:1}},'s-006','s-000');
+assert.equal(orderedSections(page.sections,state)[0].id,'s-006');assert.equal(state['s-001'].visible,false);assert.equal(new Set(Object.values(state).map(x=>x.order)).size,7);
+assert.equal(moveSection(page.sections,state,'s-006',-1),state);
+const gallery=normalizeCurrentWork({heading:'<script>',description:'Hello',media:[{type:'image',src:'assets/photo.webp',alt:'A & B'},{type:'video',src:'https://firebasestorage.googleapis.com/v0/b/example/o/media%2Fclip.mp4?alt=media',poster:'/assets/poster.jpg'},{type:'image',src:'https://firebasestorage.googleapis.com/v0/b/example/o/private%2Fphoto.jpg'},{type:'image',src:'javascript:alert(1)'},{type:'video',src:'https://example.com/photo.jpg'},{type:'image',src:'/assets/hidden.jpg',visible:false}]});
+assert.equal(gallery.media[0].src,'/assets/photo.webp');assert.ok(gallery.media[1].src);assert.equal(gallery.media[2].src,'');assert.equal(gallery.media[3].src,'');assert.equal(gallery.media[4].src,'');
+const content=currentWorkContent(gallery);assert.equal(content.empty,false);assert.match(content.html,/&lt;script&gt;/);assert.match(content.html,/A &amp; B/);assert.match(content.html,/preload="none"/);assert.doesNotMatch(content.html,/hidden.jpg|javascript:|private%2F/);assert.equal(currentWorkContent({}).empty,true);
+assert.equal(normalizeTestimonials().mode,'coming-soon');assert.equal(normalizeTestimonials({mode:'live'}).mode,'live');assert.equal(testimonialContent({}),'<h1>Coming Soon</h1>');assert.match(testimonialContent({heading:'<script>'}),/&lt;script&gt;/);
+const read=p=>fs.readFileSync(p,'utf8');assert.match(read('lib/render-page.js'),/applySectionManagement\(\$,page\);\s*optimiseImages/);assert.match(read('lib/cms-server-api.js'),/currentWork:normalizeCurrentWork/);assert.match(read('lib/cms-server-api.js'),/testimonialsDisplay:normalizeTestimonials/);assert.match(read('components/admin/CmsApp.jsx'),/sectionOrder:orderedSections/);assert.match(read('public/cms-preview.js'),/shaneryn:section-management-preview/);
+console.log('PASS V1.22.11 section ordering, duplicate ranks, media validation, independent gallery, Coming Soon mode and CMS integration');

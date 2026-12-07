@@ -19,7 +19,7 @@ assert.ok(!footerSocial({social:{facebook:'https://evil.example/test'}}).include
 assert.ok(legalFooterMarkup(settings).indexOf('sh1228-social')<legalFooterMarkup(settings).indexOf('footer-logo'));
 assert.ok(legalFooterMarkup(settings).includes('data-sh-cookie-preferences'));
 console.log('PASS V1.22.8 four columns, saved labels and contact settings, safe links, original logo and cookie controls');
-for(const f of fs.readdirSync('data/seed/pages').filter(x=>x.endsWith('.json'))){const p=JSON.parse(fs.readFileSync('data/seed/pages/'+f));assert.equal(publicPageStyles(p,p.slug).at(-1),'footer-typography-v1228.css');}
+for(const f of fs.readdirSync('data/seed/pages').filter(x=>x.endsWith('.json'))){const p=JSON.parse(fs.readFileSync('data/seed/pages/'+f));const sheets=publicPageStyles(p,p.slug);assert.equal(sheets.at(p.slug==='bespoke'?-4:-3),'footer-typography-v1228.css');}
 assert.match(fs.readFileSync('lib/render-page.js','utf8'),/applyFooterRefinement\(\$,settings\)/);
 assert.match(fs.readFileSync('app/layout.js','utf8'),/style=\{typographyTokens\(content\)\}/);
 console.log('PASS V1.22.8 public and legal page wiring');

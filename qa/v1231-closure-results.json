@@ -1,0 +1,730 @@
+[
+  {
+    "width": 320,
+    "mode": "all",
+    "padding": "40px",
+    "paddingBottom": "40px",
+    "statementFont": "13px",
+    "visible": [
+      "closure-mark",
+      "eyebrow closure-v62-kicker",
+      "closure-v59-heading",
+      "closure-actions"
+    ],
+    "gaps": [
+      20,
+      20,
+      24
+    ],
+    "actionsWidth": 280,
+    "buttons": [
+      {
+        "width": 280,
+        "height": 48
+      },
+      {
+        "width": 280,
+        "height": 48
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 320,
+    "mode": "no-statement",
+    "padding": "40px",
+    "paddingBottom": "40px",
+    "statementFont": "13px",
+    "visible": [
+      "closure-mark",
+      "closure-v59-heading",
+      "closure-actions"
+    ],
+    "gaps": [
+      20,
+      24
+    ],
+    "actionsWidth": 280,
+    "buttons": [
+      {
+        "width": 280,
+        "height": 48
+      },
+      {
+        "width": 280,
+        "height": 48
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 320,
+    "mode": "no-heading",
+    "padding": "40px",
+    "paddingBottom": "40px",
+    "statementFont": "13px",
+    "visible": [
+      "closure-mark",
+      "eyebrow closure-v62-kicker",
+      "closure-actions"
+    ],
+    "gaps": [
+      20,
+      24
+    ],
+    "actionsWidth": 280,
+    "buttons": [
+      {
+        "width": 280,
+        "height": 48
+      },
+      {
+        "width": 280,
+        "height": 48
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 320,
+    "mode": "no-logo",
+    "padding": "40px",
+    "paddingBottom": "40px",
+    "statementFont": "13px",
+    "visible": [
+      "eyebrow closure-v62-kicker",
+      "closure-v59-heading",
+      "closure-actions"
+    ],
+    "gaps": [
+      20,
+      24
+    ],
+    "actionsWidth": 280,
+    "buttons": [
+      {
+        "width": 280,
+        "height": 48
+      },
+      {
+        "width": 280,
+        "height": 48
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 320,
+    "mode": "one-cta",
+    "padding": "40px",
+    "paddingBottom": "40px",
+    "statementFont": "13px",
+    "visible": [
+      "closure-mark",
+      "eyebrow closure-v62-kicker",
+      "closure-v59-heading",
+      "closure-actions"
+    ],
+    "gaps": [
+      20,
+      20,
+      24
+    ],
+    "actionsWidth": 280,
+    "buttons": [
+      {
+        "width": 280,
+        "height": 48
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 320,
+    "mode": "no-cta",
+    "padding": "40px",
+    "paddingBottom": "40px",
+    "statementFont": "13px",
+    "visible": [
+      "closure-mark",
+      "eyebrow closure-v62-kicker",
+      "closure-v59-heading"
+    ],
+    "gaps": [
+      20,
+      20
+    ],
+    "actionsWidth": 0,
+    "buttons": [],
+    "overflow": false
+  },
+  {
+    "width": 320,
+    "mode": "cta-only",
+    "padding": "40px",
+    "paddingBottom": "40px",
+    "statementFont": "13px",
+    "visible": [
+      "closure-actions"
+    ],
+    "gaps": [],
+    "actionsWidth": 280,
+    "buttons": [
+      {
+        "width": 280,
+        "height": 48
+      },
+      {
+        "width": 280,
+        "height": 48
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 390,
+    "mode": "all",
+    "padding": "40px",
+    "paddingBottom": "40px",
+    "statementFont": "13px",
+    "visible": [
+      "closure-mark",
+      "eyebrow closure-v62-kicker",
+      "closure-v59-heading",
+      "closure-actions"
+    ],
+    "gaps": [
+      20,
+      20,
+      24
+    ],
+    "actionsWidth": 350,
+    "buttons": [
+      {
+        "width": 169,
+        "height": 65.1875
+      },
+      {
+        "width": 169,
+        "height": 65.1875
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 390,
+    "mode": "no-statement",
+    "padding": "40px",
+    "paddingBottom": "40px",
+    "statementFont": "13px",
+    "visible": [
+      "closure-mark",
+      "closure-v59-heading",
+      "closure-actions"
+    ],
+    "gaps": [
+      20,
+      24
+    ],
+    "actionsWidth": 350,
+    "buttons": [
+      {
+        "width": 169,
+        "height": 65.1875
+      },
+      {
+        "width": 169,
+        "height": 65.1875
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 390,
+    "mode": "no-heading",
+    "padding": "40px",
+    "paddingBottom": "40px",
+    "statementFont": "13px",
+    "visible": [
+      "closure-mark",
+      "eyebrow closure-v62-kicker",
+      "closure-actions"
+    ],
+    "gaps": [
+      20,
+      24
+    ],
+    "actionsWidth": 350,
+    "buttons": [
+      {
+        "width": 169,
+        "height": 65.1875
+      },
+      {
+        "width": 169,
+        "height": 65.1875
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 390,
+    "mode": "no-logo",
+    "padding": "40px",
+    "paddingBottom": "40px",
+    "statementFont": "13px",
+    "visible": [
+      "eyebrow closure-v62-kicker",
+      "closure-v59-heading",
+      "closure-actions"
+    ],
+    "gaps": [
+      20,
+      24
+    ],
+    "actionsWidth": 350,
+    "buttons": [
+      {
+        "width": 169,
+        "height": 65.1875
+      },
+      {
+        "width": 169,
+        "height": 65.1875
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 390,
+    "mode": "one-cta",
+    "padding": "40px",
+    "paddingBottom": "40px",
+    "statementFont": "13px",
+    "visible": [
+      "closure-mark",
+      "eyebrow closure-v62-kicker",
+      "closure-v59-heading",
+      "closure-actions"
+    ],
+    "gaps": [
+      20,
+      20,
+      24
+    ],
+    "actionsWidth": 350,
+    "buttons": [
+      {
+        "width": 350,
+        "height": 48
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 390,
+    "mode": "no-cta",
+    "padding": "40px",
+    "paddingBottom": "40px",
+    "statementFont": "13px",
+    "visible": [
+      "closure-mark",
+      "eyebrow closure-v62-kicker",
+      "closure-v59-heading"
+    ],
+    "gaps": [
+      20,
+      20
+    ],
+    "actionsWidth": 0,
+    "buttons": [],
+    "overflow": false
+  },
+  {
+    "width": 390,
+    "mode": "cta-only",
+    "padding": "40px",
+    "paddingBottom": "40px",
+    "statementFont": "13px",
+    "visible": [
+      "closure-actions"
+    ],
+    "gaps": [],
+    "actionsWidth": 350,
+    "buttons": [
+      {
+        "width": 169,
+        "height": 65.1875
+      },
+      {
+        "width": 169,
+        "height": 65.1875
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 768,
+    "mode": "all",
+    "padding": "64px",
+    "paddingBottom": "64px",
+    "statementFont": "14px",
+    "visible": [
+      "closure-mark",
+      "eyebrow closure-v62-kicker",
+      "closure-v59-heading",
+      "closure-actions"
+    ],
+    "gaps": [
+      24,
+      24,
+      28
+    ],
+    "actionsWidth": 440,
+    "buttons": [
+      {
+        "width": 212,
+        "height": 50
+      },
+      {
+        "width": 212,
+        "height": 50
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 768,
+    "mode": "no-statement",
+    "padding": "64px",
+    "paddingBottom": "64px",
+    "statementFont": "14px",
+    "visible": [
+      "closure-mark",
+      "closure-v59-heading",
+      "closure-actions"
+    ],
+    "gaps": [
+      24,
+      28
+    ],
+    "actionsWidth": 440,
+    "buttons": [
+      {
+        "width": 212,
+        "height": 50
+      },
+      {
+        "width": 212,
+        "height": 50
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 768,
+    "mode": "no-heading",
+    "padding": "64px",
+    "paddingBottom": "64px",
+    "statementFont": "14px",
+    "visible": [
+      "closure-mark",
+      "eyebrow closure-v62-kicker",
+      "closure-actions"
+    ],
+    "gaps": [
+      24,
+      28
+    ],
+    "actionsWidth": 440,
+    "buttons": [
+      {
+        "width": 212,
+        "height": 50
+      },
+      {
+        "width": 212,
+        "height": 50
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 768,
+    "mode": "no-logo",
+    "padding": "64px",
+    "paddingBottom": "64px",
+    "statementFont": "14px",
+    "visible": [
+      "eyebrow closure-v62-kicker",
+      "closure-v59-heading",
+      "closure-actions"
+    ],
+    "gaps": [
+      24,
+      28
+    ],
+    "actionsWidth": 440,
+    "buttons": [
+      {
+        "width": 212,
+        "height": 50
+      },
+      {
+        "width": 212,
+        "height": 50
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 768,
+    "mode": "one-cta",
+    "padding": "64px",
+    "paddingBottom": "64px",
+    "statementFont": "14px",
+    "visible": [
+      "closure-mark",
+      "eyebrow closure-v62-kicker",
+      "closure-v59-heading",
+      "closure-actions"
+    ],
+    "gaps": [
+      24,
+      24,
+      28
+    ],
+    "actionsWidth": 440,
+    "buttons": [
+      {
+        "width": 440,
+        "height": 50
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 768,
+    "mode": "no-cta",
+    "padding": "64px",
+    "paddingBottom": "64px",
+    "statementFont": "14px",
+    "visible": [
+      "closure-mark",
+      "eyebrow closure-v62-kicker",
+      "closure-v59-heading"
+    ],
+    "gaps": [
+      24,
+      24
+    ],
+    "actionsWidth": 0,
+    "buttons": [],
+    "overflow": false
+  },
+  {
+    "width": 768,
+    "mode": "cta-only",
+    "padding": "64px",
+    "paddingBottom": "64px",
+    "statementFont": "14px",
+    "visible": [
+      "closure-actions"
+    ],
+    "gaps": [],
+    "actionsWidth": 440,
+    "buttons": [
+      {
+        "width": 212,
+        "height": 50
+      },
+      {
+        "width": 212,
+        "height": 50
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "mode": "all",
+    "padding": "64px",
+    "paddingBottom": "64px",
+    "statementFont": "14px",
+    "visible": [
+      "closure-mark",
+      "eyebrow closure-v62-kicker",
+      "closure-v59-heading",
+      "closure-actions"
+    ],
+    "gaps": [
+      24,
+      24,
+      28
+    ],
+    "actionsWidth": 440,
+    "buttons": [
+      {
+        "width": 212,
+        "height": 50
+      },
+      {
+        "width": 212,
+        "height": 50
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "mode": "no-statement",
+    "padding": "64px",
+    "paddingBottom": "64px",
+    "statementFont": "14px",
+    "visible": [
+      "closure-mark",
+      "closure-v59-heading",
+      "closure-actions"
+    ],
+    "gaps": [
+      24,
+      28
+    ],
+    "actionsWidth": 440,
+    "buttons": [
+      {
+        "width": 212,
+        "height": 50
+      },
+      {
+        "width": 212,
+        "height": 50
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "mode": "no-heading",
+    "padding": "64px",
+    "paddingBottom": "64px",
+    "statementFont": "14px",
+    "visible": [
+      "closure-mark",
+      "eyebrow closure-v62-kicker",
+      "closure-actions"
+    ],
+    "gaps": [
+      24,
+      28
+    ],
+    "actionsWidth": 440,
+    "buttons": [
+      {
+        "width": 212,
+        "height": 50
+      },
+      {
+        "width": 212,
+        "height": 50
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "mode": "no-logo",
+    "padding": "64px",
+    "paddingBottom": "64px",
+    "statementFont": "14px",
+    "visible": [
+      "eyebrow closure-v62-kicker",
+      "closure-v59-heading",
+      "closure-actions"
+    ],
+    "gaps": [
+      24,
+      28
+    ],
+    "actionsWidth": 440,
+    "buttons": [
+      {
+        "width": 212,
+        "height": 50
+      },
+      {
+        "width": 212,
+        "height": 50
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "mode": "one-cta",
+    "padding": "64px",
+    "paddingBottom": "64px",
+    "statementFont": "14px",
+    "visible": [
+      "closure-mark",
+      "eyebrow closure-v62-kicker",
+      "closure-v59-heading",
+      "closure-actions"
+    ],
+    "gaps": [
+      24,
+      24,
+      28
+    ],
+    "actionsWidth": 440,
+    "buttons": [
+      {
+        "width": 440,
+        "height": 50
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "mode": "no-cta",
+    "padding": "64px",
+    "paddingBottom": "64px",
+    "statementFont": "14px",
+    "visible": [
+      "closure-mark",
+      "eyebrow closure-v62-kicker",
+      "closure-v59-heading"
+    ],
+    "gaps": [
+      24,
+      24
+    ],
+    "actionsWidth": 0,
+    "buttons": [],
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "mode": "cta-only",
+    "padding": "64px",
+    "paddingBottom": "64px",
+    "statementFont": "14px",
+    "visible": [
+      "closure-actions"
+    ],
+    "gaps": [],
+    "actionsWidth": 440,
+    "buttons": [
+      {
+        "width": 212,
+        "height": 50
+      },
+      {
+        "width": 212,
+        "height": 50
+      }
+    ],
+    "overflow": false
+  }
+]

@@ -1,0 +1,15 @@
+/* Bespoke only: allow the appointment form to use the space available. */
+html body[data-page="bespoke-page"] .shaneryn-public-site #book-appointment.v119-bespoke-booking{padding:clamp(40px,5vw,80px) clamp(20px,5vw,90px)!important;}
+html body[data-page="bespoke-page"] .shaneryn-public-site #book-appointment>.v67-appointment-layout{width:100%!important;max-width:1280px!important;grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr)!important;gap:clamp(30px,5vw,80px)!important;padding:0!important;align-items:start!important;}
+html body[data-page="bespoke-page"] .shaneryn-public-site #v67-appointment-form{max-width:none!important;width:100%!important;min-width:0;}
+html body[data-page="bespoke-page"] .shaneryn-public-site #v67-appointment-form .sh1224-assistance{display:flex;justify-content:center;gap:14px 22px;border-top:1px solid rgba(242,238,230,.2);padding-top:20px;margin:20px 0 0;color:var(--sh-text-primary,#F2EEE6);}
+html body[data-page="bespoke-page"] .shaneryn-public-site #v67-appointment-form .sh1224-assistance p{text-align:center;font-size:15px!important;line-height:1.5;color:var(--sh-text-primary,#F2EEE6)!important;}
+html body[data-page="bespoke-page"] .shaneryn-public-site #v67-appointment-form .sh1224-assistance a{display:inline-flex;align-items:center;gap:7px;font-size:14px!important;color:var(--sh-text-primary,#F2EEE6)!important;}
+html body[data-page="bespoke-page"] .shaneryn-public-site #v67-appointment-form .sh1224-assistance svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+html body[data-page="bespoke-page"] .shaneryn-public-site #v67-appointment-form :is(.ep-smallnote,.v119-small-note,.v67-appointment-status){color:var(--sh-text-primary,#F2EEE6)!important;opacity:1!important;}
+html body[data-page="bespoke-page"] .shaneryn-public-site .sh12212-measure-instruction{font-size:15px;line-height:1.6;color:inherit;margin:12px 0 22px;}
+@media(max-width:850px){html body[data-page="bespoke-page"] .shaneryn-public-site #book-appointment>.v67-appointment-layout{grid-template-columns:minmax(0,1fr)!important;gap:24px!important;} }
+
+html body[data-page="bespoke-page"] .shaneryn-public-site #v67-appointment-form .v1195-reference-upload small{color:var(--sh-text-secondary,#A8A398)!important;font-size:13px!important;opacity:1!important;line-height:1.5;}
+
+html body[data-page="bespoke-page"] .shaneryn-public-site #v67-appointment-form .v119-appointment-references{grid-template-columns:minmax(0,1fr)!important;}

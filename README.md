@@ -1,3 +1,11 @@
+# V1.23.0 release candidate
+
+See [Global Design System & Luxury Aesthetic Refinement](UPDATE_V1_23_0_DESIGN_SYSTEM.md).
+
+# V1.22.12 release candidate
+
+See [Bespoke Form & Measurement Refinement](UPDATE_V1_22_12_BESPOKE_FORMS.md).
+
 # V1.22.8 release candidate
 
 See [Global Footer & Typography Refinement](UPDATE_V1_22_8_FOOTER_TYPOGRAPHY.md).
@@ -205,3 +213,6 @@ See [release notes](UPDATE_V1_22_9_APPOINTMENT_POLICY.md).
 
 ## V1.22.10 — Global CMS Dynamic Content & Spacing Correction
 See [release notes and verification](UPDATE_V1_22_10_CMS_SPACING.md).
+
+## V1.22.11
+See [Current Work, Dynamic Section Management and Testimonials Coming Soon](UPDATE_V1_22_11_CURRENT_WORK_SECTIONS.md).

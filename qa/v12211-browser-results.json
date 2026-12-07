@@ -1,0 +1,82 @@
+[
+  {
+    "width": 1440,
+    "status": "pass",
+    "checks": {
+      "order": [
+        "s-006",
+        "s-003",
+        "s-000",
+        "s-004",
+        "s-001",
+        "s-002",
+        "s-005"
+      ],
+      "measurement": "none",
+      "items": 2,
+      "overflow": false,
+      "columns": 3
+    },
+    "note": "Browser DOM fixture; not live Next.js or Firebase rendering."
+  },
+  {
+    "width": 820,
+    "status": "pass",
+    "checks": {
+      "order": [
+        "s-006",
+        "s-003",
+        "s-000",
+        "s-004",
+        "s-001",
+        "s-002",
+        "s-005"
+      ],
+      "measurement": "none",
+      "items": 2,
+      "overflow": false,
+      "columns": 3
+    },
+    "note": "Browser DOM fixture; not live Next.js or Firebase rendering."
+  },
+  {
+    "width": 390,
+    "status": "pass",
+    "checks": {
+      "order": [
+        "s-006",
+        "s-003",
+        "s-000",
+        "s-004",
+        "s-001",
+        "s-002",
+        "s-005"
+      ],
+      "measurement": "none",
+      "items": 2,
+      "overflow": false,
+      "columns": 2
+    },
+    "note": "Browser DOM fixture; not live Next.js or Firebase rendering."
+  },
+  {
+    "width": 320,
+    "status": "pass",
+    "checks": {
+      "order": [
+        "s-006",
+        "s-003",
+        "s-000",
+        "s-004",
+        "s-001",
+        "s-002",
+        "s-005"
+      ],
+      "measurement": "none",
+      "items": 2,
+      "overflow": false,
+      "columns": 2
+    },
+    "note": "Browser DOM fixture; not live Next.js or Firebase rendering."
+  }
+]

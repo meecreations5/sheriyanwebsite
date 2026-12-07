@@ -166,7 +166,7 @@
     }));
     $('#v51-bespoke-enquire')?.addEventListener('click',()=>{
       const summary=$('#cv3-measure-summary')?.textContent?.trim();if(!summary)return;
-      const type=$('#measure-select')?.value||'Custom garment';
+      const type=$('#measure-select')?.selectedOptions?.[0]?.textContent||'Custom garment';
       // Explicit one-use handoff; no body measurements stored in URLs or localStorage.
       try{sessionStorage.setItem(bespokeHandoffKey,JSON.stringify({time:Date.now(),summary}));}catch{}
       location.href='contact.html?'+new URLSearchParams({interest:'Bespoke / Customisation',look:type}).toString();

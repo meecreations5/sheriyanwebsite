@@ -1,0 +1,92 @@
+/* V1.23.0: final public-only design system. Legacy structural rules still own
+   hero composition, gallery crops, sticky product navigation and founder art.
+   CMS palette variables remain authoritative. Scoped cascade wins over old
+   typography exceptions; hidden CMS controls and form validation are untouched. */
+html body[data-page] .shaneryn-public-site {
+ --sh-h1:clamp(48px,4.4vw,64px);--sh-h2:clamp(38px,3.2vw,48px);--sh-h3:28px;
+ --sh-product-title:40px;--sh-card-title:24px;--sh-body-size:18px;--sh-copy-size:var(--sh-body-size);
+ --sh-sub-size:20px;--sh-ui-size:14px;--sh-meta-size:14px;--sh-footer-size:15px;
+ --sh-heading-leading:1.12;--sh-copy-leading:1.8;--sh-copy-tracking:.02em;
+ --sh-section-space:clamp(64px,6vw,96px);--sh-title-gap:18px;--sh-gallery-gap:20px;
+ --sh-content-gutter:clamp(24px,4vw,80px);--sh-form-space:clamp(24px,3vw,40px);
+ --sh-field-height:50px;--sh-field-padding:16px;--sh-field-gap:24px;--sh-textarea-height:120px;
+ --sh-surface-ink:var(--sh-text-primary,#F2EEE6);--sh-surface-muted:var(--sh-text-secondary,#A8A398);
+ --sh-field-bg:#171318;--sh-field-border:#857680;--sh-focus:#D89AB9;--sh-action-bg:#EEE5EA;--sh-action-ink:#211B23;
+ --sh-surface-accent:#D89AB9;--sh-field-scheme:dark;
+}
+html body[data-page] .shaneryn-public-site [data-sh-surface="light"],
+html body:is([data-page="styling-services"],[data-page="appointment"]) .shaneryn-public-site #book-appointment {
+ --sh-surface-ink:#211B23;--sh-surface-muted:#665B62;--sh-field-bg:#F9F5F7;--sh-field-border:#81747D;
+ --sh-focus:#94506F;--sh-action-bg:#211B23;--sh-action-ink:#F2EEE6;--sh-surface-accent:#94506F;--sh-field-scheme:light;
+}
+@media(max-width:767px){html body[data-page] .shaneryn-public-site {
+ --sh-h1:clamp(36px,9vw,42px);--sh-h2:clamp(28px,8vw,34px);--sh-h3:24px;
+ --sh-product-title:30px;--sh-card-title:clamp(18px,4.7vw,20px);--sh-body-size:17px;--sh-sub-size:18px;
+ --sh-section-space:clamp(40px,12vw,56px);--sh-title-gap:14px;--sh-gallery-gap:10px;--sh-content-gutter:20px;
+ --sh-form-space:20px;--sh-field-height:48px;--sh-field-padding:14px;--sh-field-gap:20px;--sh-textarea-height:100px;
+}}
+@media(max-width:360px){html body[data-page] .shaneryn-public-site{--sh-body-size:16px;--sh-content-gutter:16px;--sh-form-space:16px;--sh-field-padding:12px}}
+/* Typography: the decorative DESIGNER mark and wordmark retain their artwork. */
+html body[data-page] .shaneryn-public-site h1:not(.founder-v55-vertical-title):not(.sh1203-founder-type){font-size:var(--sh-h1)!important}
+html body[data-page] .shaneryn-public-site h2:not(.founder-v55-vertical-title):not(.sh1203-founder-type){font-size:var(--sh-h2)!important}
+html body[data-page] .shaneryn-public-site h3:not(.founder-v55-vertical-title){font-size:var(--sh-h3)!important}
+html body[data-page="look"] .shaneryn-public-site #detail-title{font-size:var(--sh-product-title)!important}
+html body[data-page] .shaneryn-public-site #ways-to-work .v119-journey-card h3{font-size:var(--sh-h3)!important}
+html body[data-page] .shaneryn-public-site :is(.look-card h3,.ep-look-card h3,.ep-product-card h3){font-size:var(--sh-card-title)!important;line-height:1.2!important;overflow-wrap:anywhere}
+html body[data-page] .shaneryn-public-site :is(.ld-product-price,.ep-card-price,.look-price,.sh1203-panel-price){font-family:var(--sans)!important;font-size:18px!important;font-weight:400!important;line-height:1.45!important}
+html body[data-page] .shaneryn-public-site :is(.ep-smallnote,.v51-intent-hint,.v119-small-note,.v67-appointment-status,.ep-form-status,.ld-feedback,.sh12212-measure-instruction,.sh1219-selection-note,.v1195-reference-upload small){font-family:var(--sans)!important;font-size:var(--sh-meta-size)!important;font-weight:400!important;line-height:1.6!important;letter-spacing:0!important;color:var(--sh-surface-muted)!important;opacity:1!important;overflow-wrap:anywhere}
+html body[data-page] .shaneryn-public-site :is(.v1195-reference-upload small,.sh12212-measure-instruction){display:block}
+html body[data-page] .shaneryn-public-site :is(.ld-feedback,.ep-form-status,.v67-appointment-status):empty{display:none!important}
+html body[data-page] .shaneryn-public-site .sh1229-policy-main{width:min(760px,calc(100% - 2 * var(--sh-content-gutter)));padding-block:var(--sh-section-space);--sh-copy-size:var(--sh-body-size)}
+html body[data-page] .shaneryn-public-site .sh1229-policy-main h2{font-size:var(--sh-h3)!important;margin:32px 0 12px}
+/* Editorial spacing: only registered content regions, not sticky, full-bleed or hidden layout containers. */
+html body[data-page] .shaneryn-public-site main :is(.v119-page-intro,.v119-services-page,.v119-accessories-page,.cv3-contact-info,.v51-film-discovery,.ep-wide-quote,.v119-final-quote,.v51-text-band,.v68-purpose,.v63-words,.v119-bespoke-journeys,.v63-services,.v63-gallery,.sh-current-work){padding-block:var(--sh-section-space)!important}
+html body[data-page="appointment"] .shaneryn-public-site main.v119-standalone>.v119-page-intro{padding-block:var(--sh-section-space)!important}
+html body[data-page] .shaneryn-public-site :is(.ep-related,.ep-category-index,.collections-main){padding-block:var(--sh-section-space)!important}
+html body[data-page] .shaneryn-public-site :is(.sh-current-grid,.v63-gallery-grid,.v119-journey-grid){gap:var(--sh-gallery-gap)!important}
+html body[data-page] .shaneryn-public-site :is(.v119-page-intro,.v119-service-editorial,.v119-journey-card,.v67-book-editorial) > :is(h1,h2,h3)+p:not([hidden]):not(.v119-eyebrow){margin-top:var(--sh-title-gap)!important}
+/* Shared form primitives. Keep inputs native, preserve hidden fields and JS events. */
+html body[data-page] .shaneryn-public-site :is(#ep-contact-form,#v67-appointment-form,#inquiry-form,#cv3-measure-form,#ld-measure-panel,.v119-bespoke-customer,.sh1219-purchase) {
+ color:var(--sh-surface-ink)!important;min-width:0;max-width:100%;color-scheme:var(--sh-field-scheme);
+}
+html body[data-page] .shaneryn-public-site :is(#ep-contact-form,#v67-appointment-form,#inquiry-form,#cv3-measure-form,#ld-measure-panel,.v119-bespoke-customer,.sh1219-purchase) :is(label,legend){color:var(--sh-surface-ink)!important;font-family:var(--sans)!important;font-size:var(--sh-ui-size)!important;font-weight:400!important;line-height:1.4!important;letter-spacing:.02em!important;opacity:1!important;min-width:0;overflow-wrap:anywhere}
+html body[data-page] .shaneryn-public-site :is(#ep-contact-form,#v67-appointment-form,#inquiry-form,#cv3-measure-form,#ld-measure-panel,.v119-bespoke-customer,.sh1219-purchase) :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=button],[type=submit],[type=reset],[type=range],[type=color],.cms-honeypot),select,textarea){box-sizing:border-box!important;min-width:0!important;width:100%!important;max-width:100%!important;min-height:var(--sh-field-height)!important;padding:10px var(--sh-field-padding)!important;background:var(--sh-field-bg)!important;color:var(--sh-surface-ink)!important;border:1px solid var(--sh-field-border)!important;border-radius:0!important;font-family:var(--sans)!important;font-size:16px!important;font-weight:400!important;line-height:1.4!important;letter-spacing:0!important;opacity:1!important;color-scheme:var(--sh-field-scheme)}
+html body[data-page] .shaneryn-public-site :is(#ep-contact-form,#v67-appointment-form,#inquiry-form,#cv3-measure-form,#ld-measure-panel,.v119-bespoke-customer,.sh1219-purchase) textarea{min-height:var(--sh-textarea-height)!important;resize:vertical}
+html body[data-page] .shaneryn-public-site :is(#ep-contact-form,#v67-appointment-form,#inquiry-form,#cv3-measure-form,#ld-measure-panel,.v119-bespoke-customer,.sh1219-purchase) :is(input,textarea)::placeholder{color:var(--sh-surface-muted)!important;opacity:1!important}
+html body[data-page] .shaneryn-public-site :is(#ep-contact-form,#v67-appointment-form,#inquiry-form,#cv3-measure-form,#ld-measure-panel,.v119-bespoke-customer,.sh1219-purchase) select option{background:var(--sh-field-bg)!important;color:var(--sh-surface-ink)!important}
+html body[data-page] .shaneryn-public-site :is(#ep-contact-form,#v67-appointment-form,#inquiry-form,#cv3-measure-form,#ld-measure-panel,.v119-bespoke-customer,.sh1219-purchase) :is(input,select,textarea):focus-visible{outline:2px solid var(--sh-focus)!important;outline-offset:2px!important}
+html body[data-page] .shaneryn-public-site :is(#ep-contact-form,#v67-appointment-form,#inquiry-form,#cv3-measure-form,#ld-measure-panel,.v119-bespoke-customer) label:has(> :is(input:not([type=checkbox],[type=radio],[type=hidden]),select,textarea)){gap:8px!important}
+html body[data-page] .shaneryn-public-site :is(#ep-contact-form,#v67-appointment-form) :is(.ep-form-row,.ep-contact-grid,.v67-book-grid,.v119-appointment-references){gap:var(--sh-field-gap)!important;min-width:0}
+html body[data-page] .shaneryn-public-site :is(#ep-contact-form,#v67-appointment-form,#cv3-measure-form) :is(.ep-kicker,.v49-form-step,.v51-interest-chooser legend){color:var(--sh-surface-accent)!important;font-size:var(--sh-ui-size)!important;font-weight:400!important}
+html body[data-page] .shaneryn-public-site #v67-appointment-form{padding:var(--sh-form-space)!important}
+/* Light variants with old higher-specificity overrides. */
+html body:is([data-page="styling-services"],[data-page="appointment"]) .shaneryn-public-site #book-appointment #v67-appointment-form :is(label,legend,input,select,textarea){color:var(--sh-surface-ink)!important}
+html body:is([data-page="styling-services"],[data-page="appointment"]) .shaneryn-public-site #book-appointment #v67-appointment-form :is(input,textarea)::placeholder{color:var(--sh-surface-muted)!important;opacity:1!important}
+html body:is([data-page="styling-services"],[data-page="appointment"]) .shaneryn-public-site #book-appointment #v67-appointment-form :is(.ep-smallnote,.v51-intent-hint,.v119-small-note){color:var(--sh-surface-muted)!important}
+html body[data-page] .shaneryn-public-site :is(.cv3-measure-fields,.ld-measure-fields-grid){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:var(--sh-field-gap)!important}
+html body[data-page] .shaneryn-public-site :is(.sh-measure-unit-heading,.v119-inches-rule){color:var(--sh-surface-ink)!important;font:400 14px/1.6 var(--sans)!important;margin:16px 0!important}
+html body[data-page] .shaneryn-public-site .sh-measure-label{display:block;line-height:1.4;color:inherit;font:inherit}
+/* Existing semantic action classes; don't override gallery controls or menu buttons. */
+html body[data-page] .shaneryn-public-site :is(.ep-solid-btn,.v119-btn,.ld-request,.filled-btn,.outlined-btn,.v67-book-actions button,.ep-contact-actions button,.v64-measure-actions button){font-family:var(--sans)!important;font-size:14px!important;font-weight:400!important;letter-spacing:.035em!important;line-height:1.4!important;min-height:var(--sh-field-height);max-width:100%;white-space:normal;overflow-wrap:anywhere}
+html body[data-page] .shaneryn-public-site :is(.ep-solid-btn,.v67-book-actions button[type=submit],.ep-contact-actions button[type=submit]){background:var(--sh-action-bg)!important;color:var(--sh-action-ink)!important;border-color:var(--sh-action-bg)!important}
+html body[data-page] .shaneryn-public-site :is(a,button,summary):focus-visible{outline:2px solid var(--sh-focus);outline-offset:3px}
+html body[data-page] .shaneryn-public-site .sh1228-footer .v66-social-icon{min-width:44px;min-height:44px;flex-basis:44px}
+html body[data-page] .shaneryn-public-site .sh1228-footer .sh1228-footer-links{gap:12px}
+@media(max-width:767px){
+ html body[data-page] .shaneryn-public-site :is(#ep-contact-form,#v67-appointment-form) :is(.ep-form-row,.ep-contact-grid,.v67-book-grid,.v119-appointment-references){grid-template-columns:minmax(0,1fr)!important}
+ html body[data-page] .shaneryn-public-site :is(.cv3-measure-fields,.ld-measure-fields-grid){gap:16px 12px!important}
+ html body[data-page] .shaneryn-public-site :is(.ld-product-price,.ep-card-price,.look-price,.sh1203-panel-price){font-size:16px!important}
+ html body[data-page] .shaneryn-public-site .sh1228-footer .sh1228-footer-links{gap:5px}
+}
+@media(prefers-reduced-motion:reduce){html body[data-page] .shaneryn-public-site :is(.ep-solid-btn,.v119-btn,.ld-request,.filled-btn,.outlined-btn){transition:none!important}}
+/* Navigation and compact component roles. Preserve the mobile gallery's own
+   scroll and sticky behaviour; only typography and target sizing change. */
+html body[data-page] .shaneryn-public-site #mobile-menu > :is(a,button){font-family:var(--sans)!important;font-weight:400!important;font-size:30px!important;line-height:1.2!important}
+html body[data-page] .shaneryn-public-site :is(.nav-primary,.nav-right) a{font-family:var(--sans)!important;font-size:14px!important;font-weight:400!important;line-height:1.4!important}
+html body[data-page] .shaneryn-public-site :is(.cv3-measure-group,.ld-measure-fields-group){min-inline-size:0;max-width:100%;padding-inline:0}
+html body[data-page] .shaneryn-public-site .sh1228-footer .sh1228-footer-col summary{font-size:14px!important;font-weight:400!important}
+html body[data-page] .shaneryn-public-site :is(.v1195-reference-upload,.v119-appointment-references,.ld-measure-contact-grid,.v119-bespoke-customer){min-width:0;max-width:100%}
+@media(max-width:767px){
+ html body[data-page] .shaneryn-public-site #mobile-menu > :is(a,button){font-size:clamp(24px,6.5vw,26px)!important;min-height:48px}
+ html body[data-page] .shaneryn-public-site :is(.nav-primary,.nav-right) a{font-size:13px!important}
+}

@@ -50,22 +50,17 @@
    all('.pending-link').forEach(span=>{if(!span.textContent.includes('LinkedIn'))return;const a=document.createElement('a');a.className='ep-text-link';a.href=cfg.founder.linkedin;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Connect on LinkedIn ↗';span.replaceWith(a)});
  }
  // Measurements: two data-driven paths. Review only, no network requests/storage.
- const measures={
-  'Other':{'Body Measurements':['Height','Chest','Bust','Waist','Hip','Shoulder']},
-  'Occasion Wear':{'Body Measurements':['Height','Chest','Bust','Waist','Hip','Shoulder','Armhole','Sleeve Length','Garment Length']},
-  'Bridal Wear (Women)':{'Body Measurements':['Height','Chest','Bust','Under Bust','Waist','Hip','Shoulder','Armhole','Sleeve Length','Garment Length']},
-  'Bridal Wear (Men)':{'Body Measurements':['Height','Neck','Chest','Waist','Hip','Shoulder','Armhole','Sleeve Length','Garment Length']},
-  'Formal Corporate Wear':{'Body Measurements':['Height','Neck','Chest','Waist','Hip','Shoulder','Armhole','Sleeve Length','Garment Length']}
- };
+ const measures=globalThis.window?.SHANERYN_BESPOKE_GARMENTS||{};
+ const copy=(key,fallback)=>globalThis.window?.SHANERYN_COPY?.(key,fallback)||fallback;
  const select=$('#measure-select');
  if(select){
    const params=new URLSearchParams(location.search);
    let mode=params.has('look')?'look':'garment';
    const fieldRoot=$('#cv3-measure-fields'),form=$('#cv3-measure-form'),review=$('#cv3-measure-review');
-   const selectedByMode={garment:'Occasion Wear',look:itemById(params.get('look'))?.title||looks[0]?.title};
+   const selectedByMode={garment:'',look:itemById(params.get('look'))?.id||''};
    const valueStore=new Map(); // values in inches, per garment/SHANERYN look
-   const options=()=>mode==='garment'?Object.keys(measures):looks.map(x=>x.title);
-   const currentGroups=()=>{const input=mode==='garment'?measures[select.value]:looks.find(x=>x.title===select.value)?.measurementGroups;const all=Object.values(input||{}).flat().map(n=>String(n).replace(/Shoulder width/gi,'Shoulder'));return {'Body Measurements':[...new Set(all)]};};
+   const options=()=>mode==='garment'?Object.keys(measures):looks.map(x=>x.id);
+   const currentGroups=()=>{const names=mode==='garment'?(Object.hasOwn(measures,select.value)?measures[select.value]:[]):globalThis.window?.SHANERYN_MEASUREMENT_NAMES?.(looks.find(x=>x.id===select.value)?.measurementGroups)||[];return names.length?{'Body Measurements':names}:{};};
    const round1=n=>Math.round((n+Number.EPSILON)*10)/10;
    const scope=()=>mode+'::'+select.value+'::';
    function fields(){
@@ -75,21 +70,22 @@
        const key=group+' / '+name,stored=valueStore.get(scope()+key);
        const value=stored==null?'':round1(stored);
        const htmlId='meas-'+(mode+'-'+select.value+'-'+key).replace(/[^a-zA-Z0-9]+/g,'-').toLowerCase();
-       return `<label for="${htmlId}">${esc(name)} <span>(in)</span><input id="${htmlId}" name="${esc(key)}" data-measure-key="${esc(key)}" type="number" step="0.1" min="0.1" max="140" inputmode="decimal" placeholder="Optional" value="${esc(value)}"></label>`;
+       return `<label for="${htmlId}"><span class="sh-measure-label">${esc(name)} *</span><input id="${htmlId}" name="${esc(key)}" data-measure-key="${esc(key)}" type="number" step="0.1" min="0.1" max="140" inputmode="decimal" required aria-required="true" placeholder="${esc(/^optional$/i.test(copy('bespokeMeasurementPlaceholderV12212','Required').trim())?'Required':copy('bespokeMeasurementPlaceholderV12212','Required'))}" value="${esc(value)}"></label>`;
      }).join('')}</div></fieldset>`).join('');
-     const status=$('#cv3-unit-hint');if(status)status.textContent=document.body?.dataset?.page==='bespoke-page'?'':'Enter all measurements in inches (in).';
+     const status=$('#cv3-unit-hint');if(status)status.textContent=select.value&&!Object.keys(groups).length?copy('bespokeMeasurementUnavailableV12212','Measurements are not configured for this selection. Please contact the studio.'):document.body?.dataset?.page==='bespoke-page'?'':'Enter all measurements in inches (in).';
    }
    fieldRoot.addEventListener('input',event=>{
      const input=event.target.closest('input[data-measure-key]');if(!input)return;
+     review.hidden=true;
      const key=scope()+input.dataset.measureKey;
      if(!input.value.trim()){valueStore.delete(key);return;}
-     if(!input.checkValidity())return;
+     if(!input.checkValidity()){valueStore.delete(key);return;}
      const n=Number(input.value);if(Number.isFinite(n)&&n>0)valueStore.set(key,n);
    });
    function buildOptions(){
      const current=selectedByMode[mode];
-     select.innerHTML=options().map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
-     if(options().includes(current))select.value=current;
+     select.innerHTML=`<option value="">${esc(copy('bespokeSelectGarmentV12212','Select a garment or look'))}</option>`+options().map(v=>`<option value="${esc(v)}">${esc(mode==='look'?itemById(v)?.title||v:v)}</option>`).join('');
+     select.value=options().includes(current)?current:'';
      selectedByMode[mode]=select.value;
      all('[data-measure-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.measureMode===mode)));
      fields();
@@ -102,11 +98,11 @@
    form.addEventListener('submit',e=>{
      e.preventDefault();
      const inputs=all('input[data-measure-key]',fieldRoot);
-     if(!form.checkValidity()){inputs.find(x=>!x.checkValidity())?.reportValidity();return;}
+     if(!select.value||!inputs.length||!form.checkValidity()||inputs.some(x=>!x.value.trim()||!x.checkValidity())){const hint=$('#cv3-unit-hint');if(hint)hint.textContent=copy('bespokeMeasurementErrorV12212','Please complete all required measurements in inches (in).');(inputs.find(x=>!x.checkValidity())||select)?.reportValidity?.();return;}
      const lines=inputs.filter(x=>x.value.trim()).map(x=>`${x.dataset.measureKey}: ${x.value} in`);
      if(!lines.length){inputs[0]?.focus();const hint=$('#cv3-unit-hint');if(hint)hint.textContent='Enter at least one measurement before reviewing.';return;}
      const title=mode==='garment'?'Custom garment: ':'SHANERYN look: ';
-     $('#cv3-measure-summary').textContent=[title+select.value,'Measurements in inches','',...lines].join('\n');
+     $('#cv3-measure-summary').textContent=[title+(mode==='look'?itemById(select.value)?.title:select.value),'Measurements in inches','',...lines].join('\n');
      review.hidden=false;
      review.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'});
    });

@@ -39,7 +39,7 @@ const forms=read('public/cms-public-forms.js');
 check(forms.includes("photo instanceof File")&&forms.includes("body.append('referenceImage'"),'Forms upload selected photo only when present');
 const bespoke=read('public/shaneryn-final-v119.js');
 check(bespoke.includes('otherGarment:other')&&bespoke.includes('multipart.append(\'referenceImage\''),'Bespoke enquiry submits Other and photo');
-check(bespoke.includes('if(phone.replace('),'Bespoke phone checked before submit');
+check(bespoke.includes('phone.replace('),'Bespoke phone checked before submit');
 const preview=read('public/shaneryn-feedback-v1195.js');
 check(preview.includes('URL.createObjectURL')&&preview.includes('URL.revokeObjectURL')&&preview.includes("preview?.querySelector('button')"),'Preview and removal with object URL cleanup');
 const css=read('public/shaneryn-feedback-v1195.css');

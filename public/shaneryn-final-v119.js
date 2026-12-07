@@ -39,7 +39,7 @@
    const message=qs('#v119-service-mode-note');if(message)message.textContent=studioOnly?'Color Analysis is available by in-studio appointment only.':'Choose your preferred in-studio or online appointment format.';
   };
   const note=document.createElement('p');note.id='v119-service-mode-note';note.className='v119-small-note';note.textContent='Your requested time is subject to studio confirmation.';
-  mode?.closest('label')?.after(note);
+  if(!appointment.hasAttribute('data-sh-bespoke-appointment'))mode?.closest('label')?.after(note);
   all('[data-v119-service]').forEach(button=>button.addEventListener('click',event=>{
    // These gallery cards remain usable without JS via their native hash links.
    // Respect any custom destination explicitly set by the CMS.
@@ -67,19 +67,23 @@
    const requirement=qs('#v119-bespoke-requirements')?.value.trim()||'';
    const occasion=qs('#v119-bespoke-occasion')?.value.trim()||'';
    const reference=qs('#v119-bespoke-reference')?.value.trim()||'';
-   const measurements=all('#cv3-measure-fields input[data-measure-key]').filter(x=>x.value.trim()&&x.checkValidity()).map(x=>x.dataset.measureKey.replace(/Shoulder width/gi,'Shoulder')+': '+x.value.trim()+' in');
+   const copy=(key,fallback)=>window.SHANERYN_COPY?.(key,fallback)||fallback;
+   const measurementInputs=all('#cv3-measure-fields input[data-measure-key]');
+   const invalid=measurementInputs.find(x=>!x.value.trim()||!x.checkValidity());
+   if(!qs('#measure-select')?.value||!measurementInputs.length||invalid){status.textContent=copy('bespokeMeasurementErrorV12212','Please complete all required measurements in inches (in).');(invalid||qs('#measure-select'))?.focus();invalid?.reportValidity();return;}
+   const measurements=Object.fromEntries(measurementInputs.map(x=>[x.dataset.measureKey,String(Number(x.value))]));
    if(name.length<2){status.textContent='Please enter your name.';qs('#v119-bespoke-name')?.focus();return}
    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){status.textContent='Please enter a valid email address.';qs('#v119-bespoke-email')?.focus();return}
-   if(phone.replace(/\D/g,'').length<7||phone.replace(/\D/g,'').length>15){status.textContent='Please enter a valid phone number.';qs('#v119-bespoke-phone')?.focus();return}
+   if(!/^[+()0-9. -]{7,35}$/.test(phone)||phone.replace(/\D/g,'').length<7||phone.replace(/\D/g,'').length>15){status.textContent='Please enter a valid phone number.';qs('#v119-bespoke-phone')?.focus();return}
    const other=qs('#v119-bespoke-other')?.value.trim()||'';
    if(qs('#v119-bespoke-other')?.required&&!other){status.textContent='Please describe your garment under Other.';qs('#v119-bespoke-other')?.focus();return}
-   if(!measurements.length&&!requirement&&!occasion&&!other){status.textContent='Please add measurements or describe your bespoke requirements.';(qs('#v119-bespoke-requirements')||qs('#v119-bespoke-occasion'))?.focus();return}
    if(send.disabled)return;send.disabled=true;status.textContent='Sending your bespoke request securely…';
    const mode=all('[data-measure-mode]').find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.measureMode||'garment';
-   const chosen=qs('#measure-select')?.value||'';
-   const message=['Bespoke request',`Garment / Look: ${chosen}`,...(other?['Other garment: '+other]:[]),...(occasion?['Occasion / silhouette: '+occasion]:[]),...(requirement?['Requirements: '+requirement]:[]),'Units: inches',...measurements].join('\n').slice(0,1600);
+   const selected=qs('#measure-select');const chosen=mode==='look'?selected?.selectedOptions?.[0]?.textContent||'':selected?.value||'';
+   const bespokeLookId=mode==='look'?selected?.value||'':'';
+   const message=['Bespoke request',`Garment / Look: ${chosen}`,...(other?['Other garment: '+other]:[]),...(occasion?['Occasion / silhouette: '+occasion]:[]),...(requirement?['Requirements: '+requirement]:[]),'Units: inches',...Object.entries(measurements).map(([k,v])=>k+': '+v+' in')].join('\n').slice(0,1600);
    try{
-    const payload={kind:'enquiry',source:location.pathname,fields:{formType:'bespoke-measurements',name,email,phone,look:chosen,garmentType:mode,otherGarment:other,lookReference:reference,requirements:requirement,occasionWear:occasion,measurementSummary:measurements.join(' | ').slice(0,1600),message}};
+    const payload={kind:'enquiry',source:location.pathname,fields:{formType:'bespoke-measurements',name,email,phone,look:chosen,garmentType:mode,bespokeLookId,otherGarment:other,lookReference:reference,requirements:requirement,occasionWear:occasion,measurements,message}};
     const photo=qs('.v119-bespoke-customer input[name="referenceImage"]')?.files?.[0];
     let options={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)};
     if(photo?.size){const multipart=new FormData();multipart.append('payload',JSON.stringify(payload));multipart.append('referenceImage',photo,photo.name);options={method:'POST',body:multipart};}
