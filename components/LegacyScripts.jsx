@@ -1,4 +1,5 @@
 'use client';
+import {lookGallery} from '@/lib/look-gallery.mjs';
 import {BESPOKE_GARMENTS,measurementNames} from '@/lib/bespoke-measurements.mjs';
 import {previewSectionManagement,attachCurrentViewer} from '@/lib/section-management.mjs';
 import {refreshCmsPreviewSpacing} from '@/lib/cms-spacing.mjs';
@@ -32,7 +33,7 @@ export default function LegacyScripts({scripts,products,settings,collections,cur
   window.SHANERYN_LOOK_PURCHASE=undefined;
   window.SHANERYN_ACTIVE_CATEGORY_ID=activeClothingCategoryId||null;
   window.SHANERYN_CATEGORY_DEFINITIONS=collections.map(c=>({id:c.id,name:c.name,copy:c.copy||'',image:c.image||''}));
-  window.SHANERYN_DETAIL_GALLERIES=Object.fromEntries((page.slug==='look'?products.filter(p=>!activeProductId||p.id===activeProductId):[]).map(p=>[p.id,{images:(p.gallery?.length?p.gallery:[{src:p.catalogueImg||p.img,alt:'Front view'},{src:p.img||p.catalogueImg,alt:'Alternate view'}]).map(i=>({src:i.src,alt:i.alt||'Product photograph'})),video:p.video||''}]));
+  window.SHANERYN_DETAIL_GALLERIES=Object.fromEntries((page.slug==='look'?products.filter(p=>!activeProductId||p.id===activeProductId):[]).map(p=>[p.id,{images:lookGallery(p),video:p.video||''}]));
   window.SHANERYN_CATEGORIES=Object.fromEntries(collections.map(c=>[c.name==='Gowns'?'Statement Outfits':c.name,{copy:c.copy||'',image:(c.image||'').replace(/^assets\//,''),title:c.name==='Gowns'?'Statement Outfits':c.name}]));
   window.SHANERYN_VISIBLE_CATEGORIES=collections.map(c=>c.name==='Gowns'?'Statement Outfits':c.name);
   const heroField=page.fields?.find(f=>f.kind==='background'&&f.section==='s-000');
@@ -47,13 +48,13 @@ export default function LegacyScripts({scripts,products,settings,collections,cur
   if(cmsPreview)document.addEventListener('shaneryn:cms-spacing-preview',previewSpacing);
   const previewOrder=e=>previewSectionManagement(legacyRoot,e.detail);
   if(cmsPreview)document.addEventListener('shaneryn:section-management-preview',previewOrder);
-  const detachCurrentViewer=page.slug==='bespoke'?attachCurrentViewer(legacyRoot):()=>{};
+  const detachCurrentViewer=['bespoke','index'].includes(page.slug)?attachCurrentViewer(legacyRoot):()=>{};
   const files=[...new Set((scripts||[]).filter(src=>src&&!SKIP.has(src)&&(src!=='cms-preview.js'||cmsPreview)))];
   if(page.slug==='bespoke'&&!files.includes('contact-v67.js'))files.push('contact-v67.js');
   files.push('cms-public-forms.js',...(cmsPreview?['cms-preview.js']:[]),'shaneryn-final-v119.js','shaneryn-feedback-v1195.js','shaneryn-mobile-v120.js','shaneryn-mobile-v1202.js','shaneryn-mobile-v1203.js','shaneryn-service-v1210.js','media-loader-v1222.js',...(page.slug==='index'?['home-film-v1225.js']:[]));
   // Dynamically inserted scripts with async=false execute in insertion order,
   // but browsers may fetch them concurrently rather than one round trip at a time.
-  const run=()=>Promise.all([...new Set(files)].map(src=>new Promise(resolve=>{const el=document.createElement('script');el.src='/'+src+'?v=1230&base='+(['site.js','editorial-pages.js','cms-preview.js','look-detail-v45.js'].includes(src)?'12100':['feedback-v3.js','social-v66.js'].includes(src)?'1215':src==='signature-v51.js'?'1225':src==='mobile-inner-v69.js'?'1226':['cms-preview.js','look-detail-v45.js','ux-v48.js','editorial-pages.js','cms-public-forms.js','shaneryn-final-v119.js'].includes(src)?'1219':'1213');el.dataset.cmsLegacy='true';el.async=false;el.onload=resolve;el.onerror=()=>{console.warn('Legacy script failed:',src);resolve()};document.body.appendChild(el);loaded.push(el)})));
+  const run=()=>Promise.all([...new Set(files)].map(src=>new Promise(resolve=>{const el=document.createElement('script');el.src='/'+src+'?v=1234&base='+(['site.js','editorial-pages.js','cms-preview.js','look-detail-v45.js'].includes(src)?'12100':['feedback-v3.js','social-v66.js'].includes(src)?'1215':src==='signature-v51.js'?'1225':src==='mobile-inner-v69.js'?'1226':['cms-preview.js','look-detail-v45.js','ux-v48.js','editorial-pages.js','cms-public-forms.js','shaneryn-final-v119.js'].includes(src)?'1219':'1213');el.dataset.cmsLegacy='true';el.async=false;el.onload=resolve;el.onerror=()=>{console.warn('Legacy script failed:',src);resolve()};document.body.appendChild(el);loaded.push(el)})));
   run().then(()=>{if(!cancelled){document.dispatchEvent(new Event('shaneryn:legacy-ready'));if(new URLSearchParams(location.search).get('openSaved')==='1'){legacyRoot?.querySelector('button[data-open-saved]')?.click();const url=new URL(location.href);url.searchParams.delete('openSaved');history.replaceState(history.state,'',url.pathname+url.search+url.hash);}}});
   const imageObserver=new MutationObserver(records=>{for(const record of records){const img=record.target;if(img.hasAttribute('data-sh-original-src')&&img.getAttribute('src')!==img.getAttribute('data-sh-original-src')){img.removeAttribute('srcset');img.removeAttribute('data-sh-original-src');}}});
   if(legacyRoot)imageObserver.observe(legacyRoot,{attributes:true,subtree:true,attributeFilter:['src']});

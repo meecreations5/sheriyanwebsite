@@ -43,3 +43,18 @@ html body[data-page] .shaneryn-public-site :is(.sh-current-grid,.v63-gallery-gri
 html body[data-page] .shaneryn-public-site :is(#ep-contact-form,#v67-appointment-form) :is(.ep-form-row,.ep-contact-grid,.v67-book-grid,.v119-appointment-references) {gap:var(--sh-rhythm-form)!important;}
 @media(max-width:350px){html body[data-page] .shaneryn-public-site :is(#closure .closure-actions,.ep-contact-actions) {grid-template-columns:minmax(0,1fr);}}
 html body[data-page] .shaneryn-public-site :is(#closure .closure-actions,.ep-contact-actions):not(:has(> :is(a,button):not([hidden],[data-sh-cms-empty="true"],[aria-hidden="true"],[style*="display:none"],[style*="display: none"]))) {display:none!important;}
+
+/* V1.23.2 homepage Current Work: reuse the approved Collection grid. */
+.shaneryn-public-site .sh-home-current-card{font:inherit;text-align:left;border:0;padding:0;cursor:zoom-in;background:transparent;min-width:0}
+.shaneryn-public-site .sh-home-current-card:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.sh-home-current-card .occasion-ref-name{min-width:0;overflow-wrap:anywhere}
+.sh-home-current-video{display:grid;place-items:center;width:100%;aspect-ratio:3/4;background:var(--home-paper);color:var(--home-ink);font-size:2rem;border:1px solid var(--home-line)}
+.sh-home-current-description{margin:16px 0 0;max-width:60ch;white-space:pre-line}
+
+/* V1.23.3: only Current Work, not the approved Collections grid. */
+html body[data-page] .shaneryn-public-site :is(#home-current-work,#current-work) .sh-current-track{--cw-gap:clamp(10px,1.3vw,20px);display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:calc((100% - 3 * var(--cw-gap))/4)!important;gap:var(--cw-gap)!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;overscroll-behavior-x:contain!important;scroll-padding:0!important;width:100%!important;margin:0!important;padding:0 0 8px!important;align-items:start!important}
+html body[data-page] .shaneryn-public-site :is(#home-current-work,#current-work) .sh-current-track>.occasion-ref-card{min-width:0!important;width:100%!important;height:auto!important;scroll-snap-align:start!important;aspect-ratio:auto!important;display:block;text-align:left}
+.shaneryn-public-site .sh-current-track .occasion-ref-card>img{position:static!important;display:block;width:100%;height:auto!important;aspect-ratio:3/4;object-fit:cover!important}
+.sh-current-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 12px}.sh-current-controls[hidden]{display:none!important}.sh-current-controls button{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;padding:8px 14px;cursor:pointer}.sh-current-controls button:disabled{opacity:.35;cursor:default}
+@media(max-width:1023px){html body[data-page] .shaneryn-public-site :is(#home-current-work,#current-work) .sh-current-track{grid-auto-columns:calc((100% - 2 * var(--cw-gap))/3)!important}}
+@media(max-width:767px){html body[data-page] .shaneryn-public-site :is(#home-current-work,#current-work) .sh-current-track{grid-auto-columns:calc((100% - var(--cw-gap))/2)!important}}

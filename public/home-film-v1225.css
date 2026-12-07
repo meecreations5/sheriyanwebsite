@@ -14,3 +14,9 @@
 .v51-signature-intro:not(.assets-ready) .v51-intro-monogram,.v51-signature-intro:not(.assets-ready) .v51-intro-wordmark{animation-play-state:paused}
 
 #film[data-sh-home-film]::before{pointer-events:none}
+
+/* V1.23.4: the selected media is the only painted media layer. Keep section geometry. */
+html body[data-page="home"] #film[data-sh-home-film],html body[data-page="home"] #film[data-sh-home-film] .film-v58-still {background:transparent!important;}
+html body[data-page="home"] #film[data-sh-home-film]:not(.sh-film-image-ready):not(.sh-film-video-ready)::before,html body[data-page="home"] #film[data-sh-home-film]:not(.sh-film-image-ready):not(.sh-film-video-ready)::after {opacity:0!important;}
+#film[data-sh-home-film][data-film-bound]:not(.sh-film-image-ready) .sh-home-film-poster {visibility:hidden;}
+#film[data-sh-home-film] .sh-home-film-video,#film[data-sh-home-film] .sh-home-film-poster img {background:transparent!important;}

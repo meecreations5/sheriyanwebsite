@@ -8,7 +8,7 @@
   const $$ = (s,root=document) => [...root.querySelectorAll(s)];
   const looks = window.SHANERYN_LOOKS || [];
   const id = (window.SHANERYN_ACTIVE_LOOK_ID || new URLSearchParams(window.location.search).get('id'));
-  const look = looks.find(x => x.id === id) || looks[0];
+  const look = looks.find(x => x.id === id);
   const media = window.SHANERYN_DETAIL_GALLERIES?.[look?.id];
   const gallery = $('#ld-gallery');
   if (!look || !media || !gallery) return;
@@ -99,6 +99,7 @@
   const dialog=$('#ld-zoom'),zoomImg=$('#ld-zoom-image');let zoomIndex=0;
   function zoomTo(i){
     zoomIndex=(i+images.length)%images.length;
+    zoomImg.removeAttribute('srcset');zoomImg.removeAttribute('sizes');zoomImg.removeAttribute('data-sh-original-src');
     zoomImg.src=images[zoomIndex].src;
     zoomImg.alt=look.title+' — '+images[zoomIndex].alt;
     $('#ld-zoom-count').textContent=String(zoomIndex+1).padStart(2,'0')+' / '+String(images.length).padStart(2,'0');

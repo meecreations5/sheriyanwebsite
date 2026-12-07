@@ -6,5 +6,5 @@ for(const slug of [...fs.readdirSync('data/seed/pages').map(f=>f.replace('.json'
 }
 const css=fs.readFileSync('public/design-system-v1231.css','utf8');
 assert.match(css,/--sh-rhythm-section:64px/);assert.match(css,/--sh-rhythm-section:40px/);assert.match(css,/--sh-rhythm-statement:13px/);assert.match(css,/data-sh-cms-empty/);assert.match(css,/grid-template-columns:repeat\(auto-fit/);
-assert.match(fs.readFileSync('components/LegacyPage.jsx','utf8'),/theme=1231/);
+assert.match(fs.readFileSync('components/LegacyPage.jsx','utf8'),/theme=123[1234]/);
 console.log('PASS V1.23.1 stylesheet order, rhythm tokens, CMS visibility and cache key');

@@ -1,5 +1,4 @@
 /* No opacity transition or delay to LCP. Preserve approved crop and dimensions. */
-.sh-media-pending {background-color:#30242c;background-image:var(--sh-preview,none);background-repeat:no-repeat;background-position:center;background-size:cover;}
-.sh-media-failed {background-color:#30242c;}
+.shaneryn-public-site main img.sh-media-pending, .shaneryn-public-site main img.sh-media-failed {background:transparent!important;}
 .sh-action-arrow {display:inline-block;flex:none;width:1em;height:1em;vertical-align:-.12em;pointer-events:none;color:inherit;}
 .hero-v54-cta:not(:hover):not(:focus-visible) .sh-action-arrow {color:var(--sh-text-primary,#F2EEE6);}

@@ -30,9 +30,10 @@ export default async function LegacyPage({slug,activeProductId=null,curatedColle
  const products=slug==='look'?decorateLookAccessories(baseProducts,accessories):baseProducts;
  if(!page||page.visible===false)notFound();
  const appointmentServices=['appointment','styling-services'].includes(slug)?await Promise.all([loadPage('styling-services'),loadPage('bespoke')]):[];
+ const sharedCurrentWork=slug==='index'?await loadPage('bespoke').then(p=>p?.currentWork).catch(error=>{console.error('Current Work unavailable',error.message);return null}):null;
  const hero=slug==='index'?heroSources(page,imageManifest,process.env.SHANERYN_IMAGE_OPTIMIZER==='1'):null;
  const markup=withBespokeRenderFallback(slug,
-  ()=>renderPage(page,products,settings,forms,curatedCollections,curatedCollection,categories,activeProductId,
+  ()=>renderPage(slug==='index'?{...page,homeCurrentWork:sharedCurrentWork}:page,products,settings,forms,curatedCollections,curatedCollection,categories,activeProductId,
     {policySlug,heroSources:hero,appointmentServices,accessories,accessoryCategories,accessoryCollection,accessoryCategory,activeClothingCategory,activeAccessory:accessories.find(a=>a.id===activeAccessoryId)||null}),
   ()=>pageSeed('bespoke')?.bodyHtml||'<main id="main-content"><p>Our Bespoke collection is temporarily unavailable. Please try again.</p></main>'
  );
@@ -60,7 +61,7 @@ export default async function LegacyPage({slug,activeProductId=null,curatedColle
   {slug!=='index'&&<><link rel="preload" as="image" href="/assets/brand/shaneryn-monogram-outline.svg"/><link rel="preload" as="image" href="/assets/brand/shaneryn-wordmark-light.png"/></>}
   {!policySlug&&schema&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:safeJsonLd(schema)}}/>}
   {customAccent&&<style>{`:root{--accent:${customAccent};--ep-accent:${customAccent};--home-accent:${customAccent};--signature-magenta:${customAccent}}`}</style>}
-  {publicPageStyles(page,slug).map(sheet=><link rel="stylesheet" href={'/'+sheet+'?v='+(['footer-redesign.css','shaneryn-forms-labels-v1208.css'].includes(sheet)?'12201':['shaneryn-final-v119.css','shaneryn-feedback-v1195.css','shaneryn-typography-v1205.css'].includes(sheet)?'1216':sheet==='shaneryn-catalogue-v1193.css'?'1217':sheet==='contact-v67.css'?'1215':sheet==='signature-v51.css'?'1225':sheet==='media-loader-v1222.css'?'12203':sheet==='home-film-v1225.css'?'1225':sheet==='contact-visual-v1226.css'?'1227':'1228')+'&theme=1231'} key={sheet}/>)}
+  {publicPageStyles(page,slug).map(sheet=><link rel="stylesheet" href={'/'+sheet+'?v='+(['footer-redesign.css','shaneryn-forms-labels-v1208.css'].includes(sheet)?'12201':['shaneryn-final-v119.css','shaneryn-feedback-v1195.css','shaneryn-typography-v1205.css'].includes(sheet)?'1216':sheet==='shaneryn-catalogue-v1193.css'?'1217':sheet==='contact-v67.css'?'1215':sheet==='signature-v51.css'?'1225':sheet==='media-loader-v1222.css'?'12203':sheet==='home-film-v1225.css'?'1225':sheet==='contact-visual-v1226.css'?'1227':'1228')+'&theme=1234'} key={sheet}/>)}
   <div className="shaneryn-public-site" data-cms-page={slug} data-legacy-page={page.bodyAttrs?.['data-page']||slug} dangerouslySetInnerHTML={{__html:markup}} suppressHydrationWarning/>
   <LegacyScripts {...clientProps}/>
  </>

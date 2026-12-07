@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {extendSectionDefinitions,orderedSections,moveSection,homeCurrentWorkContent,currentWorkContent,normalizeCurrentWork,HOME_CURRENT_WORK} from '../lib/section-management.mjs';
+const page=extendSectionDefinitions(JSON.parse(fs.readFileSync('data/seed/pages/index.json')),'index');
+const order=state=>orderedSections(page.sections,state).map(s=>s.id);
+assert.deepEqual(order({}),['s-000','s-001','s-002','s-003','s-004','s-005','s-007','s-006']);
+assert.equal(order({'s-005':{order:1},'s-001':{order:5}}).indexOf(HOME_CURRENT_WORK),order({'s-005':{order:1},'s-001':{order:5}}).indexOf('s-005')+1);
+assert.equal(order(moveSection(page.sections,{},HOME_CURRENT_WORK,'s-000'))[0],HOME_CURRENT_WORK);
+const data={heading:'<Current>',media:[{src:'assets/a.jpg',alt:'A & B'},{src:'assets/b.jpg',showOnHomepage:false},{src:'assets/c.jpg',visible:false},{type:'video',src:'/assets/d.mp4',poster:'/assets/poster.jpg'},{src:'javascript:alert(1)'}]};
+const html=homeCurrentWorkContent(data);assert.equal(html.empty,false);assert.match(html.html,/occasion-ref-grid/);assert.match(html.html,/&lt;Current&gt;/);assert.match(html.html,/A &amp; B/);assert.match(html.html,/poster.jpg/);assert.doesNotMatch(html.html,/b.jpg|c.jpg|javascript:/);assert.match(currentWorkContent(data).html,/b.jpg/);assert.equal(homeCurrentWorkContent({}).empty,true);assert.equal(normalizeCurrentWork(data).media[1].showOnHomepage,false);
+assert.match(fs.readFileSync('components/LegacyPage.jsx','utf8'),/homeCurrentWork:sharedCurrentWork/);assert.match(fs.readFileSync('components/admin/CmsApp.jsx','utf8'),/Include on homepage/);
+console.log('PASS V1.23.2 shared media, homepage filtering, ordering, empty state and wiring');

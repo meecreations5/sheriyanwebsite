@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {homeFilmImage} from '../lib/home-film.mjs';
+const legacy='/assets/film/poster.jpg', desktop='/assets/film/new.jpg', mobile='/assets/film/mobile.jpg';
+assert.equal(homeFilmImage({},legacy),legacy);
+assert.equal(homeFilmImage({mode:'video'},legacy),'');
+assert.equal(homeFilmImage({mode:'image',desktopPoster:desktop,mobilePoster:mobile},legacy,true),mobile);
+assert.equal(homeFilmImage({mode:'image',desktopPoster:desktop},legacy,true),desktop);
+assert.equal(homeFilmImage({mode:'video',mobilePoster:mobile},legacy),mobile);
+assert.equal(homeFilmImage({},'javascript:alert(1)'),'');
+const read=p=>fs.readFileSync(p,'utf8');
+assert.match(read('lib/home-film.mjs'),/css\('background-image','none'\)/);
+assert.match(read('public/home-film-v1225.css'),/background:transparent!important/);
+assert.match(read('public/media-loader-v1222.css'),/sh-media-pending.*background:transparent!important/);
+assert.doesNotMatch(read('public/media-loader-v1222.js'),/setProperty\('--sh-preview'/);
+assert.match(read('public/cms-preview.js'),/dataset.shLegacyFilmImage=patch.value/);
+console.log('PASS V1.23.4: media selection, legacy fallback isolation, mobile fallback, transparent placeholder and preview source checks');
