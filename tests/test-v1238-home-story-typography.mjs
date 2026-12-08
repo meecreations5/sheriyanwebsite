@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {founderDescriptionStyle} from '../lib/client-feedback-v1224.mjs';
+assert.equal(founderDescriptionStyle(), '--sh-founder-desktop:16px;--sh-founder-mobile:14px;');
+assert.equal(founderDescriptionStyle({founderDesktopSize:'19',founderMobileSize:'15'}), '--sh-founder-desktop:19px;--sh-founder-mobile:15px;');
+assert.equal(founderDescriptionStyle({founderDesktopSize:'99',founderMobileSize:'14; color:red'}), '--sh-founder-desktop:16px;--sh-founder-mobile:14px;');
+const css=fs.readFileSync('public/client-feedback-v1224.css','utf8');
+assert.match(css,/body\[data-page="home"\] .shaneryn-public-site .founder-v55 .founder-letter p:not\(\.founder-lotsa\)\{font-size:var\(--sh-founder-desktop,16px\)!important\}/);
+assert.match(css,/@media\(max-width:767px\)\{html body\[data-page="home"\].*font-size:var\(--sh-founder-mobile,14px\)!important/);
+assert.match(fs.readFileSync('lib/client-feedback-v1224.mjs','utf8'),/if\(\['story','index'\].includes\(slug\)\)/);
+console.log('PASS V1.23.8: shared founder sizing defaults, custom CMS values, validation and scoped home selector');
