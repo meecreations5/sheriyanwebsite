@@ -3,9 +3,8 @@ import {lookGallery} from '@/lib/look-gallery.mjs';
 import {BESPOKE_GARMENTS,measurementNames} from '@/lib/bespoke-measurements.mjs';
 import {previewSectionManagement,attachCurrentViewer} from '@/lib/section-management.mjs';
 import {refreshCmsPreviewSpacing} from '@/lib/cms-spacing.mjs';
-import {responsiveSources,mediaPreview} from '@/lib/media-optimisation.mjs';
+import {responsiveSources} from '@/lib/media-optimisation.mjs';
 import imageManifest from '@/data/optimized-images.json';
-import mediaPreviews from '@/data/media-previews.json';
 import {useEffect,useLayoutEffect} from 'react';
 import {readConsent} from '@/lib/consent-preferences';
 import {recordEvent} from '@/lib/analytics-client';
@@ -24,7 +23,6 @@ export default function LegacyScripts({scripts,products,settings,collections,cur
   // Match the V6.9 browser data structures, without exposing Firestore credentials.
   window.SHANERYN_COPY=(key,fallback)=>typeof settings.contentValues?.[key]==='string'?settings.contentValues[key]:fallback;
   window.SHANERYN_RESPONSIVE_IMAGE=src=>responsiveSources(src,imageManifest,remoteImageOptimisation);
-  window.SHANERYN_MEDIA_PREVIEW=src=>mediaPreview(src,mediaPreviews,remoteImageOptimisation);
   window.SHANERYN_BESPOKE_GARMENTS=BESPOKE_GARMENTS;
   window.SHANERYN_MEASUREMENT_NAMES=measurementNames;
   window.SHANERYN_LOOKS=products.filter(p=>p.visible!==false).map(p=>({...p,cat:p.cat==='Gowns'?'Statement Outfits':p.cat}));
@@ -54,7 +52,7 @@ export default function LegacyScripts({scripts,products,settings,collections,cur
   files.push('cms-public-forms.js',...(cmsPreview?['cms-preview.js']:[]),'shaneryn-final-v119.js','shaneryn-feedback-v1195.js','shaneryn-mobile-v120.js','shaneryn-mobile-v1202.js','shaneryn-mobile-v1203.js','shaneryn-service-v1210.js','media-loader-v1222.js',...(page.slug==='index'?['home-film-v1225.js']:[]));
   // Dynamically inserted scripts with async=false execute in insertion order,
   // but browsers may fetch them concurrently rather than one round trip at a time.
-  const run=()=>Promise.all([...new Set(files)].map(src=>new Promise(resolve=>{const el=document.createElement('script');el.src='/'+src+'?v=1234&base='+(['site.js','editorial-pages.js','cms-preview.js','look-detail-v45.js'].includes(src)?'12100':['feedback-v3.js','social-v66.js'].includes(src)?'1215':src==='signature-v51.js'?'1225':src==='mobile-inner-v69.js'?'1226':['cms-preview.js','look-detail-v45.js','ux-v48.js','editorial-pages.js','cms-public-forms.js','shaneryn-final-v119.js'].includes(src)?'1219':'1213');el.dataset.cmsLegacy='true';el.async=false;el.onload=resolve;el.onerror=()=>{console.warn('Legacy script failed:',src);resolve()};document.body.appendChild(el);loaded.push(el)})));
+  const run=()=>Promise.all([...new Set(files)].map(src=>new Promise(resolve=>{const el=document.createElement('script');el.src='/'+src+'?v=1235&base='+(['site.js','editorial-pages.js','cms-preview.js','look-detail-v45.js'].includes(src)?'12100':['feedback-v3.js','social-v66.js'].includes(src)?'1215':src==='signature-v51.js'?'1225':src==='mobile-inner-v69.js'?'1226':['cms-preview.js','look-detail-v45.js','ux-v48.js','editorial-pages.js','cms-public-forms.js','shaneryn-final-v119.js'].includes(src)?'1219':'1213');el.dataset.cmsLegacy='true';el.async=false;el.onload=resolve;el.onerror=()=>{console.warn('Legacy script failed:',src);resolve()};document.body.appendChild(el);loaded.push(el)})));
   run().then(()=>{if(!cancelled){document.dispatchEvent(new Event('shaneryn:legacy-ready'));if(new URLSearchParams(location.search).get('openSaved')==='1'){legacyRoot?.querySelector('button[data-open-saved]')?.click();const url=new URL(location.href);url.searchParams.delete('openSaved');history.replaceState(history.state,'',url.pathname+url.search+url.hash);}}});
   const imageObserver=new MutationObserver(records=>{for(const record of records){const img=record.target;if(img.hasAttribute('data-sh-original-src')&&img.getAttribute('src')!==img.getAttribute('data-sh-original-src')){img.removeAttribute('srcset');img.removeAttribute('data-sh-original-src');}}});
   if(legacyRoot)imageObserver.observe(legacyRoot,{attributes:true,subtree:true,attributeFilter:['src']});

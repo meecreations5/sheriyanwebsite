@@ -1,0 +1,200 @@
+{
+  "scope": "Offline Chromium inline CSSOM and static seed-markup layout parity. No Next.js runtime, published Firebase, loaded external assets/fonts or client scripts.",
+  "cssom": [
+    {
+      "route": "accessories",
+      "rules": 2109,
+      "identical": true
+    },
+    {
+      "route": "appointment",
+      "rules": 2050,
+      "identical": true
+    },
+    {
+      "route": "bespoke",
+      "rules": 2053,
+      "identical": true
+    },
+    {
+      "route": "collection",
+      "rules": 2020,
+      "identical": true
+    },
+    {
+      "route": "collections",
+      "rules": 1994,
+      "identical": true
+    },
+    {
+      "route": "contact",
+      "rules": 2055,
+      "identical": true
+    },
+    {
+      "route": "film",
+      "rules": 1987,
+      "identical": true
+    },
+    {
+      "route": "index",
+      "rules": 2244,
+      "identical": true
+    },
+    {
+      "route": "look",
+      "rules": 2177,
+      "identical": true
+    },
+    {
+      "route": "story",
+      "rules": 2014,
+      "identical": true
+    },
+    {
+      "route": "styling-services",
+      "rules": 2050,
+      "identical": true
+    },
+    {
+      "route": "testimonials",
+      "rules": 1987,
+      "identical": true
+    },
+    {
+      "route": "privacy",
+      "rules": 1999,
+      "identical": true
+    },
+    {
+      "route": "cookies",
+      "rules": 1999,
+      "identical": true
+    },
+    {
+      "route": "terms",
+      "rules": 1999,
+      "identical": true
+    },
+    {
+      "route": "delivery-shipping",
+      "rules": 1999,
+      "identical": true
+    },
+    {
+      "route": "return-exchange",
+      "rules": 1999,
+      "identical": true
+    }
+  ],
+  "layout": [
+    {
+      "route": "index",
+      "width": 390,
+      "elements": 251,
+      "identical": true
+    },
+    {
+      "route": "index",
+      "width": 820,
+      "elements": 251,
+      "identical": true
+    },
+    {
+      "route": "index",
+      "width": 1440,
+      "elements": 251,
+      "identical": true
+    },
+    {
+      "route": "bespoke",
+      "width": 390,
+      "elements": 349,
+      "identical": true
+    },
+    {
+      "route": "bespoke",
+      "width": 820,
+      "elements": 349,
+      "identical": true
+    },
+    {
+      "route": "bespoke",
+      "width": 1440,
+      "elements": 349,
+      "identical": true
+    },
+    {
+      "route": "story",
+      "width": 390,
+      "elements": 188,
+      "identical": true
+    },
+    {
+      "route": "story",
+      "width": 820,
+      "elements": 188,
+      "identical": true
+    },
+    {
+      "route": "story",
+      "width": 1440,
+      "elements": 188,
+      "identical": true
+    },
+    {
+      "route": "look",
+      "width": 390,
+      "elements": 241,
+      "identical": true
+    },
+    {
+      "route": "look",
+      "width": 820,
+      "elements": 241,
+      "identical": true
+    },
+    {
+      "route": "look",
+      "width": 1440,
+      "elements": 241,
+      "identical": true
+    },
+    {
+      "route": "contact",
+      "width": 390,
+      "elements": 279,
+      "identical": true
+    },
+    {
+      "route": "contact",
+      "width": 820,
+      "elements": 279,
+      "identical": true
+    },
+    {
+      "route": "contact",
+      "width": 1440,
+      "elements": 279,
+      "identical": true
+    },
+    {
+      "route": "collection",
+      "width": 390,
+      "elements": 176,
+      "identical": true
+    },
+    {
+      "route": "collection",
+      "width": 820,
+      "elements": 176,
+      "identical": true
+    },
+    {
+      "route": "collection",
+      "width": 1440,
+      "elements": 176,
+      "identical": true
+    }
+  ]
+}

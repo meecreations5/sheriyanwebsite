@@ -1,0 +1,39 @@
+{
+  "baseline": "SHANERYN_CMS_V1_23_4_HOMEPAGE_MEDIA_FULL.zip",
+  "changed_files": [
+    ".env.example",
+    "components/LegacyPage.jsx",
+    "components/LegacyScripts.jsx",
+    "lib/optimise-markup.js",
+    "lib/seed.js",
+    "next.config.mjs",
+    "package.json",
+    "public/home-film-v1225.js",
+    "tests/test-v1223-stabilisation.mjs"
+  ],
+  "added_files": [
+    "UPDATE_V1_23_5_PERFORMANCE.md",
+    "data/public-css-bundles.json",
+    "lib/performance-v1235.mjs",
+    "public/sh-css-444346a2e3a47f2a52ba.css",
+    "public/sh-css-58ad7f74ce7d46329ee8.css",
+    "public/sh-css-7cd0743283acc7757e7e.css",
+    "public/sh-css-9e09b90b0c45069aca4b.css",
+    "public/sh-css-9e4251407858905f9665.css",
+    "public/sh-css-a23318ac533337100191.css",
+    "public/sh-css-a6f32130f2d3a1d4c0ef.css",
+    "public/sh-css-ad1cb52876d2636dc0a8.css",
+    "public/sh-css-af647ba54f2a81a4a00f.css",
+    "public/sh-css-c5df4aa91f069bebe96b.css",
+    "public/sh-css-c82aaea3e4cd8bbc40cc.css",
+    "public/sh-css-d310a4bef2b5e61b6e9c.css",
+    "public/sh-css-ec5c23bc88477cddd525.css",
+    "qa/v1235-css-browser-results.json",
+    "qa/v1235-regression-results.log",
+    "qa/verify-v1235-css.py",
+    "scripts/build-public-css.mjs",
+    "tests/test-v1235-performance.mjs"
+  ],
+  "removed_files": [],
+  "protected_files_unchanged": 292
+}

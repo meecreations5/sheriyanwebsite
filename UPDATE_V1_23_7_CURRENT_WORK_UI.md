@@ -1,0 +1,1 @@
+V1.23.7: remove generated homepage Current Work card captions; Bespoke Current Work reuses Past Work archive heading, card, overlay and viewer styling while retaining horizontal scrolling. No CMS changes. Browser verification pending.
