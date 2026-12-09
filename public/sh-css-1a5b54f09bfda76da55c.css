@@ -1,99 +1,3 @@
-/* NEW DROP — Chapter 06. A single editorial image and one changing fashion image,
-   inspired by the reference's monumental two-column composition.
-   These visuals are existing SHANERYN campaign assets; no product availability is implied. */
-.new-drop {
-  --nd-bg: #f7f6f5;
-  --nd-fg: #272329;
-  --nd-muted: #706870;
-  --nd-subtle: #927f8c;
-  --nd-line: #ddd4d9;
-  --nd-accent: #a6066a;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  width: 100%;
-  min-height: 625px;
-  height: clamp(625px, 80svh, 780px);
-  overflow: hidden;
-  background: var(--nd-bg);
-}
-.new-drop-editorial { position: relative; isolation: isolate; min-width: 0; overflow: hidden; background: #36252d; }
-.new-drop-editorial > img { width: 100%; height: 100%; object-fit: cover; object-position: center 34%; transition: transform 1.4s cubic-bezier(.2,.75,.25,1); }
-.new-drop-editorial:hover > img { transform: scale(1.025); }
-.new-drop-editorial::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg,rgba(16,10,15,.26) 0%,transparent 26%,transparent 65%,rgba(18,12,17,.46) 100%); }
-.new-drop-image-top { position:absolute;z-index:1;top:36px;left:clamp(26px,3.9vw,58px);font-size:9px;letter-spacing:.24em;font-weight:600;color:var(--sh-text-primary,#F2EEE6); }
-.new-drop-image-bottom { position:absolute;z-index:1;bottom:30px;left:clamp(26px,3.9vw,58px);right:clamp(26px,3.9vw,58px);display:flex;gap:14px;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:.18em;color:var(--sh-text-primary,#F2EEE6); }
-.new-drop-image-bottom span:last-child { opacity:.7; }
-.new-drop-showcase { min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--nd-bg);color:var(--nd-fg);padding:clamp(34px,4.2vw,62px) clamp(28px,4.15vw,68px) 31px; }
-.new-drop-heading { flex-shrink:0;text-align:center; }
-.new-drop-kicker { display:block;font-size:9px;font-weight:600;letter-spacing:.23em;color:var(--nd-subtle); }
-.new-drop-heading h2 { font:400 clamp(36px,3.35vw,57px)/1.04 var(--serif);letter-spacing:-.018em;color:var(--nd-fg);margin:12px 0 12px; }
-.new-drop-heading h2 em { font-weight:400;font-style:normal; }
-.new-drop-heading p { font-size:11px;line-height:1.65;color:var(--nd-muted);letter-spacing:.012em; }
-.new-drop-viewer { flex:1;min-height:0;display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:2px;margin:6px -14px 0;outline-offset:-2px; }
-.new-drop-image-wrap { min-width:0;min-height:0;height:100%;max-height:480px;display:flex;align-items:center;justify-content:center;overflow:hidden; }
-.new-drop-image-wrap img { display:block;width:auto;height:93%;max-width:min(100%,355px);max-height:475px;object-fit:contain;object-position:center center;
-  -webkit-mask-image:radial-gradient(ellipse 71% 70% at 50% 49%,#000 62%,transparent 100%);
-  mask-image:radial-gradient(ellipse 71% 70% at 50% 49%,#000 62%,transparent 100%);
-  transition:opacity .3s ease,transform .6s cubic-bezier(.2,.7,.3,1); }
-.new-drop-image-wrap img.is-changing { opacity:.15;transform:translateY(7px) scale(.985); }
-.new-drop-arrow { width:40px;height:46px;padding:0;display:grid;place-items:center;border:0;background:transparent;color:var(--nd-fg);transition:color .2s,transform .2s;touch-action:manipulation; }
-.new-drop-arrow svg { width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round; }
-.new-drop-prev:hover { transform:translateX(-3px);color:var(--nd-accent); }
-.new-drop-next:hover { transform:translateX(3px);color:var(--nd-accent); }
-.new-drop-arrow:focus-visible,.new-drop-viewer:focus-visible { outline:2px solid var(--nd-accent);outline-offset:2px; }
-.new-drop-foot { min-height:62px;border-top:1px solid var(--nd-line);display:flex;justify-content:space-between;align-items:center;gap:15px;padding-top:20px; }
-.new-drop-identity { display:flex;flex-direction:column;gap:6px;min-width:0; }
-.new-drop-count { font-size:9px;font-weight:600;letter-spacing:.18em;color:var(--nd-subtle);font-variant-numeric:tabular-nums; }
-.new-drop-look-title { font-size:10px;font-weight:600;letter-spacing:.16em;color:var(--nd-fg); }
-.new-drop-links { display:flex;align-items:center;gap:25px;flex-wrap:wrap;justify-content:flex-end; }
-.new-drop-enquire,.new-drop-collection-link { border:0;background:none;border-bottom:1px solid currentColor;color:var(--nd-fg);display:inline-flex;align-items:center;gap:9px;padding:5px 0 6px;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transition:color .2s; }
-.new-drop-enquire:hover,.new-drop-collection-link:hover { color:var(--nd-accent); }
-html[data-color-mode="inverse"] .new-drop {
-  --nd-bg:#201a23;
-  --nd-fg:#f3e9ef;
-  --nd-muted:var(--sh-text-secondary,#A8A398);
-  --nd-subtle:#d2a4bc;
-  --nd-line:#524151;
-  --nd-accent:#e6aaca;
-}
-/* Original Signature Blush is warmer; Original White Gallery remains cool-white. */
-html[data-color-mode="original"] body.theme-blush .new-drop { --nd-bg:#fbf2f8;--nd-fg:#30232c;--nd-line:#eadce5; }
-@media (max-width:1100px) and (min-width:721px) {
-  .new-drop { height:680px; }
-  .new-drop-showcase { padding-left:31px;padding-right:31px; }
-  .new-drop-heading h2 { font-size:clamp(38px,4vw,50px); }
-  .new-drop-links { gap:15px; }
-  .new-drop-image-wrap img { height:87%; }
-}
-@media (max-width:720px) {
-  .new-drop { display:flex;flex-direction:column;height:auto;min-height:0; }
-  .new-drop-editorial { height:clamp(335px,98vw,470px);flex:none; }
-  .new-drop-editorial > img { object-position:center 28%; }
-  .new-drop-image-top { top:23px;left:21px;font-size:8px; }
-  .new-drop-image-bottom { bottom:19px;left:21px;right:21px;font-size:8px; }
-  .new-drop-showcase { padding:37px 24px 31px;min-height:560px; }
-  .new-drop-heading h2 { font-size:45px;margin-top:11px; }
-  .new-drop-heading p { max-width:270px;margin-inline:auto;font-size:11px; }
-  .new-drop-viewer { margin:10px -12px 0; min-height:325px;grid-template-columns:33px minmax(0,1fr) 33px; }
-  .new-drop-arrow { width:33px;height:44px; }
-  .new-drop-image-wrap { max-height:370px; }
-  .new-drop-image-wrap img { max-height:355px;max-width:245px;height:91%; }
-  .new-drop-foot { min-height:69px;align-items:flex-end; }
-  .new-drop-links { gap:15px; }
-  .new-drop-enquire,.new-drop-collection-link { font-size:8px; }
-}
-@media (max-width:410px) {
-  .new-drop-showcase { padding-left:19px;padding-right:19px; }
-  .new-drop-heading h2 { font-size:42px; }
-  .new-drop-links { gap:10px; }
-}
-@media (max-width:350px) {
-  .new-drop-foot { flex-wrap:wrap;align-items:flex-start; }
-  .new-drop-links { justify-content:flex-start; }
-  .new-drop-editorial { height:320px; }
-}
-@media (prefers-reduced-motion:reduce) { .new-drop-image-wrap img,.new-drop-editorial > img,.new-drop-arrow { transition:none!important; } }
-
 /* SHANERYN approved visual language / dedicated editorial pages. No logo artwork altered. */
 body { --ep-bg:#fdfbfc; --ep-ink:#2a2228; --ep-sub:#73616b; --ep-quiet:#f7f3f5; --ep-panel:#fff; --ep-hair:#e6dce2; --ep-accent:#a6066a; --ep-image-caption:var(--sh-text-primary,#F2EEE6); }
 html[data-color-mode="inverse"] body { --ep-bg:#17141b; --ep-ink:var(--sh-text-primary,#F2EEE6); --ep-sub:var(--sh-text-secondary,#A8A398); --ep-quiet:#221c25; --ep-panel:#201a23; --ep-hair:#493845; --ep-accent:#d99dbc; --ep-image-caption:var(--sh-text-primary,#F2EEE6); }
@@ -492,6 +396,49 @@ html[data-color-mode="inverse"] .hero::before {background:linear-gradient(90deg,
  .nav-right{justify-content:flex-end}
 }
 html[data-color-mode="inverse"] .nav-right a.active {color:#e7b7cd}
+
+/* SHANERYN Collections v4.4 — product photography must never be cropped.
+   Scoped to the Collections index to preserve the approved homepage and detail pages. */
+body[data-page="collections"] .look-grid { align-items: start; }
+body[data-page="collections"] .look-card { min-width: 0; align-self: start; }
+body[data-page="collections"] .look-image-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  overflow: hidden;
+  line-height: 0;
+}
+body[data-page="collections"] .look-image-btn img {
+  position: static !important;
+  display: block;
+  width: 100%;
+  height: auto !important;
+  min-height: 0;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  transform: none !important;
+  filter: none;
+  transition: opacity .35s ease;
+}
+body[data-page="collections"] .look-image-btn:hover img { transform: none !important; filter: none; opacity: .95; }
+body[data-page="collections"] .look-image-btn::after { pointer-events: none; }
+body[data-page="collections"] .look-heart { z-index: 3; }
+body[data-page="collections"] .collections-main { padding-top: clamp(54px, 6vw, 92px); }
+body[data-page="collections"] .collections-top { margin-bottom: 24px; }
+@media (max-width: 720px) {
+  body[data-page="collections"] .look-grid { gap: 35px 12px; }
+  body[data-page="collections"] .look-image-btn { height: auto !important; }
+  body[data-page="collections"] .look-info { align-items: flex-start; }
+  body[data-page="collections"] .look-info h3 { font-size: clamp(19px, 5vw, 24px); }
+  body[data-page="collections"] .look-info p { line-height: 1.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="collections"] .look-image-btn img { transition: none; }
+}
 
 /* SHANERYN V4.7 / Desktop UI and UX refinement.
    Applies a consistent editorial system without redesigning approved chapters.
@@ -2285,6 +2232,34 @@ body[data-page="contact-page"] .v64-garment-field{display:block;margin:12px 0;}
  body[data-page="bespoke-page"] .v64-measure-wrap{padding:28px 0 45px;}
 }
 
+/* SHANERYN V6.5 - product studio photographs only on the two collection pages.
+   Preserve the full outfit, including garment hems and shoes, at every viewport. */
+body[data-page="collections"] .collection-hero-image {
+  object-fit:contain!important;
+  object-position:center center!important;
+  background:#efebeb;
+}
+body[data-page="collection-edit"] .ep-collection-image {
+  background:#efebeb;
+}
+body[data-page="collection-edit"] .ep-collection-image>img {
+  object-fit:contain!important;
+  object-position:center center!important;
+}
+body[data-page="collection-edit"] .ep-card>a {
+  aspect-ratio:2/3;
+  background:#f1eeee;
+}
+body[data-page="collection-edit"] .ep-card img {
+  object-fit:contain!important;
+  object-position:center center!important;
+}
+@media(max-width:720px){
+  body[data-page="collections"] .collection-hero-image {object-fit:contain!important;}
+  body[data-page="collection-edit"] .ep-card>a {aspect-ratio:auto;}
+  body[data-page="collection-edit"] .ep-collection-image>img {display:block;position:static;width:100%;height:auto!important;object-fit:contain!important;}
+}
+
 /* V6.6 social footer; matches the approved inverse-only SHANERYN palette. */
 .site-footer .v66-social {
   display:flex; justify-content:center; align-items:center; flex-wrap:wrap;
@@ -2312,130 +2287,6 @@ body[data-page="contact-page"] .v64-garment-field{display:block;margin:12px 0;}
   .site-footer .v66-social-icon {transition:none;}
   .site-footer a.v66-social-icon:hover {transform:none;}
 }
-
-/* SHANERYN V6.7 | Private appointment and Contact Us social row.
-   Intentionally inherits the approved inverse-only palette. */
-body[data-page="contact-page"] .v67-appointment-jump {
-  display:inline-flex; align-items:center; justify-content:space-between; gap:18px;
-  margin:0 0 34px; padding:12px 0; width:max-content; max-width:100%;
-  text-decoration:none; font:600 11px/1.4 var(--sans); letter-spacing:.16em;
-  border-bottom:1px solid var(--ep-accent); color:var(--ep-ink);
-}
-body[data-page="contact-page"] .v67-appointment-jump:hover,
-body[data-page="contact-page"] .v67-appointment-jump:focus-visible{color:var(--ep-accent);}
-body[data-page="contact-page"] .v67-appointment-section {
-  background:var(--ep-quiet); color:var(--ep-ink); border-top:1px solid var(--ep-hair);
-  border-bottom:1px solid var(--ep-hair); scroll-margin-top:85px;
-}
-body[data-page="contact-page"] .v67-appointment-layout {
-  display:grid; grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);
-  gap:clamp(42px,7vw,120px); padding-top:clamp(66px,8vw,126px);
-  padding-bottom:clamp(66px,8vw,126px); align-items:start;
-}
-body[data-page="contact-page"] .v67-book-editorial{position:relative;min-width:0;}
-body[data-page="contact-page"] .v67-book-editorial h2 {
-  font:400 clamp(55px,6.1vw,108px)/1.01 var(--serif); letter-spacing:-.052em;
-  margin:23px 0 32px; overflow-wrap:anywhere;
-}
-body[data-page="contact-page"] .v67-book-editorial h2 em{font-weight:400;color:var(--ep-accent);}
-body[data-page="contact-page"] .v67-book-editorial>p:not(.v67-book-note){
-  font:400 clamp(14px,1.2vw,17px)/1.95 var(--sans);color:var(--ep-sub);max-width:415px;
-}
-body[data-page="contact-page"] .v67-book-signature {
-  font:400 clamp(100px,18vw,245px)/.8 var(--serif); color:var(--ep-accent);
-  opacity:.12; margin:30px 0 -15px; user-select:none;
-}
-body[data-page="contact-page"] .v67-book-note {
-  border-left:2px solid var(--ep-accent); padding:4px 0 4px 20px;
-  max-width:400px; color:var(--ep-sub); font:400 13px/1.9 var(--sans);
-}
-body[data-page="contact-page"] .v67-appointment-form {
-  padding:clamp(28px,3vw,52px); border:1px solid var(--ep-hair);
-  background:var(--ep-panel); min-width:0;
-}
-body[data-page="contact-page"] .v67-appointment-form>.ep-kicker {display:block;margin-bottom:28px;}
-body[data-page="contact-page"] .v67-book-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;}
-body[data-page="contact-page"] .v67-appointment-form label {
-  display:flex;flex-direction:column; gap:10px; min-width:0;
-  margin-bottom:26px; color:var(--ep-ink);
-  font:600 11px/1.5 var(--sans); letter-spacing:.08em; text-transform:uppercase;
-}
-body[data-page="contact-page"] .v67-appointment-form label>span {display:inline;color:var(--ep-accent);}
-body[data-page="contact-page"] .v67-appointment-form input,
-body[data-page="contact-page"] .v67-appointment-form select,
-body[data-page="contact-page"] .v67-appointment-form textarea {
-  box-sizing:border-box;min-width:0;width:100%;border-radius:0;
-  border:0;border-bottom:1px solid var(--ep-hair);background:transparent;
-  color:var(--ep-ink);min-height:50px;padding:12px 16px;
-  font:400 15px/1.4 var(--sans); letter-spacing:normal; text-transform:none;
-  outline:none;color-scheme:dark;
-}
-body[data-page="contact-page"] .v67-appointment-form select option {background:var(--ep-panel);color:var(--ep-ink);}
-body[data-page="contact-page"] .v67-appointment-form input::placeholder,
-body[data-page="contact-page"] .v67-appointment-form textarea::placeholder{color:var(--ep-sub);opacity:.77;}
-body[data-page="contact-page"] .v67-appointment-form :is(input,select,textarea):focus-visible {
-  border-bottom-color:var(--ep-accent);outline:2px solid var(--ep-accent);outline-offset:4px;
-}
-body[data-page="contact-page"] .v67-appointment-form :is(input,select,textarea)[aria-invalid="true"] {border-bottom-color:#dc6e84;}
-body[data-page="contact-page"] .v67-appointment-form textarea {min-height:105px;resize:vertical;line-height:1.65;}
-body[data-page="contact-page"] .v67-book-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:8px 0 8px;}
-body[data-page="contact-page"] .v67-book-actions .ep-solid-btn{min-height:54px;}
-body[data-page="contact-page"] .v67-appointment-status {min-height:1.8em;font:400 13px/1.65 var(--sans);color:var(--ep-accent);margin:10px 0;}
-body[data-page="contact-page"] .v67-appointment-form>.ep-smallnote{margin:14px 0 0;}
-/* Contact page now uses the exact same social icons as the footer. */
-body[data-page="contact-page"] .v67-contact-social {
-  display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:20px 0 14px;
-}
-body[data-page="contact-page"] .v67-contact-social .v66-social-icon {
-  box-sizing:border-box;width:47px;height:47px;flex:0 0 47px;
-  display:inline-flex;align-items:center;justify-content:center;
-  color:#e6becf;background:transparent;border:1px solid #66505e;
-  border-radius:50%;text-decoration:none;
-  transition:color .2s,border-color .2s,background-color .2s,transform .2s;
-}
-body[data-page="contact-page"] .v67-contact-social .v66-social-icon svg {
-  display:block;width:21px;height:21px;fill:none;stroke:currentColor;
-  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
-}
-body[data-page="contact-page"] .v67-contact-social a.v66-social-icon:hover{
-  color:#f3c5df;border-color:#cc619e;background:#382531;transform:translateY(-2px);
-}
-body[data-page="contact-page"] .v67-contact-social a.v66-social-icon:focus-visible{
-  outline:2px solid #eb9ac5;outline-offset:4px;
-}
-body[data-page="contact-page"] .v67-contact-social .v66-social-icon.is-pending{opacity:.56;cursor:default;}
-body[data-page="contact-page"] .v67-social-note {max-width:280px;font-size:12px;line-height:1.65;color:var(--ep-sub);}
-body[data-page="contact-page"] .v67-email-pending {color:var(--ep-sub);font:400 16px/1.6 var(--sans);margin:8px 0 38px;}
-body[data-page="contact-page"] #v67-contact-email .cv3-email{margin-bottom:42px;}
-@media(max-width:1000px){
- body[data-page="contact-page"] .v67-appointment-layout{gap:40px;}
- body[data-page="contact-page"] .v67-book-grid{gap:2px 16px;}
- body[data-page="contact-page"] .v67-appointment-form{padding:25px;}
-}
-@media(max-width:767px){
- body[data-page="contact-page"] .v67-appointment-layout{grid-template-columns:1fr;gap:30px;padding-top:75px;padding-bottom:75px;}
- body[data-page="contact-page"] .v67-book-editorial h2{font-size:clamp(58px,12vw,80px);margin:18px 0 21px;}
- body[data-page="contact-page"] .v67-book-signature{display:none;}
- body[data-page="contact-page"] .v67-book-note{margin:22px 0 8px;}
- body[data-page="contact-page"] .v67-book-grid{gap:0 16px;}
- body[data-page="contact-page"] .v67-appointment-form{padding:25px 22px;}
-}
-@media(max-width:480px){
- body[data-page="contact-page"] .v67-book-grid{grid-template-columns:1fr;}
- body[data-page="contact-page"] .v67-appointment-form{padding:23px 17px;}
- body[data-page="contact-page"] .v67-appointment-section{scroll-margin-top:65px;}
- body[data-page="contact-page"] .v67-book-actions{align-items:flex-start;flex-direction:column;gap:16px;}
- body[data-page="contact-page"] .v67-book-actions .ep-solid-btn{width:100%;}
-}
-@media(prefers-reduced-motion:reduce){
- body[data-page="contact-page"] .v67-contact-social .v66-social-icon{transition:none;}
- body[data-page="contact-page"] .v67-contact-social a.v66-social-icon:hover{transform:none;}
-}
-
-/* V1.20.15: existing contact panel only; do not change form controls. */
-.cv3-contact-info .sh1215-contact-channel>a {font:400 18px/1.5 var(--sans);overflow-wrap:anywhere;width:fit-content;}
-.cv3-contact-info [hidden] {display:none!important;}
-@media(max-width:767px){.cv3-contact-info .sh1215-contact-channel>a {font-size:16px;}}
 
 /* SHANERYN V6.9 — Inner-page mobile refinements.
    Intentionally never loaded on index.html: approved homepage mobile UI is untouched. */
@@ -2628,6 +2479,35 @@ body[data-page="bespoke-page"] .v69-bespoke-shortcuts a:focus-visible{
 .cms-curated-name strong{font-size:15px;font-weight:500}
 .cms-curated-name small{font-size:11px;color:#dc99b9}
 @media(max-width:620px){.cms-curated-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cms-curated-name{display:block;padding:10px}.cms-curated-name strong,.cms-curated-name small{display:block}.cms-curated-name small{margin-top:5px}}
+
+/* SHANERYN V1.18.15 — optional product prices on collection listing cards only. */
+body[data-page="collections"] .look-info p.catalogue-price {
+  margin: 8px 0 0;
+  font: 500 clamp(12px, 1.05vw, 14px)/1.45 var(--sans, sans-serif);
+  letter-spacing: .035em;
+  text-transform: none;
+  color: var(--ep-ink, #302631);
+}
+html[data-color-mode="inverse"] body[data-page="collections"] .look-info p.catalogue-price {
+  color: var(--sh-text-primary,#F2EEE6);
+}
+body[data-page="collection-edit"] .ep-card-caption p.ep-card-price {
+  margin: 7px 0 0;
+  font: 500 clamp(12px, 1.05vw, 14px)/1.45 var(--sans, sans-serif);
+  letter-spacing: .035em;
+  text-transform: none;
+  color: var(--ep-ink, #302631);
+}
+html[data-color-mode="inverse"] body[data-page="collection-edit"] .ep-card-caption p.ep-card-price {
+  color: var(--sh-text-primary,#F2EEE6);
+}
+@media(max-width:720px){
+  body[data-page="collections"] .look-info p.catalogue-price,
+  body[data-page="collection-edit"] .ep-card-caption p.ep-card-price {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
 
 /* SHANERYN | Final Client Feedback | 25 November 2026 | v1.19.0
    Additional selectors are scoped to the final changes and loaded after the approved design. */
@@ -3334,92 +3214,6 @@ body[data-page="styling-services"] .v119-service-option .sh1209-service-image{di
 body[data-page="styling-services"] .v119-service-editorial p,
 body[data-page="styling-services"] .v119-service-context{font-size:var(--sh-copy-size,18px);line-height:1.65;color:#e1d4db;}
 
-/* SHANERYN v1.19.3: independent clothing and accessory collections.
-   Keep garments and accessories at their natural height: no patch-like frames. */
-body[data-page="accessories"] .v1193-accessory-card img,
-body[data-page="accessories"] .v1193-collection-card img,
-body[data-page="accessories"] .v1193-product-photos img,
-body[data-page="accessories"] .v1193-related-look img{
-  width:100%!important;height:auto!important;max-height:none!important;
-  aspect-ratio:auto!important;object-fit:contain!important;object-position:center top;
-  display:block;border:0!important;box-shadow:none!important;background:transparent!important;
-}
-body[data-page="accessories"] .v119-accessory-grid{align-items:start!important;gap:36px 24px!important}
-body[data-page="accessories"] .v1193-accessory-card{align-self:start;min-width:0}
-body[data-page="accessories"] .v1193-accessory-card>a{display:block;line-height:0}
-body[data-page="accessories"] .v1193-accessory-card-caption{padding:13px 0 16px}
-body[data-page="accessories"] .v1193-accessory-card h3{font:400 clamp(23px,2.2vw,32px)/1.16 var(--serif,Georgia,serif);margin:0 0 8px}
-body[data-page="accessories"] .v1193-accessory-card h3 a{color:inherit;text-decoration:none}
-body[data-page="accessories"] .v1193-accessory-card .v119-accessory-price{font:500 14px/1.4 var(--sans,Arial,sans-serif);margin:0 0 12px}
-body[data-page="accessories"] .v1193-accessory-card p:not(.v119-accessory-price){font-size:12px;color:#d9c9d3}
-body[data-page="accessories"] .v1193-view-link{font:600 10px/1.5 var(--sans,Arial,sans-serif);letter-spacing:.1em;text-decoration:none;border-bottom:1px solid #b4a2ad;padding-bottom:5px;color:var(--sh-text-primary,#F2EEE6);display:inline-block;margin-top:12px}
-body[data-page="accessories"] .v1193-accessory-navigation{padding:36px 0 20px;background:#211a23}
-body[data-page="accessories"] .v1193-accessory-navigation h2{font:400 clamp(34px,4vw,54px)/1.1 var(--serif,Georgia,serif);margin:10px 0 24px}
-body[data-page="accessories"] .v1193-collection-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:28px;align-items:start}
-body[data-page="accessories"] .v1193-collection-card{text-decoration:none;color:var(--sh-text-primary,#F2EEE6);display:block}
-body[data-page="accessories"] .v1193-collection-card img{margin-bottom:14px}
-body[data-page="accessories"] .v1193-collection-card span{display:block;font:400 clamp(24px,2.7vw,36px)/1.2 var(--serif,Georgia,serif)}
-body[data-page="accessories"] .v1193-category-nav{padding:35px 0 12px;border-bottom:1px solid #4a3946}
-body[data-page="accessories"] .v1193-category-links{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 0}
-body[data-page="accessories"] .v1193-category-links a{padding:10px 16px;border:1px solid #786476;text-decoration:none;color:var(--sh-text-primary,#F2EEE6);font:600 11px/1.5 var(--sans,Arial,sans-serif);letter-spacing:.05em}
-body[data-page="accessories"] .v1193-category-links a:hover{background:#e8d4df;color:#211a23}
-body[data-page="accessories"] .v1193-back{padding-top:23px}
-body[data-page="accessories"] .v1193-back a{color:#eecbdc;text-decoration:none;font:600 11px var(--sans,Arial,sans-serif);letter-spacing:.08em}
-body[data-page="accessories"] .v1193-accessory-detail{padding:64px 0 110px}
-body[data-page="accessories"] .v1193-accessory-detail-inner{width:min(1330px,calc(100% - 64px));margin:0 auto}
-body[data-page="accessories"] .v1193-breadcrumb{font:600 10px/1.5 var(--sans,Arial,sans-serif);text-transform:uppercase;letter-spacing:.1em;color:#dcabc6;margin-bottom:38px}
-body[data-page="accessories"] .v1193-breadcrumb a{color:inherit;text-decoration:none}
-body[data-page="accessories"] .v1193-product-detail-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);gap:clamp(24px,5vw,74px);align-items:start}
-body[data-page="accessories"] .v1193-product-photos{display:grid;gap:24px;align-items:start}
-body[data-page="accessories"] .v1193-product-info{position:sticky;top:120px}
-body[data-page="accessories"] .v1193-product-info h1{font:400 clamp(42px,5.4vw,75px)/1.06 var(--serif,Georgia,serif);margin:14px 0 26px}
-body[data-page="accessories"] .v1193-links{font:500 12px/1.7 var(--sans,Arial,sans-serif);color:#dfbdce;margin-bottom:18px}
-body[data-page="accessories"] .v1193-links a{color:inherit}
-body[data-page="accessories"] .v1193-price{font:500 24px/1.4 var(--sans,Arial,sans-serif);margin:24px 0}
-body[data-page="accessories"] .v1193-sku{color:#debdce;font-size:11px;letter-spacing:.1em}
-body[data-page="accessories"] .v1193-description{font:400 15px/1.8 var(--sans,Arial,sans-serif);color:#e3d3df;white-space:normal;margin-bottom:30px}
-body[data-page="accessories"] .v1193-note{font-size:11px;color:#d5c4cf;margin:14px 0}
-body[data-page="accessories"] .v1193-related{padding:80px 0 20px}
-body[data-page="accessories"] .v1193-related h2{font:400 48px/1.15 var(--serif,Georgia,serif);margin:10px 0 26px}
-body[data-page="accessories"] .v1193-related-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:26px}
-body[data-page="accessories"] .v1193-related-look{color:inherit;text-decoration:none}
-body[data-page="accessories"] .v1193-related-look span{font:400 24px/1.4 var(--serif,Georgia,serif);display:block;margin:12px 0}
-@media(max-width:840px){
- body[data-page="accessories"] .v1193-product-detail-grid{grid-template-columns:1fr;gap:30px}
- body[data-page="accessories"] .v1193-product-info{position:static}
- body[data-page="accessories"] .v1193-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- body[data-page="accessories"] .v1193-accessory-detail-inner{width:calc(100% - 34px)}
- body[data-page="accessories"] .v1193-accessory-detail{padding-top:38px}
-}
-@media(max-width:540px){
- body[data-page="accessories"] .v1193-collection-cards{grid-template-columns:1fr}
- body[data-page="accessories"] .v119-accessory-grid{grid-template-columns:1fr!important;gap:22px!important}
- body[data-page="accessories"] .v1193-related-grid{gap:14px}
- body[data-page="accessories"] .v1193-related-look span{font-size:20px}
- body[data-page="accessories"] .v1193-accessory-navigation{padding-top:25px}
-}
-
-body[data-page="look"] .v1193-look-accessory-link{display:block;line-height:0}
-body[data-page="look"] .v1193-look-accessory-link img{height:auto;aspect-ratio:auto;object-fit:contain}
-body[data-page="look"] .v1193-look-accessory-cta{font:600 10px/1.5 var(--sans,Arial,sans-serif);color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px;align-self:flex-start}
-/* Optional featured clothing collections live within the approved home chapter. */
-body[data-page="home"] .v1193-home-curated,body[data-page="index"] .v1193-home-curated{padding:32px 0 10px}
-.v1193-home-curated>.eyebrow{font-size:12px;letter-spacing:.15em;margin-bottom:20px}
-.v1193-home-curated-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:22px;align-items:start}
-.v1193-home-curated-grid a{color:inherit;text-decoration:none;display:block}
-.v1193-home-curated-grid img{display:block;width:100%;height:auto;aspect-ratio:auto;max-height:none;object-fit:contain;background:transparent}
-.v1193-home-curated-grid span{display:block;margin-top:12px;font:400 clamp(22px,2.6vw,32px)/1.25 var(--serif,Georgia,serif)}
-.v1193-home-curated-grid small{font-size:14px;color:#d0a5c0}
-
-body[data-page="accessories"] .v1193-category-links .v1193-category-cover{border:0;padding:0;max-width:220px;flex:1 1 190px}
-body[data-page="accessories"] .v1193-category-cover img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;background:transparent}
-body[data-page="accessories"] .v1193-category-cover span{display:block;padding:10px 0;font:400 22px/1.2 var(--serif,Georgia,serif)}
-
-/* V1.20.17: Accessories pre-launch placeholder, using the approved heading scale. */
-body[data-page="accessories"] .sh-accessories-coming-soon {padding:clamp(42px,7vw,90px) 16px;text-align:center;}
-html body[data-page="accessories"] .shaneryn-public-site .sh-accessories-coming-soon h2 {font-family:var(--serif,Georgia,serif)!important;font-weight:500!important;font-size:clamp(30px,4vw,48px)!important;line-height:1.12!important;margin:0;}
-@media(max-width:767px){html body[data-page="accessories"] .shaneryn-public-site .sh-accessories-coming-soon h2{font-size:32px!important;}}
-
 /* V1.20: isolated mobile overrides and the approved desktop photo-strip inset. */
 .sh120-nav,.sh120-footer-toggle,.sh120-filter-close,.sh120-filter-shade,.sh120-share,.sh120-sort,.sh120-zoom-controls,.sh120-whatsapp{display:none}
 @media(min-width:768px){body[data-page="look"] .v119-detail-photos{box-sizing:border-box;padding-inline:clamp(32px,4vw,64px)!important;}body[data-page="look"] .v119-detail-photos .v119-horizontal-media{gap:24px!important;}}
@@ -3802,6 +3596,11 @@ html body[data-page="story-page"] .shaneryn-public-site .v63-story-founder .shan
 
 .site-footer .sh1224-footer-location a svg{width:16px;height:16px;vertical-align:middle;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.5}
 @media(max-width:767px){body[data-page] .site-footer .sh1224-footer-location.sh120-collapsed>:not(h4){display:block!important}.site-footer .sh1224-footer-location .sh120-footer-toggle{pointer-events:none}.site-footer .sh1224-footer-location .sh120-footer-heading{display:block!important}.site-footer .sh1224-footer-location .sh120-footer-toggle{display:none!important}}
+
+/* V1.23.8: homepage founder body copy uses the existing Our Story size controls.
+   Do not resize the decorative title, greeting, signature or sign-off. */
+html body[data-page="home"] .shaneryn-public-site .founder-v55 .founder-letter p:not(.founder-lotsa){font-size:var(--sh-founder-desktop,16px)!important}
+@media(max-width:767px){html body[data-page="home"] .shaneryn-public-site .founder-v55 .founder-letter p:not(.founder-lotsa){font-size:var(--sh-founder-mobile,14px)!important}}
 
 /* Keep the approved background and copy composition; layer the film above its poster. */
 #film[data-sh-home-film] .sh-home-film-poster,#film[data-sh-home-film] .sh-home-film-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}

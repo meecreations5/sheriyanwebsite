@@ -3431,6 +3431,11 @@ html body[data-page="story-page"] .shaneryn-public-site .v63-story-founder .shan
 .site-footer .sh1224-footer-location a svg{width:16px;height:16px;vertical-align:middle;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.5}
 @media(max-width:767px){body[data-page] .site-footer .sh1224-footer-location.sh120-collapsed>:not(h4){display:block!important}.site-footer .sh1224-footer-location .sh120-footer-toggle{pointer-events:none}.site-footer .sh1224-footer-location .sh120-footer-heading{display:block!important}.site-footer .sh1224-footer-location .sh120-footer-toggle{display:none!important}}
 
+/* V1.23.8: homepage founder body copy uses the existing Our Story size controls.
+   Do not resize the decorative title, greeting, signature or sign-off. */
+html body[data-page="home"] .shaneryn-public-site .founder-v55 .founder-letter p:not(.founder-lotsa){font-size:var(--sh-founder-desktop,16px)!important}
+@media(max-width:767px){html body[data-page="home"] .shaneryn-public-site .founder-v55 .founder-letter p:not(.founder-lotsa){font-size:var(--sh-founder-mobile,14px)!important}}
+
 /* Keep the approved background and copy composition; layer the film above its poster. */
 #film[data-sh-home-film] .sh-home-film-poster,#film[data-sh-home-film] .sh-home-film-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 #film[data-sh-home-film] .sh-home-film-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity .25s ease;pointer-events:none}

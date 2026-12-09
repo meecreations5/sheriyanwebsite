@@ -2313,290 +2313,100 @@ body[data-page="contact-page"] .v64-garment-field{display:block;margin:12px 0;}
   .site-footer a.v66-social-icon:hover {transform:none;}
 }
 
-/* SHANERYN V6.7 | Private appointment and Contact Us social row.
-   Intentionally inherits the approved inverse-only palette. */
-body[data-page="contact-page"] .v67-appointment-jump {
-  display:inline-flex; align-items:center; justify-content:space-between; gap:18px;
-  margin:0 0 34px; padding:12px 0; width:max-content; max-width:100%;
-  text-decoration:none; font:600 11px/1.4 var(--sans); letter-spacing:.16em;
-  border-bottom:1px solid var(--ep-accent); color:var(--ep-ink);
+/* SHANERYN V6.8 / Our Story: Vision & Mission
+   Purposefully scoped: the homepage Founder and other pages are unchanged. */
+body[data-page="story-page"] .v68-purpose {
+  isolation: isolate;
+  position: relative;
+  background: #1d171f;
+  color: var(--sh-text-primary,#F2EEE6);
+  border-top: 1px solid rgba(255,255,255,.11);
+  border-bottom: 1px solid rgba(255,255,255,.11);
+  padding: clamp(78px, 7.6vw, 124px) 0 clamp(84px, 8.3vw, 138px);
+  scroll-margin-top: 76px;
 }
-body[data-page="contact-page"] .v67-appointment-jump:hover,
-body[data-page="contact-page"] .v67-appointment-jump:focus-visible{color:var(--ep-accent);}
-body[data-page="contact-page"] .v67-appointment-section {
-  background:var(--ep-quiet); color:var(--ep-ink); border-top:1px solid var(--ep-hair);
-  border-bottom:1px solid var(--ep-hair); scroll-margin-top:85px;
+body[data-page="story-page"] .v68-purpose-inner {
+  width: min(1320px,calc(100% - 112px));
+  max-width: 1320px;
 }
-body[data-page="contact-page"] .v67-appointment-layout {
-  display:grid; grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);
-  gap:clamp(42px,7vw,120px); padding-top:clamp(66px,8vw,126px);
-  padding-bottom:clamp(66px,8vw,126px); align-items:start;
+body[data-page="story-page"] .v68-purpose-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 32px;
+  margin: 0 0 clamp(48px,5vw,78px);
 }
-body[data-page="contact-page"] .v67-book-editorial{position:relative;min-width:0;}
-body[data-page="contact-page"] .v67-book-editorial h2 {
-  font:400 clamp(55px,6.1vw,108px)/1.01 var(--serif); letter-spacing:-.052em;
-  margin:23px 0 32px; overflow-wrap:anywhere;
+body[data-page="story-page"] .v68-purpose-heading .ep-kicker {
+  color: #e8a3c1 !important;
+  padding-bottom: 10px;
+  flex: 0 0 auto;
 }
-body[data-page="contact-page"] .v67-book-editorial h2 em{font-weight:400;color:var(--ep-accent);}
-body[data-page="contact-page"] .v67-book-editorial>p:not(.v67-book-note){
-  font:400 clamp(14px,1.2vw,17px)/1.95 var(--sans);color:var(--ep-sub);max-width:415px;
+body[data-page="story-page"] .v68-purpose-heading h2 {
+  color: var(--sh-text-primary,#F2EEE6);
+  font: 400 clamp(55px, 6.2vw, 98px)/1.04 var(--serif);
+  letter-spacing: -.045em;
+  margin: 0;
+  text-align: right;
 }
-body[data-page="contact-page"] .v67-book-signature {
-  font:400 clamp(100px,18vw,245px)/.8 var(--serif); color:var(--ep-accent);
-  opacity:.12; margin:30px 0 -15px; user-select:none;
+body[data-page="story-page"] .v68-purpose-heading h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: #d9b3c4;
 }
-body[data-page="contact-page"] .v67-book-note {
-  border-left:2px solid var(--ep-accent); padding:4px 0 4px 20px;
-  max-width:400px; color:var(--ep-sub); font:400 13px/1.9 var(--sans);
+body[data-page="story-page"] .v68-purpose-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(26px, 4.2vw, 74px);
 }
-body[data-page="contact-page"] .v67-appointment-form {
-  padding:clamp(28px,3vw,52px); border:1px solid var(--ep-hair);
-  background:var(--ep-panel); min-width:0;
+body[data-page="story-page"] .v68-purpose-card {
+  display: grid;
+  grid-template-columns: 76px minmax(0,1fr);
+  gap: clamp(12px, 2vw, 28px);
+  align-items: start;
+  min-width: 0;
+  padding: clamp(28px,3vw,44px) 0 0;
+  border-top: 1px solid rgba(226,207,219,.36);
 }
-body[data-page="contact-page"] .v67-appointment-form>.ep-kicker {display:block;margin-bottom:28px;}
-body[data-page="contact-page"] .v67-book-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;}
-body[data-page="contact-page"] .v67-appointment-form label {
-  display:flex;flex-direction:column; gap:10px; min-width:0;
-  margin-bottom:26px; color:var(--ep-ink);
-  font:600 11px/1.5 var(--sans); letter-spacing:.08em; text-transform:uppercase;
+body[data-page="story-page"] .v68-purpose-number {
+  font: 400 clamp(50px, 5.2vw, 79px)/.85 var(--serif);
+  letter-spacing: -.055em;
+  color: #897d88;
 }
-body[data-page="contact-page"] .v67-appointment-form label>span {display:inline;color:var(--ep-accent);}
-body[data-page="contact-page"] .v67-appointment-form input,
-body[data-page="contact-page"] .v67-appointment-form select,
-body[data-page="contact-page"] .v67-appointment-form textarea {
-  box-sizing:border-box;min-width:0;width:100%;border-radius:0;
-  border:0;border-bottom:1px solid var(--ep-hair);background:transparent;
-  color:var(--ep-ink);min-height:50px;padding:12px 16px;
-  font:400 15px/1.4 var(--sans); letter-spacing:normal; text-transform:none;
-  outline:none;color-scheme:dark;
+body[data-page="story-page"] .v68-purpose-copy { min-width: 0; }
+body[data-page="story-page"] .v68-purpose-copy h3 {
+  color: #efa7c8;
+  font: 600 clamp(12px,.95vw,14px)/1.6 var(--sans);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  margin: 2px 0 clamp(16px,2vw,26px);
 }
-body[data-page="contact-page"] .v67-appointment-form select option {background:var(--ep-panel);color:var(--ep-ink);}
-body[data-page="contact-page"] .v67-appointment-form input::placeholder,
-body[data-page="contact-page"] .v67-appointment-form textarea::placeholder{color:var(--ep-sub);opacity:.77;}
-body[data-page="contact-page"] .v67-appointment-form :is(input,select,textarea):focus-visible {
-  border-bottom-color:var(--ep-accent);outline:2px solid var(--ep-accent);outline-offset:4px;
+body[data-page="story-page"] .v68-purpose-copy p {
+  color: var(--sh-text-primary,#F2EEE6);
+  font: 400 clamp(29px,2.72vw,47px)/1.25 var(--serif);
+  letter-spacing: -.018em;
+  max-width: 580px;
+  overflow-wrap: break-word;
 }
-body[data-page="contact-page"] .v67-appointment-form :is(input,select,textarea)[aria-invalid="true"] {border-bottom-color:#dc6e84;}
-body[data-page="contact-page"] .v67-appointment-form textarea {min-height:105px;resize:vertical;line-height:1.65;}
-body[data-page="contact-page"] .v67-book-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:8px 0 8px;}
-body[data-page="contact-page"] .v67-book-actions .ep-solid-btn{min-height:54px;}
-body[data-page="contact-page"] .v67-appointment-status {min-height:1.8em;font:400 13px/1.65 var(--sans);color:var(--ep-accent);margin:10px 0;}
-body[data-page="contact-page"] .v67-appointment-form>.ep-smallnote{margin:14px 0 0;}
-/* Contact page now uses the exact same social icons as the footer. */
-body[data-page="contact-page"] .v67-contact-social {
-  display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:20px 0 14px;
+@media (max-width: 900px) {
+  body[data-page="story-page"] .v68-purpose-heading { display:block; margin-bottom:46px; }
+  body[data-page="story-page"] .v68-purpose-heading h2 {margin:15px 0 0; text-align:left; }
+  body[data-page="story-page"] .v68-purpose-grid {gap:32px;}
+  body[data-page="story-page"] .v68-purpose-card {display:block;}
+  body[data-page="story-page"] .v68-purpose-number {display:block; margin-bottom:20px;}
 }
-body[data-page="contact-page"] .v67-contact-social .v66-social-icon {
-  box-sizing:border-box;width:47px;height:47px;flex:0 0 47px;
-  display:inline-flex;align-items:center;justify-content:center;
-  color:#e6becf;background:transparent;border:1px solid #66505e;
-  border-radius:50%;text-decoration:none;
-  transition:color .2s,border-color .2s,background-color .2s,transform .2s;
+@media (max-width: 700px) {
+  body[data-page="story-page"] .v68-purpose {padding:72px 0 82px;}
+  body[data-page="story-page"] .v68-purpose-inner {width:calc(100% - 42px);}
+  body[data-page="story-page"] .v68-purpose-heading {margin-bottom:35px;}
+  body[data-page="story-page"] .v68-purpose-heading h2 {font-size:clamp(51px,11vw,74px);}
+  body[data-page="story-page"] .v68-purpose-grid {grid-template-columns:1fr;gap:46px;}
+  body[data-page="story-page"] .v68-purpose-card {padding-top:26px;}
+  body[data-page="story-page"] .v68-purpose-number {font-size:60px; margin-bottom:15px;}
+  body[data-page="story-page"] .v68-purpose-copy h3 {margin-bottom:15px;}
+  body[data-page="story-page"] .v68-purpose-copy p {font-size:clamp(32px,8.2vw,46px);max-width:610px;line-height:1.28;}
 }
-body[data-page="contact-page"] .v67-contact-social .v66-social-icon svg {
-  display:block;width:21px;height:21px;fill:none;stroke:currentColor;
-  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
-}
-body[data-page="contact-page"] .v67-contact-social a.v66-social-icon:hover{
-  color:#f3c5df;border-color:#cc619e;background:#382531;transform:translateY(-2px);
-}
-body[data-page="contact-page"] .v67-contact-social a.v66-social-icon:focus-visible{
-  outline:2px solid #eb9ac5;outline-offset:4px;
-}
-body[data-page="contact-page"] .v67-contact-social .v66-social-icon.is-pending{opacity:.56;cursor:default;}
-body[data-page="contact-page"] .v67-social-note {max-width:280px;font-size:12px;line-height:1.65;color:var(--ep-sub);}
-body[data-page="contact-page"] .v67-email-pending {color:var(--ep-sub);font:400 16px/1.6 var(--sans);margin:8px 0 38px;}
-body[data-page="contact-page"] #v67-contact-email .cv3-email{margin-bottom:42px;}
-@media(max-width:1000px){
- body[data-page="contact-page"] .v67-appointment-layout{gap:40px;}
- body[data-page="contact-page"] .v67-book-grid{gap:2px 16px;}
- body[data-page="contact-page"] .v67-appointment-form{padding:25px;}
-}
-@media(max-width:767px){
- body[data-page="contact-page"] .v67-appointment-layout{grid-template-columns:1fr;gap:30px;padding-top:75px;padding-bottom:75px;}
- body[data-page="contact-page"] .v67-book-editorial h2{font-size:clamp(58px,12vw,80px);margin:18px 0 21px;}
- body[data-page="contact-page"] .v67-book-signature{display:none;}
- body[data-page="contact-page"] .v67-book-note{margin:22px 0 8px;}
- body[data-page="contact-page"] .v67-book-grid{gap:0 16px;}
- body[data-page="contact-page"] .v67-appointment-form{padding:25px 22px;}
-}
-@media(max-width:480px){
- body[data-page="contact-page"] .v67-book-grid{grid-template-columns:1fr;}
- body[data-page="contact-page"] .v67-appointment-form{padding:23px 17px;}
- body[data-page="contact-page"] .v67-appointment-section{scroll-margin-top:65px;}
- body[data-page="contact-page"] .v67-book-actions{align-items:flex-start;flex-direction:column;gap:16px;}
- body[data-page="contact-page"] .v67-book-actions .ep-solid-btn{width:100%;}
-}
-@media(prefers-reduced-motion:reduce){
- body[data-page="contact-page"] .v67-contact-social .v66-social-icon{transition:none;}
- body[data-page="contact-page"] .v67-contact-social a.v66-social-icon:hover{transform:none;}
-}
-
-/* V1.20.15: existing contact panel only; do not change form controls. */
-.cv3-contact-info .sh1215-contact-channel>a {font:400 18px/1.5 var(--sans);overflow-wrap:anywhere;width:fit-content;}
-.cv3-contact-info [hidden] {display:none!important;}
-@media(max-width:767px){.cv3-contact-info .sh1215-contact-channel>a {font-size:16px;}}
-
-/* SHANERYN V6.9 — Inner-page mobile refinements.
-   Intentionally never loaded on index.html: approved homepage mobile UI is untouched. */
-.v69-filter-toggle{display:none}
-body[data-page="contact-page"] .v69-contact-choices{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
-  margin:23px 0 27px;width:100%;
-}
-body[data-page="contact-page"] .v69-contact-choice{
-  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
-  width:100%;min-width:0;min-height:78px;text-align:left;cursor:pointer;
-  padding:15px 14px;color:var(--ep-ink);background:transparent;
-  border:1px solid var(--ep-hair);border-radius:0;
-  transition:background .2s,border-color .2s;
-}
-body[data-page="contact-page"] .v69-contact-choice strong{
-  font:600 clamp(12px,1vw,14px)/1.4 var(--sans);letter-spacing:.025em;
-}
-body[data-page="contact-page"] .v69-contact-choice>span{
-  font:400 clamp(11px,.85vw,12px)/1.4 var(--sans);color:var(--ep-sub);margin-top:6px;
-}
-body[data-page="contact-page"] .v69-contact-choice:is(:hover,.is-selected){
-  border-color:var(--ep-accent);background:rgba(209,78,145,.10);
-}
-body[data-page="contact-page"] .v69-contact-choice:focus-visible{outline:2px solid var(--ep-accent);outline-offset:3px}
-body[data-page="contact-page"] [data-v69-contact-panel][hidden]{display:none!important}
-body[data-page="contact-page"] .v69-appointment-inline{
-  border:0!important;background:transparent!important;margin:0!important;
-  scroll-margin-top:92px;
-}
-body[data-page="contact-page"] .v69-appointment-inline .v67-appointment-layout{
-  display:block!important;width:100%!important;max-width:none!important;
-  padding:0!important;margin:0!important;gap:0!important;
-}
-body[data-page="contact-page"] .v69-appointment-inline .v67-book-editorial h2{
-  font-size:clamp(38px,3.3vw,52px)!important;margin:13px 0 14px!important;
-}
-body[data-page="contact-page"] .v69-appointment-inline .v67-book-editorial>p:not(.v67-book-note){
-  font-size:13px;line-height:1.65;margin-bottom:12px;
-}
-body[data-page="contact-page"] .v69-appointment-inline .v67-book-signature{display:none}
-body[data-page="contact-page"] .v69-appointment-inline .v67-book-note{font-size:12px;line-height:1.65;margin:10px 0 22px}
-body[data-page="contact-page"] .v69-appointment-inline .v67-appointment-form{padding:25px 20px}
-body[data-page="contact-page"] .v69-appointment-inline .v67-book-grid{gap:2px 16px}
-body[data-page="contact-page"] .v69-appointment-inline .v67-appointment-form label{margin-bottom:19px}
-body[data-page="bespoke-page"] .v69-bespoke-shortcuts{
-  display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:18px;
-}
-body[data-page="bespoke-page"] .v69-bespoke-shortcuts a{
-  display:inline-flex;align-items:center;min-height:38px;border-bottom:1px solid var(--ep-hair);
-  color:var(--ep-sub);text-decoration:none;
-  font:600 11px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;
-}
-body[data-page="bespoke-page"] .v69-bespoke-shortcuts a:hover,
-body[data-page="bespoke-page"] .v69-bespoke-shortcuts a:focus-visible{
-  color:var(--ep-accent);border-bottom-color:var(--ep-accent);
-}
-@media(max-width:767px){
-  /* Main Collections: catalogue is visible without scrolling past a campaign poster. */
-  body[data-page="collections"] .collection-hero{
-    display:block!important;min-height:0!important;height:auto!important;
-  }
-  body[data-page="collections"] .collection-hero-image{display:none!important}
-  body[data-page="collections"] .collection-hero-copy{
-    padding:20px 18px 9px!important;min-height:0!important;
-  }
-  body[data-page="collections"] .collection-hero-copy>.eyebrow,
-  body[data-page="collections"] .collection-hero-copy>p,
-  body[data-page="collections"] .collections-hero-folio{display:none!important}
-  body[data-page="collections"] .collection-hero-copy h1{
-    font-size:clamp(36px,9.3vw,46px)!important;line-height:1.05!important;
-    margin:2px 0 5px!important;
-  }
-  body[data-page="collections"] .collections-main{padding:0 0 56px!important}
-  body[data-page="collections"] .collections-top{margin-bottom:5px!important;padding:0 0 5px!important;}
-  body[data-page="collections"] .collections-top .eyebrow,
-  body[data-page="collections"] .collections-top h2{display:none!important}
-  body[data-page="collections"] .collections-top p{font-size:12px!important;margin:0 0 4px}
-  body[data-page="collections"] .filters{margin-bottom:4px!important;padding-bottom:6px!important}
-  body[data-page="collections"] .filters .filter-btn{min-height:36px!important;padding:8px 12px!important}
-  body[data-page="collections"] .v69-filter-toggle{
-    display:flex!important;align-items:center;justify-content:space-between;
-    width:100%;min-height:40px;padding:7px 0 9px;margin:0 0 10px;
-    background:transparent;border:0;border-bottom:1px solid var(--ep-hair);
-    color:var(--ep-ink);font:600 11px/1.5 var(--sans);
-    letter-spacing:.1em;text-transform:uppercase;cursor:pointer;
-  }
-  body[data-page="collections"] .v69-filter-toggle .v69-filter-symbol{font-size:23px;line-height:1;color:var(--ep-accent)}
-  body[data-page="collections"] .v69-filter-toggle:focus-visible{outline:2px solid var(--ep-accent);outline-offset:3px}
-  body[data-page="collections"] .filter-tools.v69-filter-tools{display:none!important}
-  body[data-page="collections"] .filter-tools.v69-filter-tools.v69-is-open{
-    display:grid!important;margin:0 0 14px!important;
-  }
-  body[data-page="collections"] .look-grid{margin-top:0!important;}
-
-  /* Individual collection: no secondary banner or duplicated product-grid title. */
-  body[data-page="collection-edit"] .ep-collection-hero{
-    display:block!important;min-height:0!important;height:auto!important;
-  }
-  body[data-page="collection-edit"] .ep-collection-image{display:none!important}
-  body[data-page="collection-edit"] .ep-collection-copy{
-    padding:18px 20px 14px!important;min-height:0!important;
-  }
-  body[data-page="collection-edit"] .ep-collection-copy .ep-breadcrumb{
-    position:static!important;margin:0 0 9px!important;font-size:10px!important;
-  }
-  body[data-page="collection-edit"] .ep-collection-copy>.ep-kicker,
-  body[data-page="collection-edit"] .ep-collection-copy>.ep-fine-line,
-  body[data-page="collection-edit"] .ep-collection-copy>#edit-description{display:none!important}
-  body[data-page="collection-edit"] .ep-collection-copy h1{
-    font-size:clamp(38px,10vw,49px)!important;line-height:1.06!important;
-    margin:0 0 7px!important;
-  }
-  body[data-page="collection-edit"] .ep-category-count{
-    display:block!important;margin:4px 0 7px!important;font-size:10px!important;
-  }
-  body[data-page="collection-edit"] .ep-collection-copy>.ep-text-link{
-    margin:2px 0!important;font-size:10px!important;min-height:30px;
-  }
-  body[data-page="collection-edit"] .ep-category-index{
-    padding:12px 0 60px!important;
-  }
-  body[data-page="collection-edit"] .ep-category-index .ep-section-row{
-    margin:0 0 10px!important;padding:0!important;gap:0!important;
-  }
-  body[data-page="collection-edit"] .ep-section-row h2,
-  body[data-page="collection-edit"] .ep-section-row #v49-category-request,
-  body[data-page="collection-edit"] .ep-support-copy{display:none!important}
-  body[data-page="collection-edit"] .ep-section-row .ep-kicker{font-size:12px!important}
-  body[data-page="collection-edit"] .ep-collection-grid{margin-top:0!important}
-
-  /* Mobile Contact Us goes directly to its actionable forms, not an 800px photo. */
-  body[data-page="contact-page"] .ep-contact-visual{display:none!important}
-  body[data-page="contact-page"] .ep-contact-main{
-    display:block!important;min-height:0!important;height:auto!important;
-  }
-  body[data-page="contact-page"] .ep-contact-panel{
-    width:100%!important;max-width:none!important;padding:23px 20px 38px!important;
-  }
-  body[data-page="contact-page"] .ep-contact-panel>.ep-kicker{margin-top:12px!important}
-  body[data-page="contact-page"] .ep-contact-panel h1{
-    font-size:clamp(46px,11.5vw,57px)!important;margin:9px 0 11px!important;
-  }
-  body[data-page="contact-page"] .ep-contact-panel>p{line-height:1.65!important;margin:0 0 9px!important;font-size:13px!important}
-  body[data-page="contact-page"] .v69-contact-choices{margin:13px 0 19px;gap:8px;}
-  body[data-page="contact-page"] .v69-contact-choice{min-height:76px;padding:12px 10px;}
-  body[data-page="contact-page"] .v69-contact-choice strong{font-size:12px}
-  body[data-page="contact-page"] .v69-contact-choice span{font-size:11px}
-  body[data-page="contact-page"] .v69-appointment-inline .v67-appointment-form{padding:20px 14px}
-  body[data-page="contact-page"] .v69-appointment-inline .v67-book-grid{grid-template-columns:1fr!important}
-  body[data-page="contact-page"] .v69-appointment-inline .v67-book-editorial h2{font-size:43px!important}
-  body[data-page="contact-page"] .v69-appointment-inline .v67-book-actions .ep-solid-btn{width:100%;}
-  body[data-page="bespoke-page"] .v69-bespoke-shortcuts{
-    flex-wrap:nowrap;overflow-x:auto;gap:19px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
-  }
-  body[data-page="bespoke-page"] .v69-bespoke-shortcuts::-webkit-scrollbar{display:none}
-  body[data-page="bespoke-page"] .v69-bespoke-shortcuts a{flex:0 0 auto;font-size:10px;}
-  body[data-page="bespoke-page"] :is(#measurement-studio,#services,#past-work){scroll-margin-top:78px}
-}
-@media(prefers-reduced-motion:reduce){
- body[data-page="contact-page"] .v69-contact-choice{transition:none}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="story-page"] .v68-purpose {scroll-behavior:auto;}
 }
 
 /* CMS additions do not override the approved V6.9 SHANERYN layout. */
@@ -3334,6 +3144,99 @@ body[data-page="styling-services"] .v119-service-option .sh1209-service-image{di
 body[data-page="styling-services"] .v119-service-editorial p,
 body[data-page="styling-services"] .v119-service-context{font-size:var(--sh-copy-size,18px);line-height:1.65;color:#e1d4db;}
 
+/* SHANERYN V1.19.2 | client-approved My Story | Our Story only.
+ * Photo and founder links remain unchanged; the full copy is editable in CMS.
+ * Loaded last because historical editorial CSS forced tiny, wide-tracked capitals.
+ */
+body[data-page="story-page"] .v63-story-founder .founder-v55-layout{
+  grid-template-columns:minmax(0,40%) minmax(0,1fr)!important;
+  align-items:start!important;
+  gap:clamp(36px,5.5vw,92px)!important;
+  min-height:0!important;
+}
+body[data-page="story-page"] .v63-story-founder .founder-v55-visual{
+  min-width:0;
+}
+body[data-page="story-page"] .v63-story-founder .shaneryn-my-story{
+  max-width:680px;
+  border:0!important;
+  padding:0!important;
+  margin:0;
+}
+body[data-page="story-page"] .v63-story-founder .shaneryn-my-story-heading{
+  font:400 clamp(45px,5vw,72px)/1.08 var(--serif,Georgia,serif)!important;
+  color:var(--sh-text-primary,#F2EEE6)!important;
+  letter-spacing:-.038em!important;
+  text-transform:none!important;
+  text-wrap:balance;
+  margin:0 0 clamp(25px,3.5vw,40px)!important;
+}
+body[data-page="story-page"] .v63-story-founder .shaneryn-my-story p,
+html[data-color-mode="inverse"] body[data-page="story-page"] .v63-story-founder .shaneryn-my-story p{
+  color:var(--sh-text-primary,#F2EEE6)!important;
+  font:400 clamp(14.5px,1.15vw,16px)/1.85 var(--sans,Arial,sans-serif)!important;
+  letter-spacing:.012em!important;
+  text-transform:none!important;
+  text-align:left!important;
+  max-width:66ch;
+  margin:0 0 23px!important;
+  overflow-wrap:break-word;
+}
+body[data-page="story-page"] .v63-story-founder .shaneryn-my-story .shaneryn-my-story-motto,
+html[data-color-mode="inverse"] body[data-page="story-page"] .v63-story-founder .shaneryn-my-story .shaneryn-my-story-motto{
+  color:#f4cade!important;
+  font:italic 400 clamp(25px,2.6vw,38px)/1.25 var(--serif,Georgia,serif)!important;
+  letter-spacing:-.015em!important;
+  margin:35px 0 36px!important;
+}
+body[data-page="story-page"] .v63-story-founder .shaneryn-my-story .shaneryn-my-story-yours{
+  margin:0 0 4px!important;
+}
+body[data-page="story-page"] .v63-story-founder .shaneryn-my-story .shaneryn-my-story-name{
+  color:var(--sh-text-primary,#F2EEE6)!important;
+  font:400 clamp(22px,2vw,30px)/1.2 var(--serif,Georgia,serif)!important;
+  letter-spacing:-.005em!important;
+  margin:0 0 4px!important;
+}
+body[data-page="story-page"] .v63-story-founder .shaneryn-my-story .shaneryn-my-story-role{
+  color:#d5bccb!important;
+  font:500 11px/1.5 var(--sans,Arial,sans-serif)!important;
+  letter-spacing:.055em!important;
+  margin:0!important;
+}
+body[data-page="story-page"] .v63-story-founder .founder-links{
+  margin-top:34px!important;
+}
+@media(max-width:1000px){
+  body[data-page="story-page"] .v63-story-founder .founder-v55-layout{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:18px!important;
+  }
+  body[data-page="story-page"] .v63-story-founder .shaneryn-my-story{
+    max-width:720px;
+    margin:0 auto;
+  }
+}
+@media(max-width:767px){
+  body[data-page="story-page"] .v63-story-founder .shaneryn-my-story-heading{
+    font-size:clamp(38px,11vw,52px)!important;
+    margin-bottom:22px!important;
+  }
+  body[data-page="story-page"] .v63-story-founder .shaneryn-my-story p,
+  html[data-color-mode="inverse"] body[data-page="story-page"] .v63-story-founder .shaneryn-my-story p{
+    font-size:14.5px!important;
+    line-height:1.8!important;
+    letter-spacing:.005em!important;
+    margin-bottom:19px!important;
+  }
+  body[data-page="story-page"] .v63-story-founder .shaneryn-my-story .shaneryn-my-story-motto{
+    font-size:29px!important;
+    line-height:1.3!important;
+  }
+}
+
 /* V1.20: isolated mobile overrides and the approved desktop photo-strip inset. */
 .sh120-nav,.sh120-footer-toggle,.sh120-filter-close,.sh120-filter-shade,.sh120-share,.sh120-sort,.sh120-zoom-controls,.sh120-whatsapp{display:none}
 @media(min-width:768px){body[data-page="look"] .v119-detail-photos{box-sizing:border-box;padding-inline:clamp(32px,4vw,64px)!important;}body[data-page="look"] .v119-detail-photos .v119-horizontal-media{gap:24px!important;}}
@@ -3717,6 +3620,11 @@ html body[data-page="story-page"] .shaneryn-public-site .v63-story-founder .shan
 .site-footer .sh1224-footer-location a svg{width:16px;height:16px;vertical-align:middle;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.5}
 @media(max-width:767px){body[data-page] .site-footer .sh1224-footer-location.sh120-collapsed>:not(h4){display:block!important}.site-footer .sh1224-footer-location .sh120-footer-toggle{pointer-events:none}.site-footer .sh1224-footer-location .sh120-footer-heading{display:block!important}.site-footer .sh1224-footer-location .sh120-footer-toggle{display:none!important}}
 
+/* V1.23.8: homepage founder body copy uses the existing Our Story size controls.
+   Do not resize the decorative title, greeting, signature or sign-off. */
+html body[data-page="home"] .shaneryn-public-site .founder-v55 .founder-letter p:not(.founder-lotsa){font-size:var(--sh-founder-desktop,16px)!important}
+@media(max-width:767px){html body[data-page="home"] .shaneryn-public-site .founder-v55 .founder-letter p:not(.founder-lotsa){font-size:var(--sh-founder-mobile,14px)!important}}
+
 /* Keep the approved background and copy composition; layer the film above its poster. */
 #film[data-sh-home-film] .sh-home-film-poster,#film[data-sh-home-film] .sh-home-film-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 #film[data-sh-home-film] .sh-home-film-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity .25s ease;pointer-events:none}
@@ -3756,46 +3664,6 @@ button.sh-current-item{cursor:zoom-in}.sh-current-item img,.sh-current-item vide
 .sh-current-expand{position:absolute;right:10px;top:10px;padding:8px 12px;border:1px solid #a8a398;background:#211b23;color:#f2eee6;cursor:pointer;font:inherit;font-size:12px}
 .sh-current-dialog{max-width:96vw;max-height:96vh;width:min(1000px,96vw);background:#211b23;color:#f2eee6;border:1px solid #594753;padding:12px;text-align:center}.sh-current-dialog::backdrop{background:rgba(0,0,0,.85)}.sh-current-dialog button{display:block;margin:0 0 8px auto;background:transparent;color:inherit;border:1px solid #a8a398;padding:8px 12px;cursor:pointer}.sh-current-dialog img,.sh-current-dialog video{max-width:100%;max-height:80vh;object-fit:contain}
 @media(max-width:767px){.sh-current-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sh-testimonials-soon{min-height:44vh}}
-
-/* V1.22.6: one stable media frame, independent of either form's height. */
-@media(min-width:768px){
- body[data-page="contact-page"] .shaneryn-public-site .ep-contact-main > .ep-contact-visual{
-  align-self:start;
-  position:sticky;
-  top:var(--bar,76px);
-  height:clamp(480px,calc(100svh - var(--bar,76px)),1100px);
-  min-height:0;
-  max-height:none;
-  min-width:0;
-  flex-shrink:0;
- }
- body[data-page="contact-page"] .shaneryn-public-site .ep-contact-main > .ep-contact-visual > img{
-  width:100%;height:100%;object-fit:cover;object-position:center 30%;
- }
- body[data-page="contact-page"] .shaneryn-public-site .ep-contact-main > .ep-contact-panel{min-width:0;}
-}
-/* One decorative layer for both tabs. The original loading-intro monogram is reused as-is (V1.22.7). */
-body[data-page="contact-page"] .shaneryn-public-site .ep-contact-panel[data-sh-contact-watermark="on"]{
- position:relative;isolation:isolate;
-}
-body[data-page="contact-page"] .shaneryn-public-site .ep-contact-panel[data-sh-contact-watermark="on"]::before{
- content:"";position:absolute;z-index:-1;pointer-events:none;user-select:none;
- top:clamp(220px,42svh,440px);left:50%;transform:translate(-50%,-50%);
- width:min(62%,315px,40svh);aspect-ratio:315/488;
- background:url('/assets/brand/shaneryn-monogram-outline.svg') center/contain no-repeat;
- filter:brightness(0) invert(1);
- opacity:var(--sh-contact-watermark-opacity,.06);
-}
-/* The appointment panel previously painted an opaque background over the monogram. */
-body[data-page="contact-page"] .shaneryn-public-site .ep-contact-panel[data-sh-contact-watermark="on"] .v69-appointment-inline .v67-appointment-form{
- background:transparent;
-}
-/* Preserve the approved form-first mobile composition and accessible inputs. */
-@media(max-width:767px){
- body[data-page="contact-page"] .shaneryn-public-site .ep-contact-panel[data-sh-contact-watermark="on"]::before{
-  top:clamp(240px,42svh,380px);width:min(70%,240px,40svh);
- }
-}
 
 /* V1.22.8: public theme only. Do not recolour original brand artwork or backgrounds. */
 .shaneryn-public-site,.sh-legal-page,.sh-consent-root{color:var(--sh-text-primary,#F2EEE6)}

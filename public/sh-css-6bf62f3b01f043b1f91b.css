@@ -493,6 +493,169 @@ html[data-color-mode="inverse"] .hero::before {background:linear-gradient(90deg,
 }
 html[data-color-mode="inverse"] .nav-right a.active {color:#e7b7cd}
 
+/* SHANERYN LOOK DETAIL V4.5
+   Duchess Kumari-inspired information architecture; original SHANERYN colour system.
+   The entire model is preserved: no fixed image heights, no object-fit: cover. */
+body[data-page="look"] .ld-product{display:grid;grid-template-columns:minmax(0,65fr) minmax(0,35fr);align-items:start;background:var(--ep-bg);color:var(--ep-ink);}
+body[data-page="look"] .ld-gallery-side{min-width:0;background:var(--ep-bg);}
+.ld-gallery-intro{display:flex;justify-content:space-between;gap:18px;padding:16px 25px;color:var(--ep-sub);font:600 9px/1.7 var(--sans);letter-spacing:.18em;}
+.ld-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;align-items:start;}
+.ld-media-tile{margin:0;min-width:0;position:relative;background:#e7e2dc;overflow:hidden;}
+.ld-media-tile button.ld-photo-open{padding:0;display:block;width:100%;color:inherit;border:0;background:transparent;cursor:zoom-in;text-align:left;line-height:0;}
+.ld-media-tile img{display:block;width:100%;height:auto;object-fit:contain;object-position:center;filter:none;}
+.ld-photo-open:focus-visible,.ld-media-tile button:focus-visible{outline:2px solid var(--ep-accent);outline-offset:-3px;}
+.ld-media-tile .ld-photo-label{position:absolute;bottom:13px;left:14px;right:14px;display:flex;justify-content:space-between;gap:5px;pointer-events:none;color:#272025;background:rgba(250,246,244,.88);backdrop-filter:blur(5px);width:fit-content;padding:7px 10px;font:600 8px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;}
+.ld-media-tile.ld-film-tile{background:#201920;position:relative;}
+.ld-media-tile.ld-film-tile video{display:block;width:100%;height:auto;object-fit:contain;aspect-ratio:3/4;background:#201920;}
+.ld-film-kicker{position:absolute;z-index:2;top:15px;left:15px;background:rgba(24,18,22,.68);color:var(--sh-text-primary,#F2EEE6);padding:8px 12px;max-width:calc(100% - 30px);font:600 8px/1.5 var(--sans);letter-spacing:.13em;pointer-events:none;}
+.ld-film-note{position:absolute;bottom:17px;left:14px;right:14px;z-index:2;color:var(--sh-text-primary,#F2EEE6);text-shadow:0 2px 8px #0009;font:500 10px/1.5 var(--sans);pointer-events:none;}
+.ld-gallery-mobile-controls{display:none;}
+body[data-page="look"] .ld-details{min-width:0;padding:0;background:var(--ep-panel);border-left:1px solid var(--ep-hair);position:sticky;top:70px;max-height:calc(100svh - 70px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--ep-hair) transparent;}
+body[data-page="look"] .ld-detail-inner{max-width:720px;padding:29px clamp(22px,3.05vw,55px) 47px;}
+.ld-breadcrumb{letter-spacing:.105em;gap:8px;font-size:9px;}
+.ld-title-wrap{padding:36px 0 16px;}
+.ld-title-wrap h1{font:400 clamp(44px,4.05vw,71px)/1.03 var(--serif);letter-spacing:-.046em;margin:13px 0 8px;overflow-wrap:break-word;}
+.ld-tagline{font:400 clamp(17px,1.5vw,23px)/1.35 var(--serif);color:var(--ep-accent);}
+.ld-spec-line{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:17px 0;border-top:1px solid var(--ep-hair);border-bottom:1px solid var(--ep-hair);}
+.ld-spec-line>div{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.ld-spec-line span{color:var(--ep-sub);font:600 9px/1.4 var(--sans);letter-spacing:.14em;}
+.ld-spec-line strong{color:var(--ep-ink);font:400 12px/1.5 var(--sans);overflow-wrap:anywhere;}
+.ld-description{font:400 12px/1.9 var(--sans);color:var(--ep-sub);margin:20px 0 17px;}
+.ld-field-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 13px;}
+.ld-field-top strong{font:600 10px/1.45 var(--sans);letter-spacing:.12em;color:var(--ep-ink);}
+.ld-field-top span{font:400 10px/1.5 var(--sans);color:var(--ep-sub);text-align:right;}
+.ld-colour{padding:19px 0;border-top:1px solid var(--ep-hair);}
+.ld-colour-display{display:flex;align-items:center;gap:10px;color:var(--ep-sub);font-size:10px;}
+.ld-colour-dot{width:22px;height:22px;border:1px solid var(--ep-hair);display:inline-block;border-radius:50%;box-shadow:0 0 0 3px var(--ep-panel),0 0 0 4px var(--ep-hair);margin:4px;}
+.ld-size{padding:19px 0;border-top:1px solid var(--ep-hair);}
+.ld-size-choices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;}
+.ld-size-choices button{background:transparent;border:1px solid var(--ep-hair);color:var(--ep-ink);font:500 10px/1.3 var(--sans);padding:13px 1px;cursor:pointer;transition:border-color .2s,color .2s,background .2s;}
+.ld-size-choices button[aria-pressed="true"]{border-color:var(--ep-accent);background:var(--ep-accent);color:#171219;}
+.ld-size-guide{font:400 10px/1.7 var(--sans);margin-top:14px;}
+.ld-size-guide summary{display:flex;justify-content:space-between;gap:15px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;}
+.ld-size-guide p{color:var(--ep-sub);font-size:11px;line-height:1.75;margin:15px 0;}
+.ld-size-guide .ep-text-link{font-size:9px;}
+.ld-made{padding:20px 0 18px;border-top:1px solid var(--ep-hair);}
+.ld-made>p{font:400 11px/1.8 var(--sans);color:var(--ep-sub);margin:0 0 15px;}
+.ld-measure-toggle{width:100%;padding:14px 14px;background:var(--ep-quiet);border:1px solid var(--ep-hair);text-align:left;display:flex;align-items:center;justify-content:space-between;gap:15px;color:var(--ep-ink);font:600 10px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.11em;cursor:pointer;}
+.ld-measure-toggle span{font-size:20px;font-weight:300;}
+.ld-measure-toggle[aria-expanded="true"] span{transform:rotate(45deg);}
+.ld-measure-panel{border:1px solid var(--ep-hair);border-top:0;padding:20px 16px 17px;background:var(--ep-panel);}
+.ld-measure-panel[hidden]{display:none;}
+.ld-measure-note{font:400 11px/1.7 var(--sans);color:var(--ep-sub);margin:0 0 13px;}
+.ld-unit-options{display:flex;gap:18px;padding-bottom:15px;}
+.ld-unit-options label{font:400 11px/1.6 var(--sans);color:var(--ep-sub);display:inline-flex;align-items:center;gap:5px;cursor:pointer;}
+.ld-measure-fields-group{border:0;margin:0 0 18px;padding:0;}
+.ld-measure-fields-group legend{padding:0;margin:0 0 10px;font:600 10px/1.5 var(--sans);letter-spacing:.12em;color:var(--ep-accent);text-transform:uppercase;}
+.ld-measure-fields-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+.ld-measure-fields-grid label{display:flex;flex-direction:column;gap:6px;color:var(--ep-sub);font:400 10px/1.4 var(--sans);}
+.ld-measure-fields-grid input{width:100%;min-width:0;padding:12px 10px;color:var(--ep-ink);border:1px solid var(--ep-hair);background:var(--ep-bg);font-size:13px;}
+.ld-copy-measures{margin-top:2px;width:100%;display:flex;justify-content:space-between;gap:10px;border:1px solid var(--ep-hair);padding:12px 14px;font:600 9px/1.5 var(--sans);color:var(--ep-ink);letter-spacing:.09em;background:transparent;text-align:left;text-transform:uppercase;cursor:pointer;}
+.ld-feedback{min-height:16px;font-size:10px;color:var(--ep-accent);padding-top:8px;}
+.ld-bespoke-link{margin:17px 0 4px;font-size:9px;}
+.ld-actions{display:grid;grid-template-columns:1fr;gap:8px;padding:9px 0 0;}
+.ld-request,.ld-save{display:flex;justify-content:space-between;align-items:center;gap:15px;text-decoration:none;min-height:52px;width:100%;padding:15px 17px;font:600 10px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;cursor:pointer;}
+.ld-request{background:var(--ep-ink);border:1px solid var(--ep-ink);color:var(--ep-bg);}
+.ld-request:hover{background:var(--ep-accent);border-color:var(--ep-accent);color:var(--sh-text-primary,#F2EEE6);}
+.ld-save{background:transparent;border:1px solid var(--ep-hair);color:var(--ep-ink);}
+.ld-save[aria-pressed="true"]{border-color:var(--ep-accent);color:var(--ep-accent);}
+.ld-request-note{font:400 10px/1.7 var(--sans);color:var(--ep-sub);margin:11px 0 24px;}
+.ld-accordions{border-top:1px solid var(--ep-hair);}
+.ld-accordions details{border-bottom:1px solid var(--ep-hair);padding:19px 0;}
+.ld-accordions summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;font:600 9px/1.5 var(--sans);letter-spacing:.15em;color:var(--ep-ink);}
+.ld-accordions summary::-webkit-details-marker{display:none;}
+.ld-accordions details[open] summary span{transform:rotate(45deg);}
+.ld-accordions details p{margin-top:14px;color:var(--ep-sub);font:400 11px/1.86 var(--sans);}
+.ld-back{display:block;margin:24px 0 18px;font-size:9px;}
+.ld-secondary-enquiry{font:400 10px/1.7 var(--sans);color:var(--ep-sub);text-decoration:underline;text-underline-offset:4px;}
+.ld-interlude{text-align:center;background:var(--ep-quiet);padding:80px 25px 84px;color:var(--ep-ink);}
+.ld-interlude h2{font:400 clamp(44px,5vw,75px)/1.03 var(--serif);margin:15px auto 12px;max-width:880px;}
+.ld-interlude h2 em{color:var(--ep-accent);font-weight:400;}
+.ld-interlude p{font:400 12px/1.8 var(--sans);color:var(--ep-sub);}
+/* V1.18.8: Related-look photographs use their original proportions.
+   Do not stretch cards into a fixed 2:3 frame: this caused dark bands
+   beneath CMS photographs with a different aspect ratio. */
+body[data-page="look"] .ep-related-grid{align-items:start;}
+body[data-page="look"] .ep-related-grid .ep-card{align-self:start;height:auto;min-height:0;}
+body[data-page="look"] .ep-related-grid .ep-card>a:first-child{display:block;height:auto;min-height:0;aspect-ratio:auto;background:transparent;line-height:0;}
+body[data-page="look"] .ep-related-grid .ep-card>a:first-child img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center top;}
+/* Large-image lightbox with keyboard navigation. */
+.ld-zoom{position:fixed;margin:auto;border:0;width:min(1200px,98vw);max-height:96dvh;height:96dvh;padding:14px 22px;background:#17131a;color:var(--sh-text-primary,#F2EEE6);box-shadow:0 25px 100px #0008;}
+.ld-zoom::backdrop{background:rgba(13,10,15,.92);}
+.ld-zoom-bar{display:flex;justify-content:space-between;align-items:center;gap:20px;font:600 10px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;}
+.ld-zoom-bar button,.ld-zoom-stage button{color:var(--sh-text-primary,#F2EEE6);background:transparent;border:1px solid #ffffff55;cursor:pointer;width:39px;height:39px;font-size:20px;}
+.ld-zoom-stage{height:calc(100% - 85px);display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;justify-items:center;gap:9px;}
+.ld-zoom-stage img{width:100%;height:100%;object-fit:contain;min-height:0;}
+.ld-zoom-foot{text-align:center;font-size:10px;letter-spacing:.18em;color:#f0d8e4;}
+@media(min-width:1600px){body[data-page="look"] .ld-detail-inner{padding:34px 55px 58px;}body[data-page="look"] .ld-details{top:72px;}}
+@media(max-width:1150px) and (min-width:851px){body[data-page="look"] .ld-product{grid-template-columns:minmax(0,61fr) minmax(0,39fr);}body[data-page="look"] .ld-detail-inner{padding:24px 25px 42px;}.ld-title-wrap h1{font-size:clamp(42px,4vw,61px);}.ld-size-choices{gap:4px;}.ld-size-choices button{font-size:9px;}}
+@media(max-width:850px){
+ body[data-page="look"] .ld-product{display:flex;flex-direction:column;}
+ body[data-page="look"] .ld-gallery-side{width:100%;}
+ .ld-gallery-intro{padding:11px 17px;}
+ .ld-gallery-grid{display:flex;overflow-x:auto;gap:0;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;align-items:flex-start;}
+ .ld-gallery-grid::-webkit-scrollbar{display:none;}
+ .ld-media-tile{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;}
+ .ld-media-tile img{width:100%;height:auto;object-fit:contain;}
+ .ld-media-tile.ld-film-tile video{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;}
+ .ld-gallery-mobile-controls{display:flex;justify-content:space-between;align-items:center;padding:10px 18px 13px;border-bottom:1px solid var(--ep-hair);font:600 10px/1.4 var(--sans);letter-spacing:.11em;color:var(--ep-sub);}
+ .ld-gallery-mobile-controls>div{display:flex;gap:8px;}
+ .ld-gallery-mobile-controls button{border:1px solid var(--ep-hair);background:transparent;color:var(--ep-ink);width:34px;height:34px;cursor:pointer;}
+ body[data-page="look"] .ld-details{position:static;max-height:none;overflow:visible;border-left:0;width:100%;}
+ body[data-page="look"] .ld-detail-inner{max-width:100%;padding:33px 24px 57px;}
+ .ld-title-wrap{padding-top:26px;}.ld-title-wrap h1{font-size:clamp(49px,11vw,73px);}
+ .ld-interlude{padding:69px 20px 74px;}
+ .ld-zoom{width:100vw;height:100dvh;max-height:100dvh;padding:12px;}.ld-zoom-stage{grid-template-columns:32px minmax(0,1fr) 32px;gap:3px;}.ld-zoom-stage button{width:32px;height:34px;}
+}
+@media(max-width:390px){body[data-page="look"] .ld-detail-inner{padding:28px 18px 50px;}.ld-size-choices{gap:4px;}.ld-size-choices button{padding:12px 0;}.ld-spec-line{gap:5px;}.ld-media-tile .ld-photo-label{font-size:7px;}}
+@media(prefers-reduced-motion:reduce){.ld-gallery-grid{scroll-behavior:auto!important;} .ld-media-tile img{transition:none!important;}}
+
+/* V1.18.6: optional structured product information. No blank sections or placeholders. */
+body[data-page="look"] .ld-product-price{display:flex;align-items:baseline;gap:13px;margin:0 0 19px;font:400 12px/1.6 var(--sans);color:var(--ep-ink)}
+body[data-page="look"] .ld-product-price span{font:600 9px/1.5 var(--sans);letter-spacing:.14em;color:var(--ep-sub)}
+body[data-page="look"] .ld-product-price strong{font-size:13px;font-weight:500}
+body[data-page="look"] .ld-product-information{margin:22px 0 0;border-top:1px solid var(--ep-hair)}
+body[data-page="look"] .ld-product-information + .ld-colour{border-top:0;padding-top:21px}
+body[data-page="look"] .ld-product-detail-block{border-bottom:1px solid var(--ep-hair);padding:0;margin:0}
+body[data-page="look"] .ld-product-detail-block>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 0;color:var(--ep-ink);font:600 10px/1.5 var(--sans);letter-spacing:.11em}
+body[data-page="look"] .ld-product-detail-block>summary::-webkit-details-marker{display:none}
+body[data-page="look"] .ld-product-detail-block>summary:focus-visible{outline:2px solid var(--ep-accent);outline-offset:3px}
+body[data-page="look"] .ld-detail-indicator{font:400 20px/1 var(--sans);color:var(--ep-accent);transition:transform .15s ease}
+body[data-page="look"] .ld-product-detail-block[open] .ld-detail-indicator{transform:rotate(45deg)}
+body[data-page="look"] .ld-product-detail-body{padding:0 0 19px;color:var(--ep-sub);font:400 12px/1.75 var(--sans);overflow-wrap:anywhere}
+body[data-page="look"] .ld-product-detail-entry+ .ld-product-detail-entry{margin-top:14px}
+body[data-page="look"] .ld-product-detail-entry h3{margin:0 0 5px;color:var(--ep-ink);font:500 12px/1.5 var(--sans)}
+body[data-page="look"] .ld-product-detail-body p{margin:0;white-space:normal}
+@media(max-width:850px){body[data-page="look"] .ld-product-information{margin-top:21px}body[data-page="look"] .ld-product-detail-block>summary{font-size:11px;padding:18px 0}body[data-page="look"] .ld-product-detail-body{font-size:13px;line-height:1.75}}
+
+/* V1.18.9: SHANERYN Starlight editorial review - applies to all Look Details. */
+body[data-page="look"] .ld-title-wrap .ld-small-tagline{display:block;margin:0 0 14px;color:var(--ep-accent);font:600 11px/1.6 var(--sans);letter-spacing:.14em;text-transform:none;}
+body[data-page="look"] .ld-title-wrap .ld-look-category{margin:2px 0 0;color:var(--ep-sub);font:400 15px/1.5 var(--sans);letter-spacing:.015em;}
+body[data-page="look"] .ld-look-category #detail-category{font-weight:400;color:inherit;}
+body[data-page="look"] .ld-spec-line{grid-template-columns:minmax(0,1fr);}
+body[data-page="look"] .ld-product-price{gap:18px;margin:8px 0 23px;align-items:baseline;}
+body[data-page="look"] .ld-product-price strong{font:500 clamp(22px,2vw,29px)/1.2 var(--sans);color:var(--ep-ink);}
+body[data-page="look"] .ld-product-price span{font-size:11px;}
+body[data-page="look"] .ld-product-information{margin-top:21px;border-top:1px solid var(--ep-hair);}
+body[data-page="look"] .ld-made .ld-field-top strong{font-size:12px;}
+body[data-page="look"] .ld-measure-contact{margin:12px 0 16px;}
+body[data-page="look"] .ld-measure-contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+body[data-page="look"] .ld-measure-contact-grid label{display:flex;flex-direction:column;gap:7px;color:var(--ep-sub);font:500 11px/1.5 var(--sans);}
+body[data-page="look"] .ld-measure-contact-grid input{min-width:0;width:100%;padding:12px 10px;border:1px solid var(--ep-hair);border-radius:0;background:var(--ep-bg);color:var(--ep-ink);font:400 13px/1.4 var(--sans);}
+body[data-page="look"] .ld-measure-contact-grid input:focus-visible{outline:2px solid var(--ep-accent);outline-offset:1px;}
+body[data-page="look"] .ld-measure-contact-note{font:400 10px/1.6 var(--sans);color:var(--ep-sub);margin:9px 0 0;}
+body[data-page="look"] .ld-interlude-kicker{display:block;color:#e4a9c9!important;font:600 12px/1.5 var(--sans);letter-spacing:.15em;text-transform:none;}
+body[data-page="look"] .ld-interlude h2.ld-interlude-headline{color:var(--sh-text-primary,#F2EEE6);font:400 clamp(44px,5.3vw,82px)/1.06 var(--serif);letter-spacing:-.03em;max-width:1050px;margin:18px auto 17px;}
+body[data-page="look"] .ld-interlude p.ld-interlude-note{color:var(--sh-text-primary,#F2EEE6);font:400 15px/1.6 var(--sans);letter-spacing:.02em;}
+@media(max-width:850px){
+ body[data-page="look"] .ld-title-wrap .ld-small-tagline{font-size:12px;letter-spacing:.12em;margin-bottom:15px;}
+ body[data-page="look"] .ld-title-wrap .ld-look-category{font-size:15px;}
+ body[data-page="look"] .ld-product-price strong{font-size:26px;}
+ body[data-page="look"] .ld-measure-contact-grid{grid-template-columns:minmax(0,1fr);}
+ body[data-page="look"] .ld-interlude h2.ld-interlude-headline{font-size:clamp(40px,9vw,58px);}
+ body[data-page="look"] .ld-interlude p.ld-interlude-note{font-size:13px;}
+}
+
 /* SHANERYN V4.7 / Desktop UI and UX refinement.
    Applies a consistent editorial system without redesigning approved chapters.
    V4.7 continues to be an enquiry-led showcase, not an online store. */
@@ -2313,102 +2476,6 @@ body[data-page="contact-page"] .v64-garment-field{display:block;margin:12px 0;}
   .site-footer a.v66-social-icon:hover {transform:none;}
 }
 
-/* SHANERYN V6.8 / Our Story: Vision & Mission
-   Purposefully scoped: the homepage Founder and other pages are unchanged. */
-body[data-page="story-page"] .v68-purpose {
-  isolation: isolate;
-  position: relative;
-  background: #1d171f;
-  color: var(--sh-text-primary,#F2EEE6);
-  border-top: 1px solid rgba(255,255,255,.11);
-  border-bottom: 1px solid rgba(255,255,255,.11);
-  padding: clamp(78px, 7.6vw, 124px) 0 clamp(84px, 8.3vw, 138px);
-  scroll-margin-top: 76px;
-}
-body[data-page="story-page"] .v68-purpose-inner {
-  width: min(1320px,calc(100% - 112px));
-  max-width: 1320px;
-}
-body[data-page="story-page"] .v68-purpose-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 32px;
-  margin: 0 0 clamp(48px,5vw,78px);
-}
-body[data-page="story-page"] .v68-purpose-heading .ep-kicker {
-  color: #e8a3c1 !important;
-  padding-bottom: 10px;
-  flex: 0 0 auto;
-}
-body[data-page="story-page"] .v68-purpose-heading h2 {
-  color: var(--sh-text-primary,#F2EEE6);
-  font: 400 clamp(55px, 6.2vw, 98px)/1.04 var(--serif);
-  letter-spacing: -.045em;
-  margin: 0;
-  text-align: right;
-}
-body[data-page="story-page"] .v68-purpose-heading h2 em {
-  font-style: italic;
-  font-weight: 400;
-  color: #d9b3c4;
-}
-body[data-page="story-page"] .v68-purpose-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(26px, 4.2vw, 74px);
-}
-body[data-page="story-page"] .v68-purpose-card {
-  display: grid;
-  grid-template-columns: 76px minmax(0,1fr);
-  gap: clamp(12px, 2vw, 28px);
-  align-items: start;
-  min-width: 0;
-  padding: clamp(28px,3vw,44px) 0 0;
-  border-top: 1px solid rgba(226,207,219,.36);
-}
-body[data-page="story-page"] .v68-purpose-number {
-  font: 400 clamp(50px, 5.2vw, 79px)/.85 var(--serif);
-  letter-spacing: -.055em;
-  color: #897d88;
-}
-body[data-page="story-page"] .v68-purpose-copy { min-width: 0; }
-body[data-page="story-page"] .v68-purpose-copy h3 {
-  color: #efa7c8;
-  font: 600 clamp(12px,.95vw,14px)/1.6 var(--sans);
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  margin: 2px 0 clamp(16px,2vw,26px);
-}
-body[data-page="story-page"] .v68-purpose-copy p {
-  color: var(--sh-text-primary,#F2EEE6);
-  font: 400 clamp(29px,2.72vw,47px)/1.25 var(--serif);
-  letter-spacing: -.018em;
-  max-width: 580px;
-  overflow-wrap: break-word;
-}
-@media (max-width: 900px) {
-  body[data-page="story-page"] .v68-purpose-heading { display:block; margin-bottom:46px; }
-  body[data-page="story-page"] .v68-purpose-heading h2 {margin:15px 0 0; text-align:left; }
-  body[data-page="story-page"] .v68-purpose-grid {gap:32px;}
-  body[data-page="story-page"] .v68-purpose-card {display:block;}
-  body[data-page="story-page"] .v68-purpose-number {display:block; margin-bottom:20px;}
-}
-@media (max-width: 700px) {
-  body[data-page="story-page"] .v68-purpose {padding:72px 0 82px;}
-  body[data-page="story-page"] .v68-purpose-inner {width:calc(100% - 42px);}
-  body[data-page="story-page"] .v68-purpose-heading {margin-bottom:35px;}
-  body[data-page="story-page"] .v68-purpose-heading h2 {font-size:clamp(51px,11vw,74px);}
-  body[data-page="story-page"] .v68-purpose-grid {grid-template-columns:1fr;gap:46px;}
-  body[data-page="story-page"] .v68-purpose-card {padding-top:26px;}
-  body[data-page="story-page"] .v68-purpose-number {font-size:60px; margin-bottom:15px;}
-  body[data-page="story-page"] .v68-purpose-copy h3 {margin-bottom:15px;}
-  body[data-page="story-page"] .v68-purpose-copy p {font-size:clamp(32px,8.2vw,46px);max-width:610px;line-height:1.28;}
-}
-@media (prefers-reduced-motion: reduce) {
-  body[data-page="story-page"] .v68-purpose {scroll-behavior:auto;}
-}
-
 /* CMS additions do not override the approved V6.9 SHANERYN layout. */
 .cms-honeypot{position:absolute!important;left:-10000px!important;opacity:0!important;pointer-events:none!important}
 .cms-extra-field{display:flex;flex-direction:column;gap:.45rem;margin:1rem 0;font:inherit}
@@ -2438,6 +2505,29 @@ body[data-page="story-page"] .v68-purpose-copy p {
 .cms-curated-name strong{font-size:15px;font-weight:500}
 .cms-curated-name small{font-size:11px;color:#dc99b9}
 @media(max-width:620px){.cms-curated-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cms-curated-name{display:block;padding:10px}.cms-curated-name strong,.cms-curated-name small{display:block}.cms-curated-name small{margin-top:5px}}
+
+/* SHANERYN V1.18.16 — final look-details feedback corrections.
+   Target only the Look Details closing editorial block: the client-approved white
+   headline and white note need a deep background in both normal and inverse mode.
+   This does not change the text hierarchy, spacing, or any other page section. */
+.shaneryn-public-site[data-cms-page="look"] .ld-interlude {
+  background: #241e26;
+  color: var(--sh-text-primary,#F2EEE6);
+}
+.shaneryn-public-site[data-cms-page="look"] .ld-interlude .ld-interlude-kicker {
+  color: #e4a9c9 !important;
+  font-style: normal;
+}
+.shaneryn-public-site[data-cms-page="look"] .ld-interlude .ld-interlude-headline,
+.shaneryn-public-site[data-cms-page="look"] .ld-interlude .ld-interlude-note {
+  color: var(--sh-text-primary,#F2EEE6);
+  font-style: normal;
+}
+/* Compatibility safety for any cached or legacy Look Details markup.
+   The paragraph is also removed from the current CMS seed and server output. */
+.shaneryn-public-site[data-cms-page="look"] .ld-made .ld-measure-note {
+  display: none !important;
+}
 
 /* SHANERYN | Final Client Feedback | 25 November 2026 | v1.19.0
    Additional selectors are scoped to the final changes and loaded after the approved design. */
@@ -3144,98 +3234,91 @@ body[data-page="styling-services"] .v119-service-option .sh1209-service-image{di
 body[data-page="styling-services"] .v119-service-editorial p,
 body[data-page="styling-services"] .v119-service-context{font-size:var(--sh-copy-size,18px);line-height:1.65;color:#e1d4db;}
 
-/* SHANERYN V1.19.2 | client-approved My Story | Our Story only.
- * Photo and founder links remain unchanged; the full copy is editable in CMS.
- * Loaded last because historical editorial CSS forced tiny, wide-tracked capitals.
- */
-body[data-page="story-page"] .v63-story-founder .founder-v55-layout{
-  grid-template-columns:minmax(0,40%) minmax(0,1fr)!important;
-  align-items:start!important;
-  gap:clamp(36px,5.5vw,92px)!important;
-  min-height:0!important;
+/* SHANERYN v1.19.3: independent clothing and accessory collections.
+   Keep garments and accessories at their natural height: no patch-like frames. */
+body[data-page="accessories"] .v1193-accessory-card img,
+body[data-page="accessories"] .v1193-collection-card img,
+body[data-page="accessories"] .v1193-product-photos img,
+body[data-page="accessories"] .v1193-related-look img{
+  width:100%!important;height:auto!important;max-height:none!important;
+  aspect-ratio:auto!important;object-fit:contain!important;object-position:center top;
+  display:block;border:0!important;box-shadow:none!important;background:transparent!important;
 }
-body[data-page="story-page"] .v63-story-founder .founder-v55-visual{
-  min-width:0;
+body[data-page="accessories"] .v119-accessory-grid{align-items:start!important;gap:36px 24px!important}
+body[data-page="accessories"] .v1193-accessory-card{align-self:start;min-width:0}
+body[data-page="accessories"] .v1193-accessory-card>a{display:block;line-height:0}
+body[data-page="accessories"] .v1193-accessory-card-caption{padding:13px 0 16px}
+body[data-page="accessories"] .v1193-accessory-card h3{font:400 clamp(23px,2.2vw,32px)/1.16 var(--serif,Georgia,serif);margin:0 0 8px}
+body[data-page="accessories"] .v1193-accessory-card h3 a{color:inherit;text-decoration:none}
+body[data-page="accessories"] .v1193-accessory-card .v119-accessory-price{font:500 14px/1.4 var(--sans,Arial,sans-serif);margin:0 0 12px}
+body[data-page="accessories"] .v1193-accessory-card p:not(.v119-accessory-price){font-size:12px;color:#d9c9d3}
+body[data-page="accessories"] .v1193-view-link{font:600 10px/1.5 var(--sans,Arial,sans-serif);letter-spacing:.1em;text-decoration:none;border-bottom:1px solid #b4a2ad;padding-bottom:5px;color:var(--sh-text-primary,#F2EEE6);display:inline-block;margin-top:12px}
+body[data-page="accessories"] .v1193-accessory-navigation{padding:36px 0 20px;background:#211a23}
+body[data-page="accessories"] .v1193-accessory-navigation h2{font:400 clamp(34px,4vw,54px)/1.1 var(--serif,Georgia,serif);margin:10px 0 24px}
+body[data-page="accessories"] .v1193-collection-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:28px;align-items:start}
+body[data-page="accessories"] .v1193-collection-card{text-decoration:none;color:var(--sh-text-primary,#F2EEE6);display:block}
+body[data-page="accessories"] .v1193-collection-card img{margin-bottom:14px}
+body[data-page="accessories"] .v1193-collection-card span{display:block;font:400 clamp(24px,2.7vw,36px)/1.2 var(--serif,Georgia,serif)}
+body[data-page="accessories"] .v1193-category-nav{padding:35px 0 12px;border-bottom:1px solid #4a3946}
+body[data-page="accessories"] .v1193-category-links{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 0}
+body[data-page="accessories"] .v1193-category-links a{padding:10px 16px;border:1px solid #786476;text-decoration:none;color:var(--sh-text-primary,#F2EEE6);font:600 11px/1.5 var(--sans,Arial,sans-serif);letter-spacing:.05em}
+body[data-page="accessories"] .v1193-category-links a:hover{background:#e8d4df;color:#211a23}
+body[data-page="accessories"] .v1193-back{padding-top:23px}
+body[data-page="accessories"] .v1193-back a{color:#eecbdc;text-decoration:none;font:600 11px var(--sans,Arial,sans-serif);letter-spacing:.08em}
+body[data-page="accessories"] .v1193-accessory-detail{padding:64px 0 110px}
+body[data-page="accessories"] .v1193-accessory-detail-inner{width:min(1330px,calc(100% - 64px));margin:0 auto}
+body[data-page="accessories"] .v1193-breadcrumb{font:600 10px/1.5 var(--sans,Arial,sans-serif);text-transform:uppercase;letter-spacing:.1em;color:#dcabc6;margin-bottom:38px}
+body[data-page="accessories"] .v1193-breadcrumb a{color:inherit;text-decoration:none}
+body[data-page="accessories"] .v1193-product-detail-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);gap:clamp(24px,5vw,74px);align-items:start}
+body[data-page="accessories"] .v1193-product-photos{display:grid;gap:24px;align-items:start}
+body[data-page="accessories"] .v1193-product-info{position:sticky;top:120px}
+body[data-page="accessories"] .v1193-product-info h1{font:400 clamp(42px,5.4vw,75px)/1.06 var(--serif,Georgia,serif);margin:14px 0 26px}
+body[data-page="accessories"] .v1193-links{font:500 12px/1.7 var(--sans,Arial,sans-serif);color:#dfbdce;margin-bottom:18px}
+body[data-page="accessories"] .v1193-links a{color:inherit}
+body[data-page="accessories"] .v1193-price{font:500 24px/1.4 var(--sans,Arial,sans-serif);margin:24px 0}
+body[data-page="accessories"] .v1193-sku{color:#debdce;font-size:11px;letter-spacing:.1em}
+body[data-page="accessories"] .v1193-description{font:400 15px/1.8 var(--sans,Arial,sans-serif);color:#e3d3df;white-space:normal;margin-bottom:30px}
+body[data-page="accessories"] .v1193-note{font-size:11px;color:#d5c4cf;margin:14px 0}
+body[data-page="accessories"] .v1193-related{padding:80px 0 20px}
+body[data-page="accessories"] .v1193-related h2{font:400 48px/1.15 var(--serif,Georgia,serif);margin:10px 0 26px}
+body[data-page="accessories"] .v1193-related-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:26px}
+body[data-page="accessories"] .v1193-related-look{color:inherit;text-decoration:none}
+body[data-page="accessories"] .v1193-related-look span{font:400 24px/1.4 var(--serif,Georgia,serif);display:block;margin:12px 0}
+@media(max-width:840px){
+ body[data-page="accessories"] .v1193-product-detail-grid{grid-template-columns:1fr;gap:30px}
+ body[data-page="accessories"] .v1193-product-info{position:static}
+ body[data-page="accessories"] .v1193-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-page="accessories"] .v1193-accessory-detail-inner{width:calc(100% - 34px)}
+ body[data-page="accessories"] .v1193-accessory-detail{padding-top:38px}
 }
-body[data-page="story-page"] .v63-story-founder .shaneryn-my-story{
-  max-width:680px;
-  border:0!important;
-  padding:0!important;
-  margin:0;
+@media(max-width:540px){
+ body[data-page="accessories"] .v1193-collection-cards{grid-template-columns:1fr}
+ body[data-page="accessories"] .v119-accessory-grid{grid-template-columns:1fr!important;gap:22px!important}
+ body[data-page="accessories"] .v1193-related-grid{gap:14px}
+ body[data-page="accessories"] .v1193-related-look span{font-size:20px}
+ body[data-page="accessories"] .v1193-accessory-navigation{padding-top:25px}
 }
-body[data-page="story-page"] .v63-story-founder .shaneryn-my-story-heading{
-  font:400 clamp(45px,5vw,72px)/1.08 var(--serif,Georgia,serif)!important;
-  color:var(--sh-text-primary,#F2EEE6)!important;
-  letter-spacing:-.038em!important;
-  text-transform:none!important;
-  text-wrap:balance;
-  margin:0 0 clamp(25px,3.5vw,40px)!important;
-}
-body[data-page="story-page"] .v63-story-founder .shaneryn-my-story p,
-html[data-color-mode="inverse"] body[data-page="story-page"] .v63-story-founder .shaneryn-my-story p{
-  color:var(--sh-text-primary,#F2EEE6)!important;
-  font:400 clamp(14.5px,1.15vw,16px)/1.85 var(--sans,Arial,sans-serif)!important;
-  letter-spacing:.012em!important;
-  text-transform:none!important;
-  text-align:left!important;
-  max-width:66ch;
-  margin:0 0 23px!important;
-  overflow-wrap:break-word;
-}
-body[data-page="story-page"] .v63-story-founder .shaneryn-my-story .shaneryn-my-story-motto,
-html[data-color-mode="inverse"] body[data-page="story-page"] .v63-story-founder .shaneryn-my-story .shaneryn-my-story-motto{
-  color:#f4cade!important;
-  font:italic 400 clamp(25px,2.6vw,38px)/1.25 var(--serif,Georgia,serif)!important;
-  letter-spacing:-.015em!important;
-  margin:35px 0 36px!important;
-}
-body[data-page="story-page"] .v63-story-founder .shaneryn-my-story .shaneryn-my-story-yours{
-  margin:0 0 4px!important;
-}
-body[data-page="story-page"] .v63-story-founder .shaneryn-my-story .shaneryn-my-story-name{
-  color:var(--sh-text-primary,#F2EEE6)!important;
-  font:400 clamp(22px,2vw,30px)/1.2 var(--serif,Georgia,serif)!important;
-  letter-spacing:-.005em!important;
-  margin:0 0 4px!important;
-}
-body[data-page="story-page"] .v63-story-founder .shaneryn-my-story .shaneryn-my-story-role{
-  color:#d5bccb!important;
-  font:500 11px/1.5 var(--sans,Arial,sans-serif)!important;
-  letter-spacing:.055em!important;
-  margin:0!important;
-}
-body[data-page="story-page"] .v63-story-founder .founder-links{
-  margin-top:34px!important;
-}
-@media(max-width:1000px){
-  body[data-page="story-page"] .v63-story-founder .founder-v55-layout{
-    display:flex!important;
-    flex-direction:column!important;
-    align-items:stretch!important;
-    gap:18px!important;
-  }
-  body[data-page="story-page"] .v63-story-founder .shaneryn-my-story{
-    max-width:720px;
-    margin:0 auto;
-  }
-}
-@media(max-width:767px){
-  body[data-page="story-page"] .v63-story-founder .shaneryn-my-story-heading{
-    font-size:clamp(38px,11vw,52px)!important;
-    margin-bottom:22px!important;
-  }
-  body[data-page="story-page"] .v63-story-founder .shaneryn-my-story p,
-  html[data-color-mode="inverse"] body[data-page="story-page"] .v63-story-founder .shaneryn-my-story p{
-    font-size:14.5px!important;
-    line-height:1.8!important;
-    letter-spacing:.005em!important;
-    margin-bottom:19px!important;
-  }
-  body[data-page="story-page"] .v63-story-founder .shaneryn-my-story .shaneryn-my-story-motto{
-    font-size:29px!important;
-    line-height:1.3!important;
-  }
-}
+
+body[data-page="look"] .v1193-look-accessory-link{display:block;line-height:0}
+body[data-page="look"] .v1193-look-accessory-link img{height:auto;aspect-ratio:auto;object-fit:contain}
+body[data-page="look"] .v1193-look-accessory-cta{font:600 10px/1.5 var(--sans,Arial,sans-serif);color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px;align-self:flex-start}
+/* Optional featured clothing collections live within the approved home chapter. */
+body[data-page="home"] .v1193-home-curated,body[data-page="index"] .v1193-home-curated{padding:32px 0 10px}
+.v1193-home-curated>.eyebrow{font-size:12px;letter-spacing:.15em;margin-bottom:20px}
+.v1193-home-curated-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:22px;align-items:start}
+.v1193-home-curated-grid a{color:inherit;text-decoration:none;display:block}
+.v1193-home-curated-grid img{display:block;width:100%;height:auto;aspect-ratio:auto;max-height:none;object-fit:contain;background:transparent}
+.v1193-home-curated-grid span{display:block;margin-top:12px;font:400 clamp(22px,2.6vw,32px)/1.25 var(--serif,Georgia,serif)}
+.v1193-home-curated-grid small{font-size:14px;color:#d0a5c0}
+
+body[data-page="accessories"] .v1193-category-links .v1193-category-cover{border:0;padding:0;max-width:220px;flex:1 1 190px}
+body[data-page="accessories"] .v1193-category-cover img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;background:transparent}
+body[data-page="accessories"] .v1193-category-cover span{display:block;padding:10px 0;font:400 22px/1.2 var(--serif,Georgia,serif)}
+
+/* V1.20.17: Accessories pre-launch placeholder, using the approved heading scale. */
+body[data-page="accessories"] .sh-accessories-coming-soon {padding:clamp(42px,7vw,90px) 16px;text-align:center;}
+html body[data-page="accessories"] .shaneryn-public-site .sh-accessories-coming-soon h2 {font-family:var(--serif,Georgia,serif)!important;font-weight:500!important;font-size:clamp(30px,4vw,48px)!important;line-height:1.12!important;margin:0;}
+@media(max-width:767px){html body[data-page="accessories"] .shaneryn-public-site .sh-accessories-coming-soon h2{font-size:32px!important;}}
 
 /* V1.20: isolated mobile overrides and the approved desktop photo-strip inset. */
 .sh120-nav,.sh120-footer-toggle,.sh120-filter-close,.sh120-filter-shade,.sh120-share,.sh120-sort,.sh120-zoom-controls,.sh120-whatsapp{display:none}
@@ -3619,6 +3702,11 @@ html body[data-page="story-page"] .shaneryn-public-site .v63-story-founder .shan
 
 .site-footer .sh1224-footer-location a svg{width:16px;height:16px;vertical-align:middle;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.5}
 @media(max-width:767px){body[data-page] .site-footer .sh1224-footer-location.sh120-collapsed>:not(h4){display:block!important}.site-footer .sh1224-footer-location .sh120-footer-toggle{pointer-events:none}.site-footer .sh1224-footer-location .sh120-footer-heading{display:block!important}.site-footer .sh1224-footer-location .sh120-footer-toggle{display:none!important}}
+
+/* V1.23.8: homepage founder body copy uses the existing Our Story size controls.
+   Do not resize the decorative title, greeting, signature or sign-off. */
+html body[data-page="home"] .shaneryn-public-site .founder-v55 .founder-letter p:not(.founder-lotsa){font-size:var(--sh-founder-desktop,16px)!important}
+@media(max-width:767px){html body[data-page="home"] .shaneryn-public-site .founder-v55 .founder-letter p:not(.founder-lotsa){font-size:var(--sh-founder-mobile,14px)!important}}
 
 /* Keep the approved background and copy composition; layer the film above its poster. */
 #film[data-sh-home-film] .sh-home-film-poster,#film[data-sh-home-film] .sh-home-film-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
