@@ -20,3 +20,15 @@ html body[data-page="home"] #film[data-sh-home-film],html body[data-page="home"]
 html body[data-page="home"] #film[data-sh-home-film]:not(.sh-film-image-ready):not(.sh-film-video-ready)::before,html body[data-page="home"] #film[data-sh-home-film]:not(.sh-film-image-ready):not(.sh-film-video-ready)::after {opacity:0!important;}
 #film[data-sh-home-film][data-film-bound]:not(.sh-film-image-ready) .sh-home-film-poster {visibility:hidden;}
 #film[data-sh-home-film] .sh-home-film-video,#film[data-sh-home-film] .sh-home-film-poster img {background:transparent!important;}
+
+/* V1.23.8.3: bottom-align the existing CMS copy only within the homepage film. */
+#film[data-sh-home-film].film-v4 {align-items:flex-end!important;}
+#film[data-sh-home-film] .film-content {align-self:flex-end!important;margin-block:0!important;padding:0 0 clamp(72px,7vh,108px)!important;}
+#film[data-sh-home-film]::before {background:linear-gradient(to top,rgba(13,10,15,.55),rgba(13,10,15,.08) 44%,transparent 70%)!important;}
+#film[data-sh-home-film].sh-film-video-ready .sh-home-film-video {opacity:1;}
+@media(max-width:720px){
+ #film[data-sh-home-film] .film-content {padding:0 0 calc(84px + env(safe-area-inset-bottom,0px))!important;}
+ #film[data-sh-home-film] .sh-home-film-play {right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));}
+ #film[data-sh-home-film]:has(.sh-home-film-video.has-controls) .film-content {padding-bottom:calc(126px + env(safe-area-inset-bottom,0px))!important;}
+ #film[data-sh-home-film]:has(.sh-home-film-video.has-controls) .sh-home-film-play {bottom:calc(62px + env(safe-area-inset-bottom,0px));}
+}
