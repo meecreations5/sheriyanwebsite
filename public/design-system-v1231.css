@@ -74,3 +74,13 @@ body[data-page="home"] #home-current-work .occasion-ref-copy{justify-content:spa
 body[data-page="home"] #home-current-work .occasion-ref-arrow{margin-left:auto}
 
 .sh-current-archive-media{display:flex;justify-content:center;align-items:center;min-height:0}.sh-current-archive-media video{max-width:min(94vw,900px);max-height:calc(94dvh - 104px);object-fit:contain}
+
+/* V1.23.8.2: preserve the homepage Bespoke CTA fill and keep its label and
+   arrow readable when the inverse-mode hover background becomes cream. */
+html[data-color-mode="inverse"] body[data-page="home"] .shaneryn-public-site #bespoke .bespoke-copy > a.outlined-btn:is(:hover,:focus-visible) {
+ background:var(--sh-text-primary,#F2EEE6)!important;
+ color:#211B23!important;
+}
+html[data-color-mode="inverse"] body[data-page="home"] .shaneryn-public-site #bespoke .bespoke-copy > a.outlined-btn:is(:hover,:focus-visible) > span {
+ color:inherit!important;
+}
