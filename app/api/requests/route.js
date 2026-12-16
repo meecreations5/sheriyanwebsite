@@ -40,7 +40,8 @@ export async function POST(request){
   if(f.website)return send({ok:true,reference:'REQUEST-RECEIVED'});
   const name=cut(f.name,120),email=cut(f.email,254),phone=cut(f.phone,35);let message=cut(f.message||f.notes,1600);
   if(name.length<2||!validEmail(email))return send({error:'Please enter your name and email'},400);
-  if(needsBespokePhone(input)&&!validCustomerPhone(phone))return send({error:'A valid phone number is required for Bespoke enquiries'},400);
+  if(!validCustomerPhone(phone))return send({error:'Please enter a valid phone number'},400);
+  if(kind==='enquiry'&&String(input.source||'').split('?')[0].replace(/\/$/,'')==='/contact'&&!cut(f.interest,120))return send({error:'Please select your enquiry interest'},400);
   if(isBespokeMeasurement(input)){
    const checked=validateBespokeMeasurements(f,f.garmentType==='look'?await loadProducts({fresh:true}):[]);
    f={...checked,name,email,phone,otherGarment:cut(f.otherGarment,180),occasionWear:cut(f.occasionWear,500),lookReference:cut(f.lookReference,160),requirements:cut(f.requirements,1600)};message=checked.message;

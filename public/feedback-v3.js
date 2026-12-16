@@ -70,7 +70,7 @@
        const key=group+' / '+name,stored=valueStore.get(scope()+key);
        const value=stored==null?'':round1(stored);
        const htmlId='meas-'+(mode+'-'+select.value+'-'+key).replace(/[^a-zA-Z0-9]+/g,'-').toLowerCase();
-       return `<label for="${htmlId}"><span class="sh-measure-label">${esc(name)} *</span><input id="${htmlId}" name="${esc(key)}" data-measure-key="${esc(key)}" type="number" step="0.1" min="0.1" max="140" inputmode="decimal" required aria-required="true" placeholder="${esc(/^optional$/i.test(copy('bespokeMeasurementPlaceholderV12212','Required').trim())?'Required':copy('bespokeMeasurementPlaceholderV12212','Required'))}" value="${esc(value)}"></label>`;
+       return `<label for="${htmlId}"><span class="sh-measure-label">${esc(name.replace(/\s*\(in\)\s*$/i,''))} *</span><input id="${htmlId}" name="${esc(key)}" data-measure-key="${esc(key)}" type="number" step="0.1" min="0.1" max="140" inputmode="decimal" required aria-required="true" value="${esc(value)}"></label>`;
      }).join('')}</div></fieldset>`).join('');
      const status=$('#cv3-unit-hint');if(status)status.textContent=select.value&&!Object.keys(groups).length?copy('bespokeMeasurementUnavailableV12212','Measurements are not configured for this selection. Please contact the studio.'):document.body?.dataset?.page==='bespoke-page'?'':'Enter all measurements in inches (in).';
    }

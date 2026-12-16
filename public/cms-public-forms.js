@@ -18,6 +18,7 @@
   const kind=selectors[form.id];const raw=new FormData(form);const photo=raw.get('referenceImage');const fields=Object.fromEntries([...raw].filter(([,v])=>typeof v==='string').map(([k,v])=>[k,clean(v)]));
   const status=form.querySelector('#ep-contact-status,#v67-appointment-status,.modal-info,[role=status]');
   if(!form.checkValidity()){form.reportValidity();if(status)status.textContent=copy("formRequired","Please complete the required fields.");return}
+  if(!/^[+()0-9. -]{7,35}$/.test(fields.phone||'')||(fields.phone||'').replace(/\D/g,'').length<7||(fields.phone||'').replace(/\D/g,'').length>15){if(status)status.textContent='Please enter a valid phone number.';form.querySelector('[name=phone]')?.focus();return;}
   const button=form.querySelector('button[type="submit"]');if(button){button.disabled=true;button.dataset.cmsSending='1'}
   if(status)status.textContent=copy("formSending","Sending your request securely…");
   try{

@@ -139,7 +139,7 @@
     fields.innerHTML=Object.entries(groups).map(([group,names])=>`<fieldset class="ld-measure-fields-group"><legend>${esc(group)}</legend><div class="ld-measure-fields-grid">${names.map(name=>{
       const key=group+' / '+name;
       const base=canonicalInches.get(key);
-      return `<label><span class="sh-measure-label">${esc(name)}</span><input type="number" inputmode="decimal" min="0.1" max="140" step="0.1" data-ld-measure="${esc(key)}" value="${esc(base==null?'':round1(base))}" placeholder="Optional" /></label>`;
+      return `<label><span class="sh-measure-label">${esc(name.replace(/\s*\(in\)\s*$/i,''))}</span><input type="number" inputmode="decimal" min="0.1" max="140" step="0.1" data-ld-measure="${esc(key)}" value="${esc(base==null?'':round1(base))}" /></label>`;
     }).join('')}</div></fieldset>`).join('');
     $('#ld-measure-status').textContent='';
   }
@@ -196,6 +196,7 @@
     if(!$('#ld-customer-email')?.checkValidity()||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
       status.textContent='Please enter a valid email address.';$('#ld-customer-email')?.focus();return;
     }
+    if(!/^[+()0-9. -]{7,35}$/.test(phone)||phone.replace(/\D/g,'').length<7||phone.replace(/\D/g,'').length>15){status.textContent='Please enter a valid phone number.';$('#ld-customer-phone')?.focus();return;}
     const button=$('#ld-enquire-measures');
     if(button.disabled)return;
     button.disabled=true;
