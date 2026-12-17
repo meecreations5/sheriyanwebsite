@@ -72,13 +72,8 @@
     }
   }
   copyButton?.addEventListener('click',async()=>{if(valid())await copyRequest();});
-  form.addEventListener('submit',async event=>{
+  form.addEventListener('submit',event=>{
     event.preventDefault();
-    if(!valid())return;
-    if(emailReady){
-      const subject='SHANERYN | Private appointment request — '+value('service');
-      status.textContent='Opening an email draft. Review and SEND it to request an appointment. This is not a confirmed booking.';
-      window.location.href=`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary())}`;
-    } else await copyRequest();
+    status.textContent='The secure appointment form is still loading. Please try again.';
   });
 })();

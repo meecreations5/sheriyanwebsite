@@ -4,7 +4,7 @@
  "title": "SHANERYN | Fashion Film",
  "description": "Explore the SHANERYN fashion film visual showcase.",
  "visible": true,
- "bodyHtml": "<a class=\"v47-skip-link\" data-cms-href=\"f00001\" data-cms-text-refs=\"f00134\" data-cms-visibility=\"f00077\" href=\"#main-content\"><!--cms:f00134-->Skip to main content<!--/cms:f00134--></a><div class=\"topline\"></div><header class=\"site-header\" id=\"site-header\"><div class=\"header-inner\">\n<nav aria-label=\"Main menu\" class=\"nav-primary\" data-cms-aria_label=\"f00002\"><a data-cms-href=\"f00003\" data-cms-text-refs=\"f00135\" data-cms-visibility=\"f00078\" href=\"collections.html\"><!--cms:f00135-->Collections<!--/cms:f00135--></a><a data-cms-href=\"f00004\" data-cms-text-refs=\"f00136\" data-cms-visibility=\"f00079\" href=\"bespoke.html\"><!--cms:f00136-->Bespoke<!--/cms:f00136--></a></nav>\n<a aria-label=\"SHANERYN Home\" class=\"brand\" data-cms-aria_label=\"f00006\" data-cms-href=\"f00005\" data-cms-visibility=\"f00080\" href=\"index.html\"><img alt=\"SHANERYN\" class=\"logo-original\" data-cms-alt=\"f00008\" data-cms-src=\"f00007\" data-cms-visibility=\"f00081\" height=\"55\" src=\"assets/brand/shaneryn-wordmark-magenta.png\" width=\"215\"/><img alt=\"\" aria-hidden=\"true\" class=\"logo-inverse\" data-cms-src=\"f00009\" data-cms-visibility=\"f00082\" height=\"55\" src=\"assets/brand/shaneryn-wordmark-light.png\" width=\"215\"/></a>\n<nav aria-label=\"Additional links\" class=\"nav-right\" data-cms-aria_label=\"f00010\"><a data-cms-href=\"f00011\" data-cms-text-refs=\"f00137\" data-cms-visibility=\"f00083\" href=\"story.html\"><!--cms:f00137-->Our Story<!--/cms:f00137--></a><a data-cms-href=\"f00012\" data-cms-text-refs=\"f00138\" data-cms-visibility=\"f00084\" href=\"bespoke.html#services\"><!--cms:f00138-->Styling Services<!--/cms:f00138--></a><button aria-controls=\"mobile-menu\" aria-expanded=\"false\" aria-label=\"Open menu\" class=\"icon-button menu-toggle v47-menu-toggle\" data-cms-aria_label=\"f00013\" data-cms-visibility=\"f00085\" id=\"menu-toggle\" type=\"button\"><span aria-hidden=\"true\" class=\"v47-menu-label\" data-cms-text-refs=\"f00139\"><!--cms:f00139-->Menu<!--/cms:f00139--></span><svg aria-hidden=\"true\" viewbox=\"0 0 24 24\"><path d=\"M3 7h18M3 12h18M3 17h18\"></path></svg></button><button aria-label=\"View saved looks\" class=\"icon-button\" data-cms-aria_label=\"f00014\" data-cms-visibility=\"f00086\" data-open-saved=\"\" type=\"button\"><svg aria-hidden=\"true\" viewbox=\"0 0 24 24\"><path d=\"M20.3 8.2c0 5.5-8.3 11.4-8.3 11.4S3.7 13.7 3.7 8.2a4.7 4.7 0 0 1 8.3-2.8 4.7 4.7 0 0 1 8.3 2.8Z\"></path></svg><span class=\"heart-count\" data-cms-text-refs=\"f00140\" data-saved-count=\"\"><!--cms:f00140-->0<!--/cms:f00140--></span></button></nav></div></header>\n<nav aria-hidden=\"true\" aria-label=\"Explore SHANERYN\" class=\"mobile-menu\" data-cms-aria_label=\"f00015\" id=\"mobile-menu\"><a data-cms-href=\"f00016\" data-cms-text-refs=\"f00141\" data-cms-visibility=\"f00087\" href=\"index.html\"><!--cms:f00141-->Homepage<!--/cms:f00141--><small data-cms-text-refs=\"f00142\"><!--cms:f00142-->01<!--/cms:f00142--></small></a><a data-cms-href=\"f00017\" data-cms-text-refs=\"f00143\" data-cms-visibility=\"f00088\" href=\"index.html#occasion\"><!--cms:f00143-->Shop by Style<!--/cms:f00143--><small data-cms-text-refs=\"f00144\"><!--cms:f00144-->02<!--/cms:f00144--></small></a><a data-cms-href=\"f00018\" data-cms-text-refs=\"f00145\" data-cms-visibility=\"f00089\" href=\"collections.html\"><!--cms:f00145-->Collections<!--/cms:f00145--><small data-cms-text-refs=\"f00146\"><!--cms:f00146-->03<!--/cms:f00146--></small></a><a data-cms-href=\"f00019\" data-cms-text-refs=\"f00147\" data-cms-visibility=\"f00090\" href=\"bespoke.html\"><!--cms:f00147-->Bespoke<!--/cms:f00147--><small data-cms-text-refs=\"f00148\"><!--cms:f00148-->04<!--/cms:f00148--></small></a><a data-cms-href=\"f00020\" data-cms-text-refs=\"f00149\" data-cms-visibility=\"f00091\" href=\"bespoke.html#services\"><!--cms:f00149-->Styling Services<!--/cms:f00149--><small data-cms-text-refs=\"f00150\"><!--cms:f00150-->05<!--/cms:f00150--></small></a><a data-cms-href=\"f00021\" data-cms-text-refs=\"f00151\" data-cms-visibility=\"f00092\" href=\"story.html\"><!--cms:f00151-->Our Story<!--/cms:f00151--><small data-cms-text-refs=\"f00152\"><!--cms:f00152-->06<!--/cms:f00152--></small></a><a aria-current=\"page\" data-cms-href=\"f00022\" data-cms-text-refs=\"f00153\" data-cms-visibility=\"f00093\" href=\"film.html\"><!--cms:f00153-->Fashion Film<!--/cms:f00153--><small data-cms-text-refs=\"f00154\"><!--cms:f00154-->07<!--/cms:f00154--></small></a><a data-cms-href=\"f00023\" data-cms-text-refs=\"f00155\" data-cms-visibility=\"f00094\" href=\"testimonials.html\"><!--cms:f00155-->Testimonials<!--/cms:f00155--><small data-cms-text-refs=\"f00156\"><!--cms:f00156-->08<!--/cms:f00156--></small></a><a data-cms-href=\"f00024\" data-cms-text-refs=\"f00157\" data-cms-visibility=\"f00095\" href=\"contact.html\"><!--cms:f00157-->Contact<!--/cms:f00157--><small data-cms-text-refs=\"f00158\"><!--cms:f00158-->09<!--/cms:f00158--></small></a><button data-cms-text-refs=\"f00159\" data-cms-visibility=\"f00096\" data-open-saved=\"\" type=\"button\"><!--cms:f00159-->Saved Looks <!--/cms:f00159--><small data-cms-text-refs=\"f00160\"><!--cms:f00160-->♥<!--/cms:f00160--></small></button><button data-cms-text-refs=\"f00161\" data-cms-visibility=\"f00097\" data-open-inquiry=\"\" type=\"button\"><!--cms:f00161-->Enquire <!--/cms:f00161--><small data-cms-text-refs=\"f00162\"><!--cms:f00162-->↗<!--/cms:f00162--></small></button></nav><div class=\"v47-menu-scrim\" hidden=\"\" id=\"v47-menu-scrim\"></div><main id=\"main-content\">\n<section class=\"ep-film-stage\" data-cms-section=\"s-000\"><div class=\"film-autoplay-stage cv3-film-page-frame\" data-film-autoplay=\"\"><iframe allow=\"autoplay; encrypted-media; picture-in-picture\" allowfullscreen=\"\" data-cms-title=\"f00025\" hidden=\"\" title=\"SHANERYN fashion film\"></iframe><video aria-label=\"SHANERYN editorial motion preview\" class=\"v49-film-motion\" data-cms-aria_label=\"f00026\" data-film-motion=\"\" loop=\"\" muted=\"\" playsinline=\"\" poster=\"assets/brand/Shaneryn7047.webp\" preload=\"metadata\"><source data-cms-src=\"f00027\" src=\"assets/film/shaneryn-motion-preview.mp4\" type=\"video/mp4\"/></video><div class=\"film-autoplay-fallback\" data-film-placeholder=\"\" hidden=\"\"><span data-cms-text-refs=\"f00163\"><!--cms:f00163-->THE FASHION FILM<!--/cms:f00163--></span><small data-cms-text-refs=\"f00164\"><!--cms:f00164-->An editorial film of movement and expression<!--/cms:f00164--></small></div></div><img alt=\"Original SHANERYN fashion campaign still\" class=\"ep-film-image\" data-cms-alt=\"f00029\" data-cms-src=\"f00028\" data-cms-visibility=\"f00098\" src=\"assets/brand/Shaneryn7047.webp\"/><div class=\"ep-film-shade\"></div><div class=\"ep-film-content\"><div class=\"ep-breadcrumb\"><a data-cms-href=\"f00030\" data-cms-text-refs=\"f00165\" data-cms-visibility=\"f00099\" href=\"index.html\"><!--cms:f00165-->SHANERYN<!--/cms:f00165--></a><span data-cms-text-refs=\"f00166\"><!--cms:f00166-->/<!--/cms:f00166--></span><span data-cms-text-refs=\"f00167\"><!--cms:f00167-->FASHION FILM<!--/cms:f00167--></span></div><span class=\"ep-kicker\" data-cms-text-refs=\"f00168\"><!--cms:f00168-->SHANERYN / A STUDY IN MOTION<!--/cms:f00168--></span><h1 data-cms-text-refs=\"f00169\"><!--cms:f00169-->Stories<!--/cms:f00169--><br/><em data-cms-text-refs=\"f00170\"><!--cms:f00170-->in Motion.<!--/cms:f00170--></em></h1><p data-cms-text-refs=\"f00171\"><!--cms:f00171-->First toast to the last dance.<!--/cms:f00171--></p><button aria-label=\"Play the SHANERYN motion preview\" class=\"ep-film-play\" data-cms-aria_label=\"f00031\" data-cms-text-refs=\"f00172\" data-cms-visibility=\"f00100\" data-film-manual=\"\" hidden=\"\" type=\"button\"><!--cms:f00172-->▶ <!--/cms:f00172--><span data-cms-text-refs=\"f00173\"><!--cms:f00173-->PLAY MOTION PREVIEW<!--/cms:f00173--></span></button></div><span class=\"ep-film-folio\" data-cms-text-refs=\"f00174\"><!--cms:f00174-->MOTION / CHAPTER 04<!--/cms:f00174--></span></section>\n<section class=\"ep-wide-quote ep-film-below\" data-cms-section=\"s-001\"><span class=\"ep-kicker\" data-cms-text-refs=\"f00175\"><!--cms:f00175-->THE NEXT CHAPTER<!--/cms:f00175--></span><p data-cms-text-refs=\"f00176\"><!--cms:f00176-->Every story has <!--/cms:f00176--><em data-cms-text-refs=\"f00177\"><!--cms:f00177-->a rhythm.<!--/cms:f00177--></em></p><span class=\"ep-smallnote\" data-cms-text-refs=\"f00178\"><!--cms:f00178-->A glimpse into the movement, mood and expression of SHANERYN.<!--/cms:f00178--></span></section><section aria-labelledby=\"v51-film-discovery-title\" class=\"v51-film-discovery wrap\" data-cms-section=\"s-002\"><div class=\"v51-section-header\"><div><span class=\"ep-kicker\" data-cms-text-refs=\"f00179\"><!--cms:f00179-->BEYOND THE FRAME<!--/cms:f00179--></span><h2 data-cms-text-refs=\"f00180\" id=\"v51-film-discovery-title\"><!--cms:f00180-->Discover the looks.<!--/cms:f00180--></h2></div><p data-cms-text-refs=\"f00181\"><!--cms:f00181-->The stories continue through the SHANERYN collection.<!--/cms:f00181--></p></div>\n<div class=\"v51-film-look-grid\">\n<a data-cms-href=\"f00032\" data-cms-visibility=\"f00101\" href=\"look.html?id=SH-FIREHEART\"><img alt=\"Fire &amp; Heart full-length outfit\" data-cms-alt=\"f00034\" data-cms-src=\"f00033\" data-cms-visibility=\"f00102\" loading=\"lazy\" src=\"assets/collection-full/fire-and-heart.webp\"/><span data-cms-text-refs=\"f00182\"><!--cms:f00182-->FIRE &amp; HEART <!--/cms:f00182--><small data-cms-text-refs=\"f00183\"><!--cms:f00183-->EXPLORE THE LOOK ↗<!--/cms:f00183--></small></span></a>\n<a data-cms-href=\"f00035\" data-cms-visibility=\"f00103\" href=\"look.html?id=SH-STARLIGHT\"><img alt=\"Starlight full-length outfit\" data-cms-alt=\"f00037\" data-cms-src=\"f00036\" data-cms-visibility=\"f00104\" loading=\"lazy\" src=\"assets/collection-full/starlight.webp\"/><span data-cms-text-refs=\"f00184\"><!--cms:f00184-->STARLIGHT <!--/cms:f00184--><small data-cms-text-refs=\"f00185\"><!--cms:f00185-->EXPLORE THE LOOK ↗<!--/cms:f00185--></small></span></a>\n<a data-cms-href=\"f00038\" data-cms-visibility=\"f00105\" href=\"look.html?id=SH-BLAZE\"><img alt=\"Blaze full-length outfit\" data-cms-alt=\"f00040\" data-cms-src=\"f00039\" data-cms-visibility=\"f00106\" loading=\"lazy\" src=\"assets/collection-full/blaze.webp\"/><span data-cms-text-refs=\"f00186\"><!--cms:f00186-->BLAZE <!--/cms:f00186--><small data-cms-text-refs=\"f00187\"><!--cms:f00187-->EXPLORE THE LOOK ↗<!--/cms:f00187--></small></span></a>\n</div><p class=\"v51-film-note\" data-cms-text-refs=\"f00188\"><!--cms:f00188-->The official fashion film and its featured garments will be confirmed when the final production is available.<!--/cms:f00188--></p></section>\n</main><footer class=\"site-footer\" id=\"footer\">\n<img alt=\"\" aria-hidden=\"true\" class=\"footer-watermark-monogram\" data-cms-src=\"f00041\" data-cms-visibility=\"f00107\" loading=\"lazy\" src=\"assets/brand/shaneryn-monogram.png\"/>\n<div class=\"wrap\">\n<nav aria-label=\"Footer navigation\" class=\"footer-grid\" data-cms-aria_label=\"f00042\">\n<div class=\"footer-col\"><h4 data-cms-text-refs=\"f00189\"><!--cms:f00189-->Explore<!--/cms:f00189--></h4>\n<a data-cms-href=\"f00043\" data-cms-text-refs=\"f00190\" data-cms-visibility=\"f00108\" href=\"index.html\"><!--cms:f00190-->Homepage<!--/cms:f00190--></a><a data-cms-href=\"f00044\" data-cms-text-refs=\"f00191\" data-cms-visibility=\"f00109\" href=\"collections.html\"><!--cms:f00191-->Collections<!--/cms:f00191--></a><a data-cms-href=\"f00045\" data-cms-text-refs=\"f00192\" data-cms-visibility=\"f00110\" href=\"index.html#occasion\"><!--cms:f00192-->Shop by Style<!--/cms:f00192--></a></div>\n<div class=\"footer-col\"><h4 data-cms-text-refs=\"f00193\"><!--cms:f00193-->The World<!--/cms:f00193--></h4>\n<a data-cms-href=\"f00046\" data-cms-text-refs=\"f00194\" data-cms-visibility=\"f00111\" href=\"story.html\"><!--cms:f00194-->Our Story<!--/cms:f00194--></a><a data-cms-href=\"f00047\" data-cms-text-refs=\"f00195\" data-cms-visibility=\"f00112\" href=\"bespoke.html\"><!--cms:f00195-->Bespoke<!--/cms:f00195--></a><a data-cms-href=\"f00048\" data-cms-text-refs=\"f00196\" data-cms-visibility=\"f00113\" href=\"bespoke.html#services\"><!--cms:f00196-->Styling Services<!--/cms:f00196--></a><a data-cms-href=\"f00049\" data-cms-text-refs=\"f00197\" data-cms-visibility=\"f00114\" href=\"film.html\"><!--cms:f00197-->Fashion Film<!--/cms:f00197--></a><a data-cms-href=\"f00050\" data-cms-text-refs=\"f00198\" data-cms-visibility=\"f00115\" href=\"testimonials.html\"><!--cms:f00198-->Testimonials<!--/cms:f00198--></a></div>\n<div class=\"footer-col\"><h4 data-cms-text-refs=\"f00199\"><!--cms:f00199-->Connect<!--/cms:f00199--></h4>\n<a data-cms-href=\"f00051\" data-cms-text-refs=\"f00200\" data-cms-visibility=\"f00116\" href=\"contact.html\"><!--cms:f00200-->Request Details<!--/cms:f00200--></a>\n<button data-cms-text-refs=\"f00201\" data-cms-visibility=\"f00117\" data-open-saved=\"\" type=\"button\"><!--cms:f00201-->Saved Looks<!--/cms:f00201--></button>\n<p class=\"footer-direct\" data-cms-text-refs=\"f00202 f00203\"><!--cms:f00202-->Personal enquiries only<!--/cms:f00202--><br/><!--cms:f00203-->No online checkout<!--/cms:f00203--></p>\n<a data-cms-href=\"f00052\" data-cms-text-refs=\"f00204\" data-cms-visibility=\"f00118\" href=\"mailto:info@shenerian.com\"><!--cms:f00204-->info@shenerian.com<!--/cms:f00204--></a></div>\n</nav><div class=\"footer-masthead\">\n<a aria-label=\"SHANERYN — back to homepage\" class=\"footer-logo\" data-cms-aria_label=\"f00054\" data-cms-href=\"f00053\" data-cms-visibility=\"f00119\" href=\"index.html\">\n<img alt=\"SHANERYN\" class=\"logo-original\" data-cms-alt=\"f00056\" data-cms-src=\"f00055\" data-cms-visibility=\"f00120\" decoding=\"async\" height=\"129\" loading=\"lazy\" src=\"assets/brand/shaneryn-wordmark-magenta.png\" width=\"490\"/><img alt=\"\" aria-hidden=\"true\" class=\"logo-inverse\" data-cms-src=\"f00057\" data-cms-visibility=\"f00121\" height=\"129\" loading=\"lazy\" src=\"assets/brand/shaneryn-wordmark-light.png\" width=\"490\"/>\n</a>\n<span aria-hidden=\"true\" class=\"footer-rule\"></span>\n</div>\n<div class=\"footer-bottom\"><span data-cms-text-refs=\"f00205\"><!--cms:f00205-->© 2026 SHANERYN<!--/cms:f00205--></span><span data-cms-text-refs=\"f00206\"><!--cms:f00206-->Personal enquiries only · No online checkout<!--/cms:f00206--></span></div>\n</div>\n</footer><button aria-label=\"Back to top\" class=\"backtotop\" data-cms-aria_label=\"f00058\" data-cms-text-refs=\"f00207\" data-cms-visibility=\"f00122\" id=\"backtotop\" type=\"button\"><!--cms:f00207-->↑<!--/cms:f00207--></button><div aria-live=\"polite\" class=\"toast\" id=\"toast\" role=\"status\"></div><div aria-label=\"SHANERYN outfit enquiry\" aria-modal=\"true\" class=\"modal\" data-cms-aria_label=\"f00059\" hidden=\"\" id=\"inquiry-modal\" role=\"dialog\"><div class=\"modal-window dialog-small\"><button aria-label=\"Close\" class=\"modal-close\" data-close-modal=\"\" data-cms-aria_label=\"f00060\" data-cms-text-refs=\"f00208\" data-cms-visibility=\"f00123\" type=\"button\"><!--cms:f00208-->×<!--/cms:f00208--></button><span class=\"eyebrow\" data-cms-text-refs=\"f00209\"><!--cms:f00209-->PERSONAL ENQUIRY<!--/cms:f00209--></span><h2 data-cms-text-refs=\"f00210\"><!--cms:f00210-->Begin a Conversation.<!--/cms:f00210--></h2><p class=\"bodycopy\" data-cms-text-refs=\"f00211\"><!--cms:f00211-->Prepare a personal enquiry about your look. Copy your request or open an email draft; this site does not submit it automatically.<!--/cms:f00211--></p><form id=\"inquiry-form\"><label data-cms-text-refs=\"f00212\" for=\"inquiry-name\"><!--cms:f00212-->Your name<!--/cms:f00212--></label><input autocomplete=\"name\" data-cms-placeholder=\"f00061\" id=\"inquiry-name\" name=\"name\" placeholder=\"Your name\" required=\"\"/><label data-cms-text-refs=\"f00213\" for=\"inquiry-email\"><!--cms:f00213-->Email address<!--/cms:f00213--></label><input autocomplete=\"email\" data-cms-placeholder=\"f00062\" id=\"inquiry-email\" name=\"email\" placeholder=\"you@example.com\" required=\"\" type=\"email\"/><label data-cms-text-refs=\"f00214\" for=\"inquiry-look\"><!--cms:f00214-->Collection or look reference<!--/cms:f00214--></label><input data-cms-placeholder=\"f00063\" id=\"inquiry-look\" name=\"look\" placeholder=\"e.g. SH-PS-01\"/><label data-cms-text-refs=\"f00215\" for=\"inquiry-garment\"><!--cms:f00215-->Garment type (optional)<!--/cms:f00215--></label><select id=\"inquiry-garment\" name=\"garmentType\"><option data-cms-text-refs=\"f00216\" value=\"\"><!--cms:f00216-->Please select if relevant<!--/cms:f00216--></option><option data-cms-text-refs=\"f00217\" value=\"Occasion Wear\"><!--cms:f00217-->Occasion Wear<!--/cms:f00217--></option><option data-cms-text-refs=\"f00218\" value=\"Bridal Wear (Women)\"><!--cms:f00218-->Bridal Wear (Women)<!--/cms:f00218--></option><option data-cms-text-refs=\"f00219\" value=\"Bridal Wear (Men)\"><!--cms:f00219-->Bridal Wear (Men)<!--/cms:f00219--></option><option data-cms-text-refs=\"f00220\" value=\"Formal Corporate Wear\"><!--cms:f00220-->Formal Corporate Wear<!--/cms:f00220--></option></select><label data-cms-text-refs=\"f00221\" for=\"inquiry-message\"><!--cms:f00221-->What would you like to know?<!--/cms:f00221--></label><textarea data-cms-placeholder=\"f00064\" id=\"inquiry-message\" name=\"message\" placeholder=\"Tell us about your occasion or requirements\"></textarea><div class=\"modal-actions\"><button class=\"filled-btn\" data-cms-text-refs=\"f00222\" data-cms-visibility=\"f00124\" type=\"submit\"><!--cms:f00222-->Copy Enquiry ↗<!--/cms:f00222--></button><button class=\"outlined-btn\" data-cms-text-refs=\"f00223\" data-cms-visibility=\"f00125\" id=\"open-email\" type=\"button\"><!--cms:f00223-->Open Email Draft ↗<!--/cms:f00223--></button></div></form><p class=\"modal-info\" data-cms-text-refs=\"f00224\"><!--cms:f00224-->Enquiries are prepared as email drafts to info@shenerian.com. The website does not send or save requests until CMS integration.<!--/cms:f00224--></p></div></div>\n<div aria-label=\"Saved looks\" aria-modal=\"true\" class=\"modal\" data-cms-aria_label=\"f00065\" hidden=\"\" id=\"saved-modal\" role=\"dialog\"><div class=\"modal-window dialog-small\"><button aria-label=\"Close\" class=\"modal-close\" data-close-modal=\"\" data-cms-aria_label=\"f00066\" data-cms-text-refs=\"f00225\" data-cms-visibility=\"f00126\" type=\"button\"><!--cms:f00225-->×<!--/cms:f00225--></button><span class=\"eyebrow\" data-cms-text-refs=\"f00226\"><!--cms:f00226-->YOUR EDIT<!--/cms:f00226--></span><h2 data-cms-text-refs=\"f00227\"><!--cms:f00227-->Saved Looks.<!--/cms:f00227--></h2><p class=\"bodycopy\" data-cms-text-refs=\"f00228\"><!--cms:f00228-->A shortlist saved locally in your browser; no sign-in required.<!--/cms:f00228--></p><div class=\"saved-list\" id=\"saved-list\"></div><a class=\"outlined-btn\" data-close-modal=\"\" data-cms-href=\"f00067\" data-cms-text-refs=\"f00229\" data-cms-visibility=\"f00127\" href=\"collections.html\"><!--cms:f00229-->Explore Collections ↗<!--/cms:f00229--></a></div></div>\n<div aria-label=\"Full screen outfit viewer\" aria-modal=\"true\" class=\"modal\" data-cms-aria_label=\"f00068\" hidden=\"\" id=\"look-modal\" role=\"dialog\"><div class=\"modal-window\"><button aria-label=\"Close\" class=\"modal-close\" data-close-modal=\"\" data-cms-aria_label=\"f00069\" data-cms-text-refs=\"f00230\" data-cms-visibility=\"f00128\" type=\"button\"><!--cms:f00230-->×<!--/cms:f00230--></button><div class=\"modal-frame\"><div class=\"modal-media\"><img alt=\"Outfit\" data-cms-alt=\"f00071\" data-cms-src=\"f00070\" data-cms-visibility=\"f00129\" id=\"look-modal-image\" src=\"assets/visual_13.jpg\"/><div class=\"gallery-controls\"><button aria-label=\"Previous look\" data-cms-aria_label=\"f00072\" data-cms-text-refs=\"f00231\" data-cms-visibility=\"f00130\" data-look-step=\"-1\" type=\"button\"><!--cms:f00231-->←<!--/cms:f00231--></button><button aria-label=\"Next look\" data-cms-aria_label=\"f00073\" data-cms-text-refs=\"f00232\" data-cms-visibility=\"f00131\" data-look-step=\"1\" type=\"button\"><!--cms:f00232-->→<!--/cms:f00232--></button></div></div><div class=\"modal-frame-copy\"><span class=\"eyebrow\" data-cms-text-refs=\"f00233\"><!--cms:f00233-->THE SHANERYN LOOKBOOK<!--/cms:f00233--></span><h2 data-cms-text-refs=\"f00234\" id=\"look-modal-title\"><!--cms:f00234-->Selected look<!--/cms:f00234--></h2><p data-cms-text-refs=\"f00235\" id=\"look-modal-code\"><!--cms:f00235-->Look reference<!--/cms:f00235--></p><p data-cms-text-refs=\"f00236\" id=\"look-modal-description\"><!--cms:f00236-->An editorial presentation of the look.<!--/cms:f00236--></p><p class=\"eyebrow\" data-cms-text-refs=\"f00237\" id=\"look-modal-position\"><!--cms:f00237-->1 / 12<!--/cms:f00237--></p><button class=\"outlined-btn\" data-cms-text-refs=\"f00238\" data-cms-visibility=\"f00132\" id=\"look-modal-inquiry\" type=\"button\"><!--cms:f00238-->Enquire About This Look ↗<!--/cms:f00238--></button></div></div></div></div>\n<div aria-label=\"Fashion film\" aria-modal=\"true\" class=\"modal\" data-cms-aria_label=\"f00074\" hidden=\"\" id=\"film-modal\" role=\"dialog\"><div class=\"modal-window\"><button aria-label=\"Close\" class=\"modal-close\" data-close-modal=\"\" data-cms-aria_label=\"f00075\" data-cms-text-refs=\"f00239\" data-cms-visibility=\"f00133\" type=\"button\"><!--cms:f00239-->×<!--/cms:f00239--></button><div class=\"video-poster\" id=\"film-placeholder\"><div><span class=\"eyebrow\" data-cms-text-refs=\"f00240\"><!--cms:f00240-->SHANERYN / FASHION IN MOTION<!--/cms:f00240--></span><h2 data-cms-text-refs=\"f00241\"><!--cms:f00241-->Stories in Motion<!--/cms:f00241--></h2><p data-cms-text-refs=\"f00242\"><!--cms:f00242-->The SHANERYN film will appear here once the approved video is available.<!--/cms:f00242--></p></div></div><iframe allow=\"accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen=\"\" class=\"video-frame\" data-cms-title=\"f00076\" hidden=\"\" id=\"film-iframe\" title=\"SHANERYN fashion film\"></iframe></div></div>",
+ "bodyHtml": "<a class=\"v47-skip-link\" data-cms-href=\"f00001\" data-cms-text-refs=\"f00134\" data-cms-visibility=\"f00077\" href=\"#main-content\"><!--cms:f00134-->Skip to main content<!--/cms:f00134--></a><div class=\"topline\"></div><header class=\"site-header\" id=\"site-header\"><div class=\"header-inner\">\n<nav aria-label=\"Main menu\" class=\"nav-primary\" data-cms-aria_label=\"f00002\"><a data-cms-href=\"f00003\" data-cms-text-refs=\"f00135\" data-cms-visibility=\"f00078\" href=\"collections.html\"><!--cms:f00135-->Collections<!--/cms:f00135--></a><a data-cms-href=\"f00004\" data-cms-text-refs=\"f00136\" data-cms-visibility=\"f00079\" href=\"bespoke.html\"><!--cms:f00136-->Bespoke<!--/cms:f00136--></a></nav>\n<a aria-label=\"SHANERYN Home\" class=\"brand\" data-cms-aria_label=\"f00006\" data-cms-href=\"f00005\" data-cms-visibility=\"f00080\" href=\"index.html\"><img alt=\"SHANERYN\" class=\"logo-original\" data-cms-alt=\"f00008\" data-cms-src=\"f00007\" data-cms-visibility=\"f00081\" height=\"55\" src=\"assets/brand/shaneryn-wordmark-magenta.png\" width=\"215\"/><img alt=\"\" aria-hidden=\"true\" class=\"logo-inverse\" data-cms-src=\"f00009\" data-cms-visibility=\"f00082\" height=\"55\" src=\"assets/brand/shaneryn-wordmark-light.png\" width=\"215\"/></a>\n<nav aria-label=\"Additional links\" class=\"nav-right\" data-cms-aria_label=\"f00010\"><a data-cms-href=\"f00011\" data-cms-text-refs=\"f00137\" data-cms-visibility=\"f00083\" href=\"story.html\"><!--cms:f00137-->Our Story<!--/cms:f00137--></a><a data-cms-href=\"f00012\" data-cms-text-refs=\"f00138\" data-cms-visibility=\"f00084\" href=\"bespoke.html#services\"><!--cms:f00138-->Styling Services<!--/cms:f00138--></a><button aria-controls=\"mobile-menu\" aria-expanded=\"false\" aria-label=\"Open menu\" class=\"icon-button menu-toggle v47-menu-toggle\" data-cms-aria_label=\"f00013\" data-cms-visibility=\"f00085\" id=\"menu-toggle\" type=\"button\"><span aria-hidden=\"true\" class=\"v47-menu-label\" data-cms-text-refs=\"f00139\"><!--cms:f00139-->Menu<!--/cms:f00139--></span><svg aria-hidden=\"true\" viewbox=\"0 0 24 24\"><path d=\"M3 7h18M3 12h18M3 17h18\"></path></svg></button><button aria-label=\"View saved looks\" class=\"icon-button\" data-cms-aria_label=\"f00014\" data-cms-visibility=\"f00086\" data-open-saved=\"\" type=\"button\"><svg aria-hidden=\"true\" viewbox=\"0 0 24 24\"><path d=\"M20.3 8.2c0 5.5-8.3 11.4-8.3 11.4S3.7 13.7 3.7 8.2a4.7 4.7 0 0 1 8.3-2.8 4.7 4.7 0 0 1 8.3 2.8Z\"></path></svg><span class=\"heart-count\" data-cms-text-refs=\"f00140\" data-saved-count=\"\"><!--cms:f00140-->0<!--/cms:f00140--></span></button></nav></div></header>\n<nav aria-hidden=\"true\" aria-label=\"Explore SHANERYN\" class=\"mobile-menu\" data-cms-aria_label=\"f00015\" id=\"mobile-menu\"><a data-cms-href=\"f00016\" data-cms-text-refs=\"f00141\" data-cms-visibility=\"f00087\" href=\"index.html\"><!--cms:f00141-->Homepage<!--/cms:f00141--><small data-cms-text-refs=\"f00142\"><!--cms:f00142-->01<!--/cms:f00142--></small></a><a data-cms-href=\"f00017\" data-cms-text-refs=\"f00143\" data-cms-visibility=\"f00088\" href=\"index.html#occasion\"><!--cms:f00143-->Shop by Style<!--/cms:f00143--><small data-cms-text-refs=\"f00144\"><!--cms:f00144-->02<!--/cms:f00144--></small></a><a data-cms-href=\"f00018\" data-cms-text-refs=\"f00145\" data-cms-visibility=\"f00089\" href=\"collections.html\"><!--cms:f00145-->Collections<!--/cms:f00145--><small data-cms-text-refs=\"f00146\"><!--cms:f00146-->03<!--/cms:f00146--></small></a><a data-cms-href=\"f00019\" data-cms-text-refs=\"f00147\" data-cms-visibility=\"f00090\" href=\"bespoke.html\"><!--cms:f00147-->Bespoke<!--/cms:f00147--><small data-cms-text-refs=\"f00148\"><!--cms:f00148-->04<!--/cms:f00148--></small></a><a data-cms-href=\"f00020\" data-cms-text-refs=\"f00149\" data-cms-visibility=\"f00091\" href=\"bespoke.html#services\"><!--cms:f00149-->Styling Services<!--/cms:f00149--><small data-cms-text-refs=\"f00150\"><!--cms:f00150-->05<!--/cms:f00150--></small></a><a data-cms-href=\"f00021\" data-cms-text-refs=\"f00151\" data-cms-visibility=\"f00092\" href=\"story.html\"><!--cms:f00151-->Our Story<!--/cms:f00151--><small data-cms-text-refs=\"f00152\"><!--cms:f00152-->06<!--/cms:f00152--></small></a><a aria-current=\"page\" data-cms-href=\"f00022\" data-cms-text-refs=\"f00153\" data-cms-visibility=\"f00093\" href=\"film.html\"><!--cms:f00153-->Fashion Film<!--/cms:f00153--><small data-cms-text-refs=\"f00154\"><!--cms:f00154-->07<!--/cms:f00154--></small></a><a data-cms-href=\"f00023\" data-cms-text-refs=\"f00155\" data-cms-visibility=\"f00094\" href=\"testimonials.html\"><!--cms:f00155-->Testimonials<!--/cms:f00155--><small data-cms-text-refs=\"f00156\"><!--cms:f00156-->08<!--/cms:f00156--></small></a><a data-cms-href=\"f00024\" data-cms-text-refs=\"f00157\" data-cms-visibility=\"f00095\" href=\"contact.html\"><!--cms:f00157-->Contact<!--/cms:f00157--><small data-cms-text-refs=\"f00158\"><!--cms:f00158-->09<!--/cms:f00158--></small></a><button data-cms-text-refs=\"f00159\" data-cms-visibility=\"f00096\" data-open-saved=\"\" type=\"button\"><!--cms:f00159-->Saved Looks <!--/cms:f00159--><small data-cms-text-refs=\"f00160\"><!--cms:f00160-->♥<!--/cms:f00160--></small></button><button data-cms-text-refs=\"f00161\" data-cms-visibility=\"f00097\" data-open-inquiry=\"\" type=\"button\"><!--cms:f00161-->Enquire <!--/cms:f00161--><small data-cms-text-refs=\"f00162\"><!--cms:f00162-->↗<!--/cms:f00162--></small></button></nav><div class=\"v47-menu-scrim\" hidden=\"\" id=\"v47-menu-scrim\"></div><main id=\"main-content\">\n<section class=\"ep-film-stage\" data-cms-section=\"s-000\"><div class=\"film-autoplay-stage cv3-film-page-frame\" data-film-autoplay=\"\"><iframe allow=\"autoplay; encrypted-media; picture-in-picture\" allowfullscreen=\"\" data-cms-title=\"f00025\" hidden=\"\" title=\"SHANERYN fashion film\"></iframe><video aria-label=\"SHANERYN editorial motion preview\" class=\"v49-film-motion\" data-cms-aria_label=\"f00026\" data-film-motion=\"\" loop=\"\" muted=\"\" playsinline=\"\" poster=\"assets/brand/Shaneryn7047.webp\" preload=\"metadata\"><source data-cms-src=\"f00027\" src=\"assets/film/shaneryn-motion-preview.mp4\" type=\"video/mp4\"/></video><div class=\"film-autoplay-fallback\" data-film-placeholder=\"\" hidden=\"\"><span data-cms-text-refs=\"f00163\"><!--cms:f00163-->THE FASHION FILM<!--/cms:f00163--></span><small data-cms-text-refs=\"f00164\"><!--cms:f00164-->An editorial film of movement and expression<!--/cms:f00164--></small></div></div><img alt=\"Original SHANERYN fashion campaign still\" class=\"ep-film-image\" data-cms-alt=\"f00029\" data-cms-src=\"f00028\" data-cms-visibility=\"f00098\" src=\"assets/brand/Shaneryn7047.webp\"/><div class=\"ep-film-shade\"></div><div class=\"ep-film-content\"><div class=\"ep-breadcrumb\"><a data-cms-href=\"f00030\" data-cms-text-refs=\"f00165\" data-cms-visibility=\"f00099\" href=\"index.html\"><!--cms:f00165-->SHANERYN<!--/cms:f00165--></a><span data-cms-text-refs=\"f00166\"><!--cms:f00166-->/<!--/cms:f00166--></span><span data-cms-text-refs=\"f00167\"><!--cms:f00167-->FASHION FILM<!--/cms:f00167--></span></div><span class=\"ep-kicker\" data-cms-text-refs=\"f00168\"><!--cms:f00168-->SHANERYN / A STUDY IN MOTION<!--/cms:f00168--></span><h1 data-cms-text-refs=\"f00169\"><!--cms:f00169-->Stories<!--/cms:f00169--><br/><em data-cms-text-refs=\"f00170\"><!--cms:f00170-->in Motion.<!--/cms:f00170--></em></h1><p data-cms-text-refs=\"f00171\"><!--cms:f00171-->First toast to the last dance.<!--/cms:f00171--></p><button aria-label=\"Play the SHANERYN motion preview\" class=\"ep-film-play\" data-cms-aria_label=\"f00031\" data-cms-text-refs=\"f00172\" data-cms-visibility=\"f00100\" data-film-manual=\"\" hidden=\"\" type=\"button\"><!--cms:f00172-->▶ <!--/cms:f00172--><span data-cms-text-refs=\"f00173\"><!--cms:f00173-->PLAY MOTION PREVIEW<!--/cms:f00173--></span></button></div><span class=\"ep-film-folio\" data-cms-text-refs=\"f00174\"><!--cms:f00174-->MOTION / CHAPTER 04<!--/cms:f00174--></span></section>\n<section class=\"ep-wide-quote ep-film-below\" data-cms-section=\"s-001\"><span class=\"ep-kicker\" data-cms-text-refs=\"f00175\"><!--cms:f00175-->THE NEXT CHAPTER<!--/cms:f00175--></span><p data-cms-text-refs=\"f00176\"><!--cms:f00176-->Every story has <!--/cms:f00176--><em data-cms-text-refs=\"f00177\"><!--cms:f00177-->a rhythm.<!--/cms:f00177--></em></p><span class=\"ep-smallnote\" data-cms-text-refs=\"f00178\"><!--cms:f00178-->A glimpse into the movement, mood and expression of SHANERYN.<!--/cms:f00178--></span></section><section aria-labelledby=\"v51-film-discovery-title\" class=\"v51-film-discovery wrap\" data-cms-section=\"s-002\"><div class=\"v51-section-header\"><div><span class=\"ep-kicker\" data-cms-text-refs=\"f00179\"><!--cms:f00179-->BEYOND THE FRAME<!--/cms:f00179--></span><h2 data-cms-text-refs=\"f00180\" id=\"v51-film-discovery-title\"><!--cms:f00180-->Discover the looks.<!--/cms:f00180--></h2></div><p data-cms-text-refs=\"f00181\"><!--cms:f00181-->The stories continue through the SHANERYN collection.<!--/cms:f00181--></p></div>\n<div class=\"v51-film-look-grid\">\n<a data-cms-href=\"f00032\" data-cms-visibility=\"f00101\" href=\"look.html?id=SH-FIREHEART\"><img alt=\"Fire &amp; Heart full-length outfit\" data-cms-alt=\"f00034\" data-cms-src=\"f00033\" data-cms-visibility=\"f00102\" loading=\"lazy\" src=\"assets/collection-full/fire-and-heart.webp\"/><span data-cms-text-refs=\"f00182\"><!--cms:f00182-->FIRE &amp; HEART <!--/cms:f00182--><small data-cms-text-refs=\"f00183\"><!--cms:f00183-->EXPLORE THE LOOK ↗<!--/cms:f00183--></small></span></a>\n<a data-cms-href=\"f00035\" data-cms-visibility=\"f00103\" href=\"look.html?id=SH-STARLIGHT\"><img alt=\"Starlight full-length outfit\" data-cms-alt=\"f00037\" data-cms-src=\"f00036\" data-cms-visibility=\"f00104\" loading=\"lazy\" src=\"assets/collection-full/starlight.webp\"/><span data-cms-text-refs=\"f00184\"><!--cms:f00184-->STARLIGHT <!--/cms:f00184--><small data-cms-text-refs=\"f00185\"><!--cms:f00185-->EXPLORE THE LOOK ↗<!--/cms:f00185--></small></span></a>\n<a data-cms-href=\"f00038\" data-cms-visibility=\"f00105\" href=\"look.html?id=SH-BLAZE\"><img alt=\"Blaze full-length outfit\" data-cms-alt=\"f00040\" data-cms-src=\"f00039\" data-cms-visibility=\"f00106\" loading=\"lazy\" src=\"assets/collection-full/blaze.webp\"/><span data-cms-text-refs=\"f00186\"><!--cms:f00186-->BLAZE <!--/cms:f00186--><small data-cms-text-refs=\"f00187\"><!--cms:f00187-->EXPLORE THE LOOK ↗<!--/cms:f00187--></small></span></a>\n</div><p class=\"v51-film-note\" data-cms-text-refs=\"f00188\"><!--cms:f00188-->The official fashion film and its featured garments will be confirmed when the final production is available.<!--/cms:f00188--></p></section>\n</main><footer class=\"site-footer\" id=\"footer\">\n<img alt=\"\" aria-hidden=\"true\" class=\"footer-watermark-monogram\" data-cms-src=\"f00041\" data-cms-visibility=\"f00107\" loading=\"lazy\" src=\"assets/brand/shaneryn-monogram.png\"/>\n<div class=\"wrap\">\n<nav aria-label=\"Footer navigation\" class=\"footer-grid\" data-cms-aria_label=\"f00042\">\n<div class=\"footer-col\"><h4 data-cms-text-refs=\"f00189\"><!--cms:f00189-->Explore<!--/cms:f00189--></h4>\n<a data-cms-href=\"f00043\" data-cms-text-refs=\"f00190\" data-cms-visibility=\"f00108\" href=\"index.html\"><!--cms:f00190-->Homepage<!--/cms:f00190--></a><a data-cms-href=\"f00044\" data-cms-text-refs=\"f00191\" data-cms-visibility=\"f00109\" href=\"collections.html\"><!--cms:f00191-->Collections<!--/cms:f00191--></a><a data-cms-href=\"f00045\" data-cms-text-refs=\"f00192\" data-cms-visibility=\"f00110\" href=\"index.html#occasion\"><!--cms:f00192-->Shop by Style<!--/cms:f00192--></a></div>\n<div class=\"footer-col\"><h4 data-cms-text-refs=\"f00193\"><!--cms:f00193-->The World<!--/cms:f00193--></h4>\n<a data-cms-href=\"f00046\" data-cms-text-refs=\"f00194\" data-cms-visibility=\"f00111\" href=\"story.html\"><!--cms:f00194-->Our Story<!--/cms:f00194--></a><a data-cms-href=\"f00047\" data-cms-text-refs=\"f00195\" data-cms-visibility=\"f00112\" href=\"bespoke.html\"><!--cms:f00195-->Bespoke<!--/cms:f00195--></a><a data-cms-href=\"f00048\" data-cms-text-refs=\"f00196\" data-cms-visibility=\"f00113\" href=\"bespoke.html#services\"><!--cms:f00196-->Styling Services<!--/cms:f00196--></a><a data-cms-href=\"f00049\" data-cms-text-refs=\"f00197\" data-cms-visibility=\"f00114\" href=\"film.html\"><!--cms:f00197-->Fashion Film<!--/cms:f00197--></a><a data-cms-href=\"f00050\" data-cms-text-refs=\"f00198\" data-cms-visibility=\"f00115\" href=\"testimonials.html\"><!--cms:f00198-->Testimonials<!--/cms:f00198--></a></div>\n<div class=\"footer-col\"><h4 data-cms-text-refs=\"f00199\"><!--cms:f00199-->Connect<!--/cms:f00199--></h4>\n<a data-cms-href=\"f00051\" data-cms-text-refs=\"f00200\" data-cms-visibility=\"f00116\" href=\"contact.html\"><!--cms:f00200-->Request Details<!--/cms:f00200--></a>\n<button data-cms-text-refs=\"f00201\" data-cms-visibility=\"f00117\" data-open-saved=\"\" type=\"button\"><!--cms:f00201-->Saved Looks<!--/cms:f00201--></button>\n<p class=\"footer-direct\" data-cms-text-refs=\"f00202 f00203\"><!--cms:f00202-->Personal enquiries only<!--/cms:f00202--><br/><!--cms:f00203-->No online checkout<!--/cms:f00203--></p>\n<a data-cms-href=\"f00052\" data-cms-text-refs=\"f00204\" data-cms-visibility=\"f00118\" href=\"mailto:info@shaneryn.com\"><!--cms:f00204-->info@shaneryn.com<!--/cms:f00204--></a></div>\n</nav><div class=\"footer-masthead\">\n<a aria-label=\"SHANERYN — back to homepage\" class=\"footer-logo\" data-cms-aria_label=\"f00054\" data-cms-href=\"f00053\" data-cms-visibility=\"f00119\" href=\"index.html\">\n<img alt=\"SHANERYN\" class=\"logo-original\" data-cms-alt=\"f00056\" data-cms-src=\"f00055\" data-cms-visibility=\"f00120\" decoding=\"async\" height=\"129\" loading=\"lazy\" src=\"assets/brand/shaneryn-wordmark-magenta.png\" width=\"490\"/><img alt=\"\" aria-hidden=\"true\" class=\"logo-inverse\" data-cms-src=\"f00057\" data-cms-visibility=\"f00121\" height=\"129\" loading=\"lazy\" src=\"assets/brand/shaneryn-wordmark-light.png\" width=\"490\"/>\n</a>\n<span aria-hidden=\"true\" class=\"footer-rule\"></span>\n</div>\n<div class=\"footer-bottom\"><span data-cms-text-refs=\"f00205\"><!--cms:f00205-->© 2026 SHANERYN<!--/cms:f00205--></span><span data-cms-text-refs=\"f00206\"><!--cms:f00206-->Personal enquiries only · No online checkout<!--/cms:f00206--></span></div>\n</div>\n</footer><button aria-label=\"Back to top\" class=\"backtotop\" data-cms-aria_label=\"f00058\" data-cms-text-refs=\"f00207\" data-cms-visibility=\"f00122\" id=\"backtotop\" type=\"button\"><!--cms:f00207-->↑<!--/cms:f00207--></button><div aria-live=\"polite\" class=\"toast\" id=\"toast\" role=\"status\"></div><div aria-label=\"Saved looks\" aria-modal=\"true\" class=\"modal\" data-cms-aria_label=\"f00065\" hidden=\"\" id=\"saved-modal\" role=\"dialog\"><div class=\"modal-window dialog-small\"><button aria-label=\"Close\" class=\"modal-close\" data-close-modal=\"\" data-cms-aria_label=\"f00066\" data-cms-text-refs=\"f00225\" data-cms-visibility=\"f00126\" type=\"button\"><!--cms:f00225-->×<!--/cms:f00225--></button><span class=\"eyebrow\" data-cms-text-refs=\"f00226\"><!--cms:f00226-->YOUR EDIT<!--/cms:f00226--></span><h2 data-cms-text-refs=\"f00227\"><!--cms:f00227-->Saved Looks.<!--/cms:f00227--></h2><p class=\"bodycopy\" data-cms-text-refs=\"f00228\"><!--cms:f00228-->A shortlist saved locally in your browser; no sign-in required.<!--/cms:f00228--></p><div class=\"saved-list\" id=\"saved-list\"></div><a class=\"outlined-btn\" data-close-modal=\"\" data-cms-href=\"f00067\" data-cms-text-refs=\"f00229\" data-cms-visibility=\"f00127\" href=\"collections.html\"><!--cms:f00229-->Explore Collections ↗<!--/cms:f00229--></a></div></div>\n<div aria-label=\"Full screen outfit viewer\" aria-modal=\"true\" class=\"modal\" data-cms-aria_label=\"f00068\" hidden=\"\" id=\"look-modal\" role=\"dialog\"><div class=\"modal-window\"><button aria-label=\"Close\" class=\"modal-close\" data-close-modal=\"\" data-cms-aria_label=\"f00069\" data-cms-text-refs=\"f00230\" data-cms-visibility=\"f00128\" type=\"button\"><!--cms:f00230-->×<!--/cms:f00230--></button><div class=\"modal-frame\"><div class=\"modal-media\"><img alt=\"Outfit\" data-cms-alt=\"f00071\" data-cms-src=\"f00070\" data-cms-visibility=\"f00129\" id=\"look-modal-image\" src=\"assets/visual_13.jpg\"/><div class=\"gallery-controls\"><button aria-label=\"Previous look\" data-cms-aria_label=\"f00072\" data-cms-text-refs=\"f00231\" data-cms-visibility=\"f00130\" data-look-step=\"-1\" type=\"button\"><!--cms:f00231-->←<!--/cms:f00231--></button><button aria-label=\"Next look\" data-cms-aria_label=\"f00073\" data-cms-text-refs=\"f00232\" data-cms-visibility=\"f00131\" data-look-step=\"1\" type=\"button\"><!--cms:f00232-->→<!--/cms:f00232--></button></div></div><div class=\"modal-frame-copy\"><span class=\"eyebrow\" data-cms-text-refs=\"f00233\"><!--cms:f00233-->THE SHANERYN LOOKBOOK<!--/cms:f00233--></span><h2 data-cms-text-refs=\"f00234\" id=\"look-modal-title\"><!--cms:f00234-->Selected look<!--/cms:f00234--></h2><p data-cms-text-refs=\"f00235\" id=\"look-modal-code\"><!--cms:f00235-->Look reference<!--/cms:f00235--></p><p data-cms-text-refs=\"f00236\" id=\"look-modal-description\"><!--cms:f00236-->An editorial presentation of the look.<!--/cms:f00236--></p><p class=\"eyebrow\" data-cms-text-refs=\"f00237\" id=\"look-modal-position\"><!--cms:f00237-->1 / 12<!--/cms:f00237--></p><button class=\"outlined-btn\" data-cms-text-refs=\"f00238\" data-cms-visibility=\"f00132\" id=\"look-modal-inquiry\" type=\"button\"><!--cms:f00238-->Enquire About This Look ↗<!--/cms:f00238--></button></div></div></div></div>\n<div aria-label=\"Fashion film\" aria-modal=\"true\" class=\"modal\" data-cms-aria_label=\"f00074\" hidden=\"\" id=\"film-modal\" role=\"dialog\"><div class=\"modal-window\"><button aria-label=\"Close\" class=\"modal-close\" data-close-modal=\"\" data-cms-aria_label=\"f00075\" data-cms-text-refs=\"f00239\" data-cms-visibility=\"f00133\" type=\"button\"><!--cms:f00239-->×<!--/cms:f00239--></button><div class=\"video-poster\" id=\"film-placeholder\"><div><span class=\"eyebrow\" data-cms-text-refs=\"f00240\"><!--cms:f00240-->SHANERYN / FASHION IN MOTION<!--/cms:f00240--></span><h2 data-cms-text-refs=\"f00241\"><!--cms:f00241-->Stories in Motion<!--/cms:f00241--></h2><p data-cms-text-refs=\"f00242\"><!--cms:f00242-->The SHANERYN film will appear here once the approved video is available.<!--/cms:f00242--></p></div></div><iframe allow=\"accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen=\"\" class=\"video-frame\" data-cms-title=\"f00076\" hidden=\"\" id=\"film-iframe\" title=\"SHANERYN fashion film\"></iframe></div></div>",
  "fields": [
   {
    "id": "f00001",
@@ -468,11 +468,11 @@
   {
    "id": "f00052",
    "kind": "href",
-   "value": "mailto:info@shenerian.com",
+   "value": "mailto:info@shaneryn.com",
    "visible": true,
    "section": "footer",
    "tag": "a",
-   "label": "a / href: info@shenerian.com"
+   "label": "a / href: info@shaneryn.com"
   },
   {
    "id": "f00053",
@@ -527,60 +527,6 @@
    "section": "other",
    "tag": "button",
    "label": "button / aria-label: ↑"
-  },
-  {
-   "id": "f00059",
-   "kind": "aria-label",
-   "value": "SHANERYN outfit enquiry",
-   "visible": true,
-   "section": "other",
-   "tag": "div",
-   "label": "div / aria-label: × PERSONAL ENQUIRY Begin a Conversation. Prepare"
-  },
-  {
-   "id": "f00060",
-   "kind": "aria-label",
-   "value": "Close",
-   "visible": true,
-   "section": "dialogs",
-   "tag": "button",
-   "label": "button / aria-label: ×"
-  },
-  {
-   "id": "f00061",
-   "kind": "placeholder",
-   "value": "Your name",
-   "visible": true,
-   "section": "dialogs",
-   "tag": "input",
-   "label": "input / placeholder: "
-  },
-  {
-   "id": "f00062",
-   "kind": "placeholder",
-   "value": "you@example.com",
-   "visible": true,
-   "section": "dialogs",
-   "tag": "input",
-   "label": "input / placeholder: "
-  },
-  {
-   "id": "f00063",
-   "kind": "placeholder",
-   "value": "e.g. SH-PS-01",
-   "visible": true,
-   "section": "dialogs",
-   "tag": "input",
-   "label": "input / placeholder: "
-  },
-  {
-   "id": "f00064",
-   "kind": "placeholder",
-   "value": "Tell us about your occasion or requirements",
-   "visible": true,
-   "section": "dialogs",
-   "tag": "textarea",
-   "label": "textarea / placeholder: "
   },
   {
    "id": "f00065",
@@ -1066,7 +1012,7 @@
    "visible": true,
    "section": "footer",
    "tag": "a",
-   "label": "Button / Link / Image — info@shenerian.com"
+   "label": "Button / Link / Image — info@shaneryn.com"
   },
   {
    "id": "f00119",
@@ -1103,33 +1049,6 @@
    "section": "other",
    "tag": "button",
    "label": "Button / Link / Image — ↑"
-  },
-  {
-   "id": "f00123",
-   "kind": "visibility",
-   "value": true,
-   "visible": true,
-   "section": "dialogs",
-   "tag": "button",
-   "label": "Button / Link / Image — ×"
-  },
-  {
-   "id": "f00124",
-   "kind": "visibility",
-   "value": true,
-   "visible": true,
-   "section": "dialogs",
-   "tag": "button",
-   "label": "Button / Link / Image — Copy Enquiry ↗"
-  },
-  {
-   "id": "f00125",
-   "kind": "visibility",
-   "value": true,
-   "visible": true,
-   "section": "dialogs",
-   "tag": "button",
-   "label": "Button / Link / Image — Open Email Draft ↗"
   },
   {
    "id": "f00126",
@@ -1836,11 +1755,11 @@
   {
    "id": "f00204",
    "kind": "text",
-   "value": "info@shenerian.com",
+   "value": "info@shaneryn.com",
    "visible": true,
    "section": "footer",
    "tag": "a",
-   "label": "a / info@shenerian.com"
+   "label": "a / info@shaneryn.com"
   },
   {
    "id": "f00205",
@@ -1868,159 +1787,6 @@
    "section": "other",
    "tag": "button",
    "label": "button / ↑"
-  },
-  {
-   "id": "f00208",
-   "kind": "text",
-   "value": "×",
-   "visible": true,
-   "section": "dialogs",
-   "tag": "button",
-   "label": "button / ×"
-  },
-  {
-   "id": "f00209",
-   "kind": "text",
-   "value": "PERSONAL ENQUIRY",
-   "visible": true,
-   "section": "dialogs",
-   "tag": "span",
-   "label": "span / PERSONAL ENQUIRY"
-  },
-  {
-   "id": "f00210",
-   "kind": "text",
-   "value": "Begin a Conversation.",
-   "visible": true,
-   "section": "dialogs",
-   "tag": "h2",
-   "label": "h2 / Begin a Conversation."
-  },
-  {
-   "id": "f00211",
-   "kind": "text",
-   "value": "Prepare a personal enquiry about your look. Copy your request or open an email draft; this site does not submit it automatically.",
-   "visible": true,
-   "section": "dialogs",
-   "tag": "p",
-   "label": "p / Prepare a personal enquiry about your look. Copy your request or open an email draft; this site does not submit"
-  },
-  {
-   "id": "f00212",
-   "kind": "text",
-   "value": "Your name",
-   "visible": true,
-   "section": "dialogs",
-   "tag": "label",
-   "label": "label / Your name"
-  },
-  {
-   "id": "f00213",
-   "kind": "text",
-   "value": "Email address",
-   "visible": true,
-   "section": "dialogs",
-   "tag": "label",
-   "label": "label / Email address"
-  },
-  {
-   "id": "f00214",
-   "kind": "text",
-   "value": "Collection or look reference",
-   "visible": true,
-   "section": "dialogs",
-   "tag": "label",
-   "label": "label / Collection or look reference"
-  },
-  {
-   "id": "f00215",
-   "kind": "text",
-   "value": "Garment type (optional)",
-   "visible": true,
-   "section": "dialogs",
-   "tag": "label",
-   "label": "label / Garment type (optional)"
-  },
-  {
-   "id": "f00216",
-   "kind": "text",
-   "value": "Please select if relevant",
-   "visible": true,
-   "section": "dialogs",
-   "tag": "option",
-   "label": "option / Please select if relevant"
-  },
-  {
-   "id": "f00217",
-   "kind": "text",
-   "value": "Occasion Wear",
-   "visible": true,
-   "section": "dialogs",
-   "tag": "option",
-   "label": "option / Occasion Wear"
-  },
-  {
-   "id": "f00218",
-   "kind": "text",
-   "value": "Bridal Wear (Women)",
-   "visible": true,
-   "section": "dialogs",
-   "tag": "option",
-   "label": "option / Bridal Wear (Women)"
-  },
-  {
-   "id": "f00219",
-   "kind": "text",
-   "value": "Bridal Wear (Men)",
-   "visible": true,
-   "section": "dialogs",
-   "tag": "option",
-   "label": "option / Bridal Wear (Men)"
-  },
-  {
-   "id": "f00220",
-   "kind": "text",
-   "value": "Formal Corporate Wear",
-   "visible": true,
-   "section": "dialogs",
-   "tag": "option",
-   "label": "option / Formal Corporate Wear"
-  },
-  {
-   "id": "f00221",
-   "kind": "text",
-   "value": "What would you like to know?",
-   "visible": true,
-   "section": "dialogs",
-   "tag": "label",
-   "label": "label / What would you like to know?"
-  },
-  {
-   "id": "f00222",
-   "kind": "text",
-   "value": "Copy Enquiry ↗",
-   "visible": true,
-   "section": "dialogs",
-   "tag": "button",
-   "label": "button / Copy Enquiry ↗"
-  },
-  {
-   "id": "f00223",
-   "kind": "text",
-   "value": "Open Email Draft ↗",
-   "visible": true,
-   "section": "dialogs",
-   "tag": "button",
-   "label": "button / Open Email Draft ↗"
-  },
-  {
-   "id": "f00224",
-   "kind": "text",
-   "value": "Enquiries are prepared as email drafts to info@shenerian.com. The website does not send or save requests until CMS integration.",
-   "visible": true,
-   "section": "dialogs",
-   "tag": "p",
-   "label": "p / Enquiries are prepared as email drafts to info@shenerian.com. The website does not send or save requests until "
   },
   {
    "id": "f00225",

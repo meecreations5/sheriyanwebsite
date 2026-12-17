@@ -80,8 +80,10 @@ const looks=globalThis.looks;const itemById=id=>looks.find(x=>x.id===id);
 const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));`;
 vm.runInNewContext(prelude+script.slice(sectionStart,sectionEnd),context);
 select.value='Occasion Wear';select.handlers.change();
-assert.match(fieldRoot.innerHTML,/Chest \*<\/span>/);
-assert.match(fieldRoot.innerHTML,/Bust \*<\/span>/);
+assert.match(fieldRoot.innerHTML,/Chest \(in\) \*<\/span>/);
+assert.equal((fieldRoot.innerHTML.match(/placeholder="Enter inches"/g)||[]).length,(fieldRoot.innerHTML.match(/<input /g)||[]).length);
+
+assert.match(fieldRoot.innerHTML,/Bust \(in\) \*<\/span>/);
 assert.match(fieldRoot.innerHTML,/max="140"/);
 assert.doesNotMatch(fieldRoot.innerHTML,/centimet|\(cm\)/i);
 assert.equal(status.textContent,'','Duplicate default instruction is removed on Bespoke');
@@ -93,7 +95,13 @@ assert.match(summary.textContent,/Body Measurements \/ Chest: 33\.5 in/);
 assert.doesNotMatch(summary.textContent,/cm|centimet/i);
 // Look-specific path uses the same inches rule; switching back preserves numbers.
 lookButton.handlers.click();select.value='SH-STARLIGHT';select.handlers.change();
-assert.match(fieldRoot.innerHTML,/Shoulder \*<\/span>/);
+assert.match(fieldRoot.innerHTML,/Shoulder \(in\) \*<\/span>/);
+assert.equal((fieldRoot.innerHTML.match(/placeholder="Enter inches"/g)||[]).length,2);
+context.window.SHANERYN_COPY=(key,fallback)=>key==='bespokeMeasurementPlaceholderV12212'?'Required':fallback;
+select.handlers.change();assert.match(fieldRoot.innerHTML,/placeholder="Enter inches"/);
+context.window.SHANERYN_COPY=(key,fallback)=>key==='bespokeMeasurementPlaceholderV12212'?'Measurement in inches':fallback;
+select.handlers.change();assert.match(fieldRoot.innerHTML,/placeholder="Measurement in inches"/);
+
 garmentButton.handlers.click();
 assert.match(fieldRoot.innerHTML,/value="33\.5"/);
 console.log('PASS V1.18.17: Bespoke and Look Details inches only; archived CM radio removed; fields and review use inches; CMS unit labels retired.');

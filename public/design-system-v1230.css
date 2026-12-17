@@ -15,7 +15,7 @@ html body[data-page] .shaneryn-public-site {
  --sh-surface-accent:#D89AB9;--sh-field-scheme:dark;
 }
 html body[data-page] .shaneryn-public-site [data-sh-surface="light"],
-html body:is([data-page="styling-services"],[data-page="appointment"]) .shaneryn-public-site #book-appointment {
+html body[data-page="styling-services"] .shaneryn-public-site #book-appointment {
  --sh-surface-ink:#211B23;--sh-surface-muted:#665B62;--sh-field-bg:#F9F5F7;--sh-field-border:#81747D;
  --sh-focus:#94506F;--sh-action-bg:#211B23;--sh-action-ink:#F2EEE6;--sh-surface-accent:#94506F;--sh-field-scheme:light;
 }

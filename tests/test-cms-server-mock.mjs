@@ -1,3 +1,4 @@
+import {correctStudioEmail,correctStudioContact} from '../lib/studio-email.mjs';
 // No Firebase credentials needed. Exercises the REAL cmsServerApi logic with a
 // deterministic in-memory stand-in for Firestore's Firestore server collection surface.
 import assert from 'node:assert/strict';
@@ -33,7 +34,7 @@ const FieldValue={serverTimestamp:()=>({__timestamp:true}),increment:x=>({__incr
 let source=fs.readFileSync(path.join(ROOT,'lib/cms-server-api.js'),'utf8').replace(/^import .*?;\s*$/gm,'');
 source=source.replace('export async function cmsServerApi','async function cmsServerApi')+'\n globalThis.exportedCmsApi=cmsServerApi;';
 const seedFile=name=>JSON.parse(fs.readFileSync(path.join(ROOT,'data/seed',name),'utf8'));
-const sandbox={adminDb:()=>db,FieldValue,seedProducts:()=>seedFile('products.json'),seedCategories:()=>seedFile('categories.json'),seedCuratedCollections:()=>seedFile('curated-collections.json'),collectionType,seedForms:()=>seedFile('forms.json'),seedSettings:()=>seedFile('settings.json'),pageSeed:slug=>seedFile('pages/'+slug+'.json'),pageManifest:()=>seedFile('manifest.json'),productSlug:x=>x.slug||x.id,normalizeUsername,validUsername,passwordHash,validPassword,normalizeProductDetails,validateGarmentOptions,upgradeLookEditorialPatches,crypto:globalThis.crypto,URL,Buffer,console,structuredClone};
+const sandbox={correctStudioEmail,correctStudioContact,adminDb:()=>db,FieldValue,seedProducts:()=>seedFile('products.json'),seedCategories:()=>seedFile('categories.json'),seedCuratedCollections:()=>seedFile('curated-collections.json'),collectionType,seedForms:()=>seedFile('forms.json'),seedSettings:()=>seedFile('settings.json'),pageSeed:slug=>seedFile('pages/'+slug+'.json'),pageManifest:()=>seedFile('manifest.json'),productSlug:x=>x.slug||x.id,normalizeUsername,validUsername,passwordHash,validPassword,normalizeProductDetails,validateGarmentOptions,upgradeLookEditorialPatches,crypto:globalThis.crypto,URL,Buffer,console,structuredClone};
 vm.runInNewContext(source,sandbox,{filename:'cms-server-api.js'});
 const api=sandbox.exportedCmsApi;
 const owner={id:'owner',username:'owner',role:'super_admin',active:true};

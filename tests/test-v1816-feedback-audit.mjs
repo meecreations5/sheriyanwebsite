@@ -1,3 +1,4 @@
+import {validateLookMeasurements} from '../lib/look-measurements.mjs';
 import {BESPOKE_GARMENTS,measurementKey,validateBespokeMeasurements,isBespokeMeasurement} from '../lib/bespoke-measurements.mjs';
 import {publicPageStyles} from '../lib/page-presentation.mjs';
 import assert from 'node:assert/strict';
@@ -51,7 +52,7 @@ assert.ok(!look.fields.some(f=>f?.id==='f00222'),'Unused measurement intro field
 assert.match(render,/\.ld-made \.ld-measure-note'\)\.remove\(\)/);
 assert.match(closingCss,/\.ld-made \.ld-measure-note\s*\{\s*display:\s*none\s*!important/);
 assert.match(lookJs,/const unitName=\(\)=> 'in'/);
-assert.match(lookJs,/sh-measure-label.*\$\{esc\(name\)\}/); // V1.23.0: inches appear in the shared panel heading.
+assert.match(lookJs,/sh-measure-label.*\(in\).*required/); // V1.23.8.6: each Look measurement shows (in).
 // 07 / Actual customer submission API, not just a renamed CTA.
 assert.ok(lookHtml.includes('SUBMIT YOUR MEASUREMENTS'));
 for (const id of ['ld-customer-name','ld-customer-email','ld-enquire-measures']) assert.ok(lookHtml.includes('id="'+id+'"'),id);
@@ -99,17 +100,20 @@ const events=[];
 const fakeDb=()=>({collection:name=>({doc:()=>({name,id:'abc123456'})}),batch:()=>{const ops=[];return {set:(ref,data)=>ops.push(()=>writes.push({name:ref.name,data})),create:(ref,data)=>ops.push(()=>events.push({name:ref.name,data})),commit:async()=>ops.forEach(op=>op())}}});
 const uploaded=[];
 const adminBucket=()=>({file:path=>({save:async (bytes,options)=>{uploaded.push({path,bytes,options})},delete:async()=>{uploaded.push({path,deleted:true})}})});
-const context={validateBespokeMeasurements,isBespokeMeasurement,EVENTS:'cms_notification_events',newEvent:(id,r)=>({id,reference:r.reference}),dispatchEvent:async()=>{},after:()=>{},MAX_REFERENCE_BYTES,validateReferenceImage,needsBespokePhone,validCustomerPhone,File,Buffer,randomUUID:()=> 'mocked-photo-uuid',adminBucket,adminDb:fakeDb,FieldValue:{serverTimestamp:()=>'<server-timestamp>'},Response,Date,URL,Map,Number,Object,String,Error,console,Math};
+const products=JSON.parse(read('data/seed/products.json'));
+const chosen=products.find(p=>p.id==='SH-STARLIGHT');
+const values=Object.fromEntries(Object.entries(chosen.measurementGroups).flatMap(([g,names])=>names.map(n=>[g+' / '+n,'32'])));
+const context={validateLookMeasurements,loadProducts:async()=>products,validateBespokeMeasurements,isBespokeMeasurement,EVENTS:'cms_notification_events',newEvent:(id,r)=>({id,reference:r.reference}),dispatchEvent:async()=>{},after:()=>{},MAX_REFERENCE_BYTES,validateReferenceImage,needsBespokePhone,validCustomerPhone,File,Buffer,randomUUID:()=> 'mocked-photo-uuid',adminBucket,adminDb:fakeDb,FieldValue:{serverTimestamp:()=>'<server-timestamp>'},Response,Date,URL,Map,Number,Object,String,Error,console,Math};
 vm.runInNewContext(routeJs+'\nglobalThis.submitRequest=POST;',context);
 const domain='https://shanerynwebsite.vercel.app';
 const request=fields=>new Request(domain+'/api/requests',{method:'POST',headers:{'Content-Type':'application/json',Origin:domain,Host:'shanerynwebsite.vercel.app'},body:JSON.stringify({kind:'enquiry',source:'/look/starlight',fields})});
-const submitted=await context.submitRequest(request({name:'Example Customer',email:'example@customer.test',phone:'',look:'SH-STARLIGHT',message:'Measurements for Starlight (SH-STARLIGHT)\nWaist: 32 in',measurementSummary:'Waist: 32 in'}));
+const submitted=await context.submitRequest(request({name:'Example Customer',email:'example@customer.test',phone:'+91 98765 43210',look:'SH-STARLIGHT',message:'Measurements for Starlight',formType:'look-measurements',measurements:values}));
 assert.equal(submitted.status,201,'valid measurement enquiry persisted');
 assert.equal((await submitted.json()).ok,true);
 assert.equal(writes.length,1);
 assert.equal(events.length,1);
 assert.equal(writes[0].name,'cms_requests');
-assert.equal(writes[0].data.fields.measurementSummary,'Waist: 32 in');
+assert.equal(writes[0].data.fields.measurementSummary,validateLookMeasurements(chosen.measurementGroups,values).measurementSummary);
 const rejected=await context.submitRequest(request({name:'X',email:'bad@',message:'Waist: 32 in'}));
 assert.equal(rejected.status,400);
 assert.equal(writes.length,1,'bad form may not create a request');

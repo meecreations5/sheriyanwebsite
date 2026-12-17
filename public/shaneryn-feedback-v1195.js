@@ -24,7 +24,7 @@
    const url=new URLSearchParams(location.search);
    const requested=/bespoke/i.test(form.elements.namedItem('serviceCategory')?.value||'')||/bespoke/i.test(service)||/bespoke/i.test(url.get('interest')||'')||/bespoke/i.test(location.pathname)||(!form.querySelector('[name=service]')&&/bespoke/i.test(url.get('service')||''));
    phone.required=requested||initialRequired;
-   phone.removeAttribute('placeholder');
+   // Requiredness must never erase the server/CMS-managed input hint.
   };
   form.addEventListener('change',sync);
   form.addEventListener('reset',()=>setTimeout(sync,0));

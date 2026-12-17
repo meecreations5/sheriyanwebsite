@@ -1,10 +1,10 @@
 /* SHANERYN CMS: attach actual Firestore-backed submissions to the approved V6.9 forms. */
 (()=>{
- const selectors={'ep-contact-form':'enquiry','inquiry-form':'enquiry','v67-appointment-form':'appointment'};
+ const selectors={'ep-contact-form':'enquiry','v67-appointment-form':'appointment'};
  function clean(value){return String(value==null?'':value).slice(0,1600)}
  // Purpose-specific privacy notice near customer request forms. This is not
  // optional analytics consent: submitted details are needed to answer requests.
- for(const form of document.querySelectorAll('#ep-contact-form,#inquiry-form,#v67-appointment-form,#cv3-measure-form')){
+ for(const form of document.querySelectorAll('#ep-contact-form,#v67-appointment-form,#cv3-measure-form')){
   if(form.querySelector('.sh-form-privacy-note,[data-sh-appointment-privacy]'))continue;
   const note=document.createElement('p');note.className='sh-form-privacy-note';
   note.innerHTML='Your details and any reference photo are sent to the SHANERYN studio to respond to your request. <a href="/privacy" target="_blank" rel="noopener">Privacy policy</a>.';
@@ -19,14 +19,14 @@
   const status=form.querySelector('#ep-contact-status,#v67-appointment-status,.modal-info,[role=status]');
   if(!form.checkValidity()){form.reportValidity();if(status)status.textContent=copy("formRequired","Please complete the required fields.");return}
   if(!/^[+()0-9. -]{7,35}$/.test(fields.phone||'')||(fields.phone||'').replace(/\D/g,'').length<7||(fields.phone||'').replace(/\D/g,'').length>15){if(status)status.textContent='Please enter a valid phone number.';form.querySelector('[name=phone]')?.focus();return;}
-  const button=form.querySelector('button[type="submit"]');if(button){button.disabled=true;button.dataset.cmsSending='1'}
+  const button=form.querySelector('button[type="submit"]');if(button?.dataset.cmsSending==='1')return;if(button){button.disabled=true;button.dataset.cmsSending='1'}
   if(status)status.textContent=copy("formSending","Sending your request securely…");
   try{
    const payload={kind,fields,source:location.pathname+location.search};
    let options={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)};
    if(photo instanceof File && photo.size){const body=new FormData();body.append('payload',JSON.stringify(payload));body.append('referenceImage',photo,photo.name);options={method:'POST',body};}
    const reply=await fetch('/api/requests',options);
-   const data=await reply.json();if(!reply.ok)throw new Error(data.error||'Could not submit your request');
+   const data=await reply.json();if(!reply.ok||!data.ok||!data.reference)throw new Error(data.error||'Could not submit your request');
    if(status)status.textContent=copy("formReceived","Request received. Your reference is {{reference}}.").replaceAll('{{reference}}',()=>String(data.reference))+' '+(kind==='appointment'?copy("formAppointmentReceived","The studio will confirm availability."):copy("formEnquiryReceived","Our team will be in touch."));
    document.dispatchEvent(new CustomEvent('shaneryn:request-sent',{detail:{kind}}));
    form.reset();

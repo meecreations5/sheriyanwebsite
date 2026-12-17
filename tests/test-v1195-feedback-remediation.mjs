@@ -18,13 +18,13 @@ check(MAX_REFERENCE_BYTES<=3*1024*1024,'Upload below Vercel function body limit'
 check(needsBespokePhone({source:'/bespoke',fields:{}}),'Bespoke route requires phone');
 check(needsBespokePhone({source:'/contact?interest=Bespoke%20Online',fields:{}}),'Online Bespoke interest requires phone');
 check(needsBespokePhone({source:'/appointment',fields:{service:'Bespoke'}}),'Bespoke appointments require phone');
-check(!needsBespokePhone({source:'/styling-services',fields:{service:'Occasion Styling'}}),'Other services preserve optional phone');
+check(!needsBespokePhone({source:'/styling-services',fields:{service:'Occasion Styling'}}),'Legacy helper identifies Bespoke contexts only');
 check(validCustomerPhone('+91 98765 43210')&&!validCustomerPhone('123'),'Phone format validation');
 const api=read('app/api/requests/route.js');
 check(api.includes('request.formData()')&&api.includes('adminBucket().file(objectPath)'), 'Private multipart reference images accepted and saved');
 check(api.includes("private/customer-references/")&&api.includes('batch.set(ref,record)')&&api.includes('await batch.commit()'),'Image metadata attached to saved enquiry');
 check(api.includes('await stored.delete({ignoreNotFound:true})'),'Failed writes clean up uploaded photos');
-check(api.includes('needsBespokePhone(input)&&!validCustomerPhone(phone)'),'Server rejects Bespoke enquiries with missing phone');
+check(api.includes('if(!validCustomerPhone(phone))'),'Server rejects all public requests with missing/invalid phone');
 const imageRoute=read('app/api/admin/requests/reference/[id]/route.js');
 check(imageRoute.includes('sessionUser(request)')&&imageRoute.includes("requireRole(user,['super_admin','enquiries'])"),'Private image retrieval checks admin session and role');
 check(imageRoute.includes('adminDb().collection(\'cms_requests\')')&&imageRoute.includes('private/customer-references/'),'Image path comes from authorised saved record');

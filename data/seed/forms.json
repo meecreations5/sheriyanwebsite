@@ -21,14 +21,14 @@
         "name": "phone",
         "label": "Phone number",
         "type": "tel",
-        "required": false,
+        "required": true,
         "visible": true
       },
       {
         "name": "interest",
         "label": "I'm interested in",
         "type": "select",
-        "required": false,
+        "required": true,
         "visible": true,
         "options": [
           "Look Details",
@@ -89,7 +89,7 @@
         "name": "phone",
         "label": "Phone number",
         "type": "tel",
-        "required": false,
+        "required": true,
         "visible": true
       },
       {

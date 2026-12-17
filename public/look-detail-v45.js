@@ -129,7 +129,7 @@
   const options=purchaseBox?JSON.parse(purchaseBox.dataset.options||'[]'):[];
   let selectedPurchase=options[0]||null;
   let groups=selectedPurchase?.measurementGroups||look.measurementGroups||{};
-  const purchaseState=()=>selectedPurchase?{formType:'look-garment-measurements',garmentOptionId:selectedPurchase.id,selectedGarment:selectedPurchase.name,selectedGarmentPrice:selectedPurchase.price}:{};
+  const purchaseState=()=>selectedPurchase?{formType:'look-garment-measurements',garmentOptionId:selectedPurchase.id,selectedGarment:selectedPurchase.name,selectedGarmentPrice:selectedPurchase.price}:{formType:'look-measurements'};
   window.SHANERYN_LOOK_PURCHASE=()=>selectedPurchase;
   // Measurements remain in inches only. Never store values in browser storage.
   const canonicalInches=new Map();
@@ -139,7 +139,7 @@
     fields.innerHTML=Object.entries(groups).map(([group,names])=>`<fieldset class="ld-measure-fields-group"><legend>${esc(group)}</legend><div class="ld-measure-fields-grid">${names.map(name=>{
       const key=group+' / '+name;
       const base=canonicalInches.get(key);
-      return `<label><span class="sh-measure-label">${esc(name.replace(/\s*\(in\)\s*$/i,''))}</span><input type="number" inputmode="decimal" min="0.1" max="140" step="0.1" data-ld-measure="${esc(key)}" value="${esc(base==null?'':round1(base))}" /></label>`;
+      return `<label><span class="sh-measure-label">${esc(name.replace(/\s*\(in\)\s*$/i,'')+' (in)')}</span><input type="number" inputmode="decimal" min="0.1" max="140" step="0.1" required aria-required="true" data-ld-measure="${esc(key)}" placeholder="Enter inches" value="${esc(base==null?'':round1(base))}" /></label>`;
     }).join('')}</div></fieldset>`).join('');
     $('#ld-measure-status').textContent='';
   }
@@ -191,7 +191,11 @@
     const name=$('#ld-customer-name')?.value.trim()||'';
     const email=$('#ld-customer-email')?.value.trim()||'';
     const phone=$('#ld-customer-phone')?.value.trim()||'';
-    if(!values.length&&(!selectedPurchase||Object.keys(groups).length)){status.textContent='Please enter at least one valid measurement in inches.';fields.querySelector('input[data-ld-measure]')?.focus();return;}
+    const inputs=$$('input[data-ld-measure]',fields);
+    const invalid=inputs.find(input=>!input.value.trim()||!input.checkValidity());
+    if(invalid){status.textContent='Please complete all required measurements in inches.';invalid.focus();invalid.reportValidity();return;}
+    if(!inputs.length&&!selectedPurchase){status.textContent='Measurements are not configured for this look. Please contact the studio.';return;}
+    const measurements=Object.fromEntries(inputs.map(input=>[input.dataset.ldMeasure,String(Number(input.value))]));
     if(name.length<2){status.textContent='Please enter your name.';$('#ld-customer-name')?.focus();return;}
     if(!$('#ld-customer-email')?.checkValidity()||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
       status.textContent='Please enter a valid email address.';$('#ld-customer-email')?.focus();return;
@@ -205,10 +209,10 @@
       const message=['Measurements for '+look.title+' ('+(look.styleNumber||look.id)+')',...(selectedPurchase?[selectedPurchase.name+' · '+selectedPurchase.price]:[]),'Units: inches',...values].join('\n').slice(0,1600);
       const response=await fetch('/api/requests',{
         method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({kind:'enquiry',source:location.pathname,fields:{name,email,phone,look:look.id,lookTitle:look.title,message,...purchaseState(),measurementSummary:values.join(' | ').slice(0,1600)}})
+        body:JSON.stringify({kind:'enquiry',source:location.pathname,fields:{name,email,phone,look:look.id,lookTitle:look.title,message,...purchaseState(),measurements,measurementSummary:values.join(' | ').slice(0,1600)}})
       });
       const data=await response.json().catch(()=>({}));
-      if(!response.ok||!data.ok)throw Error(data.error||'Unable to submit measurements. Please try again.');
+      if(!response.ok||!data.ok||!data.reference)throw Error(data.error||'Unable to submit measurements. Please try again.');
       status.textContent='Measurements submitted. Reference: '+data.reference+'. SHANERYN will contact you.';
       document.dispatchEvent(new CustomEvent('shaneryn:request-sent',{detail:{kind:'enquiry'}}));
     }catch(error){button.disabled=false;status.textContent=error.message||'Unable to submit measurements. Please try again.';}

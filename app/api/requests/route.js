@@ -1,13 +1,14 @@
+import {validateLookMeasurements} from '@/lib/look-measurements.mjs';
 import {validateBespokeMeasurements,isBespokeMeasurement} from '@/lib/bespoke-measurements.mjs';
 import {after} from 'next/server';
 import {EVENTS,newEvent,dispatchEvent} from '@/lib/notification-engine.mjs';
-import {resolvePurchase} from '@/lib/garment-options.mjs';
+import {resolvePurchase,purchaseOptions} from '@/lib/garment-options.mjs';
 import {loadProducts} from '@/lib/cms-data';
 // SHANERYN public enquiries and appointments. Reference images are stored privately.
 import {FieldValue} from '@google-cloud/firestore';
 import {randomUUID} from 'node:crypto';
 import {adminDb,adminBucket} from '@/lib/cms-admin-server';
-import {MAX_REFERENCE_BYTES,validateReferenceImage,needsBespokePhone,validCustomerPhone} from '@/lib/reference-image.mjs';
+import {MAX_REFERENCE_BYTES,validateReferenceImage,validCustomerPhone} from '@/lib/reference-image.mjs';
 export const runtime='nodejs';
 export const maxDuration=60;
 const send=(value,status=200)=>Response.json(value,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
@@ -59,11 +60,22 @@ export async function POST(request){
    bytes=Buffer.from(await file.arrayBuffer());
    imageData=validateReferenceImage(file,bytes);
   }
-  if(f.garmentOptionId||f.formType==='look-garment-measurements'){
+  if(f.garmentOptionId||['look-garment-measurements','look-measurements'].includes(f.formType)||(source.startsWith('/look/')&&('measurementSummary' in f||'measurements' in f))){
    if(kind!=='enquiry'||!source.startsWith('/look/'))return send({error:'Invalid garment request'},400);
    const product=(await loadProducts({fresh:true})).find(p=>p.id===f.look);
-   const purchase=resolvePurchase(product,String(f.garmentOptionId||''),f.selectedGarmentPrice);
-   Object.assign(f,purchase,{lookTitle:product.title||product.id});
+   if(!product)return send({error:'This look is no longer available. Refresh and try again.'},400);
+   let groups=product.measurementGroups||{};
+   if(f.garmentOptionId||f.formType==='look-garment-measurements'){
+    const purchase=resolvePurchase(product,String(f.garmentOptionId||''),f.selectedGarmentPrice);
+    groups=purchaseOptions(product).find(option=>option.id===purchase.garmentOptionId).measurementGroups;
+    Object.assign(f,purchase);
+   }
+   const checked=validateLookMeasurements(groups,f.measurements);
+   if(!checked.measurementSummary&&!f.garmentOptionId)return send({error:'Measurements are not configured for this look. Please contact the studio.'},400);
+   Object.assign(f,checked,{formType:f.garmentOptionId?'look-garment-measurements':'look-measurements',lookTitle:product.title||product.id});
+   delete f.measurements;
+   message=['Measurements for '+f.lookTitle,...(f.selectedGarment?[f.selectedGarment+' · '+f.selectedGarmentPrice]:[]),checked.measurementSummary].filter(Boolean).join('\n').slice(0,1600);
+   f.message=message;
   }
   const ref=adminDb().collection('cms_requests').doc();
   const reference=`SH-${kind==='appointment'?'APT':'ENQ'}-${new Date().toISOString().slice(0,10).replaceAll('-','')}-${ref.id.slice(0,6).toUpperCase()}`;

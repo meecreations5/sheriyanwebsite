@@ -21,7 +21,8 @@
   if(message&&chosen&&!message.value)message.value='I would like to enquire about '+chosen.slice(0,110)+'.';
  }
  const appointment=qs('#v67-appointment-form');
- if(appointment){
+ if(appointment&&!appointment.dataset.shAppointmentController){
+  appointment.dataset.shAppointmentController='true';
   const service=qs('#v67-book-service',appointment),mode=qs('#v67-book-mode',appointment);
   const allowed=['Bespoke','Color Analysis','Personal Styling','Occasion Styling'];
   const setService=value=>{
@@ -36,10 +37,22 @@
     });
     if(studioOnly){const studio=all('option',mode).find(o=>/studio/i.test(o.value||o.textContent));if(studio)mode.value=studio.value||studio.textContent.trim();}
    }
-   const message=qs('#v119-service-mode-note');if(message)message.textContent=studioOnly?'Color Analysis is available by in-studio appointment only.':'Choose your preferred in-studio or online appointment format.';
+   if(note){
+    note.hidden=!studioOnly;
+    const describedBy=new Set((mode.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean));
+    if(studioOnly)describedBy.add(note.id);else describedBy.delete(note.id);
+    if(describedBy.size)mode.setAttribute('aria-describedby',[...describedBy].join(' '));else mode.removeAttribute('aria-describedby');
+   }
   };
-  const note=document.createElement('p');note.id='v119-service-mode-note';note.className='v119-small-note';note.textContent='Your requested time is subject to studio confirmation.';
-  if(!appointment.hasAttribute('data-sh-bespoke-appointment'))mode?.closest('label')?.after(note);
+  // Keep the conditional service restriction out of the two-column field grid.
+  // Reuse a previously inserted note (e.g. after navigation or CMS refresh).
+  const existingNotes=all('#v119-service-mode-note',appointment);
+  let note=existingNotes.shift()||null;existingNotes.forEach(el=>el.remove());
+  if(!appointment.hasAttribute('data-sh-bespoke-appointment')&&mode){
+   if(!note){note=document.createElement('p');note.id='v119-service-mode-note';note.className='v119-small-note';}
+   note.textContent='Color Analysis is available by in-studio appointment only.';note.hidden=true;
+   (mode.closest('.v67-book-grid')||mode.closest('label'))?.after(note);
+  }else if(note){note.remove();note=null;}
   all('[data-v119-service]').forEach(button=>button.addEventListener('click',event=>{
    // These gallery cards remain usable without JS via their native hash links.
    // Respect any custom destination explicitly set by the CMS.
@@ -49,6 +62,7 @@
    const target=qs('#book-appointment');target?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
   }));
   service?.addEventListener('change',()=>setService(service.value));
+  if(service)setService(service.value);
   const aliases={'color-analysis':'Color Analysis','personal-styling':'Personal Styling','occasion-styling':'Occasion Styling','Personal Style Consultation':'Personal Styling'};
   const preselected=param.get('service');if(preselected){let contactAliases={};try{contactAliases=JSON.parse(service?.dataset.shContactServiceAliases||'{}')}catch{}const key=preselected.toLowerCase();setService(Object.hasOwn(contactAliases,key)?contactAliases[key]:Object.hasOwn(aliases,preselected)?aliases[preselected]:preselected);}
   if(param.get('mode')==='studio'&&mode){const studio=all('option',mode).find(x=>/studio/i.test(x.textContent));if(studio)mode.value=studio.value||studio.textContent.trim();}
