@@ -149,3 +149,22 @@ html body[data-page="appointment"] .shaneryn-public-site #book-appointment #v67-
   grid-template-columns:minmax(0,1fr)!important;
  }
 }
+
+
+/* V1.23.8.11: delivery information, shared palette and compact editorial rhythm. */
+html body[data-page] .shaneryn-public-site .sh-delivery-note {
+ color:var(--sh-surface-muted,var(--sh-text-secondary,#A8A398))!important;
+ font-family:var(--sans,Lato,sans-serif)!important;font-size:14px!important;font-weight:400!important;line-height:1.6!important;
+ margin:0 0 8px!important;overflow-wrap:anywhere;
+}
+html body[data-page] .shaneryn-public-site .sh-delivery-note strong {color:var(--sh-surface-ink,var(--sh-text-primary,#F2EEE6));font-weight:400}
+html body[data-page] .shaneryn-public-site .sh-delivery-note a {color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+html body[data-page="look"] .shaneryn-public-site .ld-actions>.sh-delivery-note {grid-column:1/-1}
+html body[data-page="bespoke-page"] .shaneryn-public-site .sh-bespoke-delivery-note {max-width:65ch;margin:16px auto 24px!important;text-align:center}
+html body[data-page="legal-page"] .shaneryn-public-site .sh-delivery-estimates dl {margin:24px 0}
+html body[data-page="legal-page"] .shaneryn-public-site .sh-delivery-estimates dl>div {
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px 0;
+ border-bottom:1px solid rgba(242,238,230,.18);font-family:var(--sans,Lato,sans-serif);font-size:clamp(15px,2vw,18px);line-height:1.5;
+}
+html body[data-page="legal-page"] .shaneryn-public-site .sh-delivery-estimates dd {margin:0;text-align:right;white-space:nowrap}
+html body[data-page="legal-page"] .shaneryn-public-site #delivery-estimates {scroll-margin-top:100px}

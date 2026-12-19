@@ -18,3 +18,38 @@ const old={contentControl:{values:{footerDeliveryLinkV1224:'/terms#delivery-exch
 console.log('PASS V1.22.9 five policy routes, existing copy keys, escaped custom content, old anchors and migrated footer defaults');
 assert.match(read('components/LegalShell.jsx'),/<LegacyPage slug=\{slug\} policySlug=\{slug\}/);assert.match(read('components/LegacyPage.jsx'),/policySlug,heroSources:hero/);assert.match(read('lib/render-page.js'),/replaceWith\(policyMarkup/);assert.match(read('components/LegacyPage.jsx'),/<LegacyScripts/);assert.match(read('app/layout.js'),/<CookieConsent content=\{content\}/);assert.match(read('public/policy-consistency-v1229.css'),/margin:0/);
 console.log('PASS V1.22.9 shared public chrome and cookie consent wiring (source checks)');
+
+// V1.23.8.11 delivery estimates: one CMS source for all three placements.
+import {DELIVERY_PROFILES,DELIVERY_FIELDS,deliveryEstimate,resolveDeliveryProfile,lookDeliveryMarkup,bespokeDeliveryMarkup,parseDeliveryDays} from '../lib/delivery-estimates.mjs';
+assert.deepEqual(Object.keys(DELIVERY_PROFILES),['collection','embroidered','bespoke','bridal']);
+assert.deepEqual(Object.keys(DELIVERY_PROFILES).map(p=>deliveryEstimate(p)),['10–12 days','15–20 days','20–25 days','40–45 days']);
+for(const [key,field] of Object.entries(DELIVERY_FIELDS))assert.deepEqual(CONTENT_FIELDS[key],field);
+const custom={deliveryCollectionDaysV123811:'11 - 13',deliveryBridalDaysV123811:'42–46'};
+assert.deepEqual(validateContentValues(custom),custom);
+for(const invalid of ['','tomorrow','0','22–10','400','<script>'])assert.throws(()=>validateContentValues({deliveryCollectionDaysV123811:invalid}),/Invalid content field/);
+assert.equal(parseDeliveryDays('7').text,'7');
+const shipping=policyMarkup('delivery-shipping',{...custom,deliveryPolicyBodyV1224:'Existing shipping policy'},CONTENT_FIELDS);
+assert.match(shipping,/<section class="sh-delivery-estimates" id="delivery-estimates"/);
+assert.match(shipping,/<dt>The Collection<\/dt><dd>11–13 days<\/dd>/);
+assert.match(shipping,/<dt>The Embroidered Collection<\/dt><dd>15–20 days<\/dd>/);
+assert.match(shipping,/<dt>Bespoke<\/dt><dd>20–25 days<\/dd>/);
+assert.match(shipping,/<dt>Bridal<\/dt><dd>42–46 days<\/dd>/);
+assert.match(shipping,/Existing shipping policy/);
+assert.equal((shipping.match(/id="delivery-estimates"/g)||[]).length,1);
+assert.doesNotMatch(policyMarkup('terms',{},CONTENT_FIELDS),/id="delivery-estimates"/);
+const c=[{id:'edit',name:'The Collection',deliveryProfile:'collection',productIds:['a'],visible:true},{id:'embroidery-edit',name:'Embroidered Collection',deliveryProfile:'embroidered',productIds:['a','b'],visible:true},{id:'bridal-edit',name:'Bridal',productIds:['d'],visible:true}];
+assert.equal(resolveDeliveryProfile({id:'a'},c),'embroidered');
+assert.equal(resolveDeliveryProfile({id:'a',deliveryProfile:'collection'},c),'collection');
+assert.equal(resolveDeliveryProfile({id:'b',deliveryProfile:'bespoke'},c),'bespoke');
+assert.equal(resolveDeliveryProfile({id:'d'},c),'bridal');
+assert.equal(resolveDeliveryProfile({id:'other'},c),'collection');
+assert.equal(resolveDeliveryProfile({id:'a',collectionIds:['embroidery-edit'],cat:'Embroidered'},[{...c[1],deliveryProfile:'collection'}]),'collection');
+assert.equal(resolveDeliveryProfile({id:'x',collectionIds:['embroidery-edit']},[]),'embroidered');
+assert.equal(resolveDeliveryProfile({id:'x',categoryId:'bridal'},[]),'bridal');
+assert.match(lookDeliveryMarkup({id:'x'},[],custom),/Estimated delivery: <strong>11–13 days<\/strong> from order confirmation\. <a href="\/delivery-shipping#delivery-estimates">Details<\/a>/);
+assert.match(bespokeDeliveryMarkup(custom),/Bespoke 20–25 days<\/strong> · <strong>Bridal 42–46 days/);
+assert.match(read('lib/render-page.js'),/\$\('#detail-enquire'\)\.first\(\)\.before\(lookDeliveryMarkup/);
+assert.match(read('lib/render-page.js'),/heading\.after\(bespokeDeliveryMarkup/);
+assert.match(read('components/admin/CmsApp.jsx'),/Delivery category/);
+assert.match(read('components/LegacyPage.jsx'),/\['index','collections','accessories','look'\]\.includes\(slug\)\?loadCuratedCollections/);
+console.log('PASS V1.23.8.11 policy estimates, CMS validation, inherited and overridden profiles, shared links and placement wiring');

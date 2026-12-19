@@ -1,3 +1,4 @@
+import {cleanDeliveryProfile} from '../lib/delivery-estimates.mjs';
 import {correctStudioEmail,correctStudioContact} from '../lib/studio-email.mjs';
 // No Firebase credentials needed. Exercises the REAL cmsServerApi logic with a
 // deterministic in-memory stand-in for Firestore's Firestore server collection surface.
@@ -34,7 +35,7 @@ const FieldValue={serverTimestamp:()=>({__timestamp:true}),increment:x=>({__incr
 let source=fs.readFileSync(path.join(ROOT,'lib/cms-server-api.js'),'utf8').replace(/^import .*?;\s*$/gm,'');
 source=source.replace('export async function cmsServerApi','async function cmsServerApi')+'\n globalThis.exportedCmsApi=cmsServerApi;';
 const seedFile=name=>JSON.parse(fs.readFileSync(path.join(ROOT,'data/seed',name),'utf8'));
-const sandbox={correctStudioEmail,correctStudioContact,adminDb:()=>db,FieldValue,seedProducts:()=>seedFile('products.json'),seedCategories:()=>seedFile('categories.json'),seedCuratedCollections:()=>seedFile('curated-collections.json'),collectionType,seedForms:()=>seedFile('forms.json'),seedSettings:()=>seedFile('settings.json'),pageSeed:slug=>seedFile('pages/'+slug+'.json'),pageManifest:()=>seedFile('manifest.json'),productSlug:x=>x.slug||x.id,normalizeUsername,validUsername,passwordHash,validPassword,normalizeProductDetails,validateGarmentOptions,upgradeLookEditorialPatches,crypto:globalThis.crypto,URL,Buffer,console,structuredClone};
+const sandbox={cleanDeliveryProfile,correctStudioEmail,correctStudioContact,adminDb:()=>db,FieldValue,seedProducts:()=>seedFile('products.json'),seedCategories:()=>seedFile('categories.json'),seedCuratedCollections:()=>seedFile('curated-collections.json'),collectionType,seedForms:()=>seedFile('forms.json'),seedSettings:()=>seedFile('settings.json'),pageSeed:slug=>seedFile('pages/'+slug+'.json'),pageManifest:()=>seedFile('manifest.json'),productSlug:x=>x.slug||x.id,normalizeUsername,validUsername,passwordHash,validPassword,normalizeProductDetails,validateGarmentOptions,upgradeLookEditorialPatches,crypto:globalThis.crypto,URL,Buffer,console,structuredClone};
 vm.runInNewContext(source,sandbox,{filename:'cms-server-api.js'});
 const api=sandbox.exportedCmsApi;
 const owner={id:'owner',username:'owner',role:'super_admin',active:true};
@@ -64,10 +65,14 @@ console.log('PASS: mock cms_users user-create, hash, redact, role-check, reset, 
 // Public catalogue and editor data remain usable through the server API.
 const products=await api('products',{method:'GET'},owner);
 assert.ok(products.length>=8,'Expected seeded product catalogue');
-const product={...products[0],title:'QA Garment Name',visible:true,price:'₹ 18,500 ',productDetails:{fabric:[{garment:'Top',description:'Crepe'},{garment:'',description:'  '}],design:[],embroidery:'',occasions:['Gala Dinners',' ']}};
+const product={...products[0],deliveryProfile:'embroidered',title:'QA Garment Name',visible:true,price:'₹ 18,500 ',productDetails:{fabric:[{garment:'Top',description:'Crepe'},{garment:'',description:'  '}],design:[],embroidery:'',occasions:['Gala Dinners',' ']}};
 await api('products/'+product.id,{method:'PUT',body:product},owner);
 const savedProduct=docs.get('cms_products/'+product.id);
 assert.equal(savedProduct.title,'QA Garment Name');
+assert.equal(savedProduct.deliveryProfile,'embroidered');
+const {deliveryProfile:omittedProfile,...legacyProduct}=product;
+await api('products/'+product.id,{method:'PUT',body:legacyProduct},owner);
+assert.equal(docs.get('cms_products/'+product.id).deliveryProfile,'embroidered');
 assert.equal(savedProduct.price,'₹ 18,500');
 assert.deepEqual(savedProduct.productDetails.fabric,[{garment:'Top',description:'Crepe'}]);
 assert.deepEqual(savedProduct.productDetails.occasions,['Gala Dinners']);
@@ -142,7 +147,8 @@ await assert.rejects(api('categories',{method:'POST',body:{id:'gowns',name:'Dupl
 await assert.rejects(api('categories',{method:'POST',body:{id:'copycat',name:'Wide Leg Sets'}} ,owner),/already has this name/);
 await api('categories',{method:'POST',body:{id:'cape-sets',name:'Couture Cape Sets',visible:true}},owner);
 assert.ok((await api('categories',{method:'GET'},owner)).some(c=>c.id==='cape-sets'));
-await api('collections/the-curve-edit-adorned',{method:'PUT',body:{name:'The Curve Edit - Adorned',type:'clothing',productIds:['SH-SUNSHINE'],visible:true}},owner);
+await api('collections/the-curve-edit-adorned',{method:'PUT',body:{name:'The Curve Edit - Adorned',type:'clothing',deliveryProfile:'embroidered',productIds:['SH-SUNSHINE'],visible:true}},owner);
+assert.equal(docs.get('cms_curated_collections/the-curve-edit-adorned').deliveryProfile,'embroidered');
 const member=docs.get('cms_products/SH-SUNSHINE');
 assert.ok(member.collectionIds.includes('the-curve-edit')&&member.collectionIds.includes('the-curve-edit-adorned'),
  'One look can belong to two clothing collections without duplication');

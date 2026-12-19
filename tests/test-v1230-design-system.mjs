@@ -79,7 +79,7 @@ function runAppointmentController(bespoke=false){
 }
 runAppointmentController();runAppointmentController(true);
 assert.match(read('components/LegacyScripts.jsx'),/src==='shaneryn-final-v119\.js'\?'12388'/);
-assert.match(read('components/LegacyPage.jsx'),/\['design-system-v1230\.css','design-system-v1231\.css'\]\.includes\(sheet\)\?'12388'/);
+assert.match(read('components/LegacyPage.jsx'),/sheet==='design-system-v1231\.css'\?'123811':sheet==='design-system-v1230\.css'\?'12388'/);
 console.log('PASS V1.23.8.8: dark appointment surface, readable default palette, responsive field grid, single conditional note, service restrictions and cache versions.');
 
 
