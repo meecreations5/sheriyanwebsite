@@ -168,3 +168,36 @@ html body[data-page="legal-page"] .shaneryn-public-site .sh-delivery-estimates d
 }
 html body[data-page="legal-page"] .shaneryn-public-site .sh-delivery-estimates dd {margin:0;text-align:right;white-space:nowrap}
 html body[data-page="legal-page"] .shaneryn-public-site #delivery-estimates {scroll-margin-top:100px}
+
+/* V1.23.8.13: visible made-to-measure notice and individual design captions.
+   Only clothing catalogue routes; preserve the photography and card actions. */
+html body:is([data-page="collections"],[data-page="collection-edit"]) .shaneryn-public-site .sh-collection-made-to-measure {
+ display:block!important; max-width:56ch!important; width:100%; min-width:0;
+ margin:12px 0 0!important; padding:0!important; font-family:var(--sans,Lato,sans-serif)!important;
+ font-size:clamp(15px,1.15vw,17px)!important; font-weight:400!important;
+ line-height:1.6!important; letter-spacing:0!important; text-transform:none!important;
+ color:var(--sh-text-primary,inherit)!important; white-space:normal!important; overflow-wrap:anywhere;
+}
+html body:is([data-page="collections"],[data-page="collection-edit"]) .shaneryn-public-site .sh-collection-measure-caption {
+ display:block; font-family:var(--sans,Lato,sans-serif); font-size:clamp(12px,1vw,14px);
+ font-weight:400; line-height:1.45; letter-spacing:0; text-transform:none;
+ color:var(--sh-text-primary,inherit); margin:5px 0 4px; overflow-wrap:anywhere;
+}
+@media(min-width:768px){
+ html body[data-page="collections"] .shaneryn-public-site .collection-hero:has(.sh-collection-made-to-measure) {
+  position:relative; height:auto!important; min-height:clamp(270px,24vw,350px)!important;
+  grid-template-rows:auto!important;
+ }
+ /* The image must fill the original 47% panel, not dictate the text-led row height. */
+ html body[data-page="collections"] .shaneryn-public-site .collection-hero:has(.sh-collection-made-to-measure) .collection-hero-image {
+  position:absolute; inset:0 0 0 auto; width:47%; height:100%; max-height:none; object-fit:cover;
+ }
+}
+@media(max-width:767px){
+ html body:is([data-page="collections"],[data-page="collection-edit"]) .shaneryn-public-site .sh-collection-made-to-measure {
+  font-size:14px!important; line-height:1.6!important; margin:8px 0 12px!important;
+ }
+ html body:is([data-page="collections"],[data-page="collection-edit"]) .shaneryn-public-site .sh-collection-measure-caption {
+  font-size:12px; line-height:1.4; margin:4px 0;
+ }
+}

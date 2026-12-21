@@ -1,4 +1,4 @@
-import {cleanDeliveryProfile} from '../lib/delivery-estimates.mjs';
+import {cleanDeliveryProfile,cleanDeliveryDaysOverride,cleanEmbroideryStatus,deliveryDefaults} from '../lib/delivery-estimates.mjs';
 import {correctStudioEmail,correctStudioContact} from '../lib/studio-email.mjs';
 // No Firebase credentials needed. Exercises the REAL cmsServerApi logic with a
 // deterministic in-memory stand-in for Firestore's Firestore server collection surface.
@@ -35,7 +35,7 @@ const FieldValue={serverTimestamp:()=>({__timestamp:true}),increment:x=>({__incr
 let source=fs.readFileSync(path.join(ROOT,'lib/cms-server-api.js'),'utf8').replace(/^import .*?;\s*$/gm,'');
 source=source.replace('export async function cmsServerApi','async function cmsServerApi')+'\n globalThis.exportedCmsApi=cmsServerApi;';
 const seedFile=name=>JSON.parse(fs.readFileSync(path.join(ROOT,'data/seed',name),'utf8'));
-const sandbox={cleanDeliveryProfile,correctStudioEmail,correctStudioContact,adminDb:()=>db,FieldValue,seedProducts:()=>seedFile('products.json'),seedCategories:()=>seedFile('categories.json'),seedCuratedCollections:()=>seedFile('curated-collections.json'),collectionType,seedForms:()=>seedFile('forms.json'),seedSettings:()=>seedFile('settings.json'),pageSeed:slug=>seedFile('pages/'+slug+'.json'),pageManifest:()=>seedFile('manifest.json'),productSlug:x=>x.slug||x.id,normalizeUsername,validUsername,passwordHash,validPassword,normalizeProductDetails,validateGarmentOptions,upgradeLookEditorialPatches,crypto:globalThis.crypto,URL,Buffer,console,structuredClone};
+const sandbox={cleanDeliveryProfile,cleanDeliveryDaysOverride,cleanEmbroideryStatus,deliveryDefaults,correctStudioEmail,correctStudioContact,adminDb:()=>db,FieldValue,seedProducts:()=>seedFile('products.json'),seedCategories:()=>seedFile('categories.json'),seedCuratedCollections:()=>seedFile('curated-collections.json'),collectionType,seedForms:()=>seedFile('forms.json'),seedSettings:()=>seedFile('settings.json'),pageSeed:slug=>seedFile('pages/'+slug+'.json'),pageManifest:()=>seedFile('manifest.json'),productSlug:x=>x.slug||x.id,normalizeUsername,validUsername,passwordHash,validPassword,normalizeProductDetails,validateGarmentOptions,upgradeLookEditorialPatches,crypto:globalThis.crypto,URL,Buffer,console,structuredClone};
 vm.runInNewContext(source,sandbox,{filename:'cms-server-api.js'});
 const api=sandbox.exportedCmsApi;
 const owner={id:'owner',username:'owner',role:'super_admin',active:true};
@@ -65,14 +65,28 @@ console.log('PASS: mock cms_users user-create, hash, redact, role-check, reset, 
 // Public catalogue and editor data remain usable through the server API.
 const products=await api('products',{method:'GET'},owner);
 assert.ok(products.length>=8,'Expected seeded product catalogue');
-const product={...products[0],deliveryProfile:'embroidered',title:'QA Garment Name',visible:true,price:'₹ 18,500 ',productDetails:{fabric:[{garment:'Top',description:'Crepe'},{garment:'',description:'  '}],design:[],embroidery:'',occasions:['Gala Dinners',' ']}};
+const product={...products[0],deliveryProfile:'embroidered',deliveryDays:'17 - 19',embroideryStatus:'yes',title:'QA Garment Name',visible:true,price:'₹ 18,500 ',productDetails:{fabric:[{garment:'Top',description:'Crepe'},{garment:'',description:'  '}],design:[],embroidery:'',occasions:['Gala Dinners',' ']}};
 await api('products/'+product.id,{method:'PUT',body:product},owner);
 const savedProduct=docs.get('cms_products/'+product.id);
 assert.equal(savedProduct.title,'QA Garment Name');
 assert.equal(savedProduct.deliveryProfile,'embroidered');
-const {deliveryProfile:omittedProfile,...legacyProduct}=product;
+assert.equal(savedProduct.deliveryDays,'17–19');
+assert.equal(savedProduct.embroideryStatus,'yes');
+const {deliveryProfile:omittedProfile,deliveryDays:omittedDays,embroideryStatus:omittedEmbroidery,...legacyProduct}=product;
 await api('products/'+product.id,{method:'PUT',body:legacyProduct},owner);
 assert.equal(docs.get('cms_products/'+product.id).deliveryProfile,'embroidered');
+assert.equal(docs.get('cms_products/'+product.id).deliveryDays,'17–19');
+assert.equal(docs.get('cms_products/'+product.id).embroideryStatus,'yes');
+await assert.rejects(api('products/'+product.id,{method:'PUT',body:{...product,embroideryStatus:'wrong'}},owner),/Invalid embroidery status/);
+assert.equal(docs.get('cms_products/'+product.id).embroideryStatus,'yes');
+await api('products/'+product.id,{method:'PUT',body:{...product,embroideryStatus:'no'}},owner);
+assert.equal(docs.get('cms_products/'+product.id).embroideryStatus,'no');
+await api('products/'+product.id,{method:'PUT',body:{...product,embroideryStatus:'auto'}},owner);
+assert.equal(docs.get('cms_products/'+product.id).embroideryStatus,'auto');
+await assert.rejects(api('products/'+product.id,{method:'PUT',body:{...product,deliveryDays:'21-5'}},owner),/Invalid delivery estimate/);
+assert.equal(docs.get('cms_products/'+product.id).deliveryDays,'17–19');
+await api('products/'+product.id,{method:'PUT',body:{...product,deliveryDays:''}},owner);
+assert.equal(docs.get('cms_products/'+product.id).deliveryDays,'');
 assert.equal(savedProduct.price,'₹ 18,500');
 assert.deepEqual(savedProduct.productDetails.fabric,[{garment:'Top',description:'Crepe'}]);
 assert.deepEqual(savedProduct.productDetails.occasions,['Gala Dinners']);
@@ -180,3 +194,16 @@ assert.deepEqual(savedOptions.gallery,priorProduct.gallery);
 await assert.rejects(api('products/'+product.id,{method:'PUT',body:{...savedOptions,garmentOptions:{enabled:true,components:[{id:'bad',name:'Bad',price:'',measurements:[]}]}}},owner),/price and at least one/);
 assert.deepEqual((await api('products/'+product.id,{method:'GET'},owner)).garmentOptions,pieceConfig);
 console.log('PASS V1.20.19: garment configuration persisted through real mocked CMS API; invalid edits rejected, price and gallery preserved');
+
+// V1.23.8.12: catalogue staff can read only published delivery defaults.
+const siteBeforeDelivery=docs.get('cms_settings/site');
+docs.set('cms_settings/site',{...siteBeforeDelivery,contentControl:{version:4,values:{deliveryCollectionDaysV123811:'12–14',deliveryBridalDaysV123811:'50–55',footerText:'unrelated CMS copy'}}});
+const publishedDelivery=await api('delivery-defaults',{method:'GET'},productEditor);
+assert.deepEqual(publishedDelivery,deliveryDefaults({deliveryCollectionDaysV123811:'12–14',deliveryBridalDaysV123811:'50–55'}));
+assert.equal(Object.keys(publishedDelivery).length,4);
+assert.equal(publishedDelivery.footerText,undefined);
+await assert.rejects(api('delivery-defaults',{method:'PUT',body:{deliveryCollectionDaysV123811:'1'}},owner),/permission/);
+await assert.rejects(api('delivery-defaults',{method:'GET'},{role:'enquiries',username:'enquiries'}),/permission/);
+await assert.rejects(api('delivery-defaults/private',{method:'GET'},owner),/permission/);
+docs.set('cms_settings/site',siteBeforeDelivery);
+console.log('PASS V1.23.8.12 custom product timeline persistence, clearing and validation; scoped published defaults for catalogue staff');

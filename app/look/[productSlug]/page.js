@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 async function resolveProduct(params) {
   const {productSlug} = await params;
   if (!productSlug || !/^[a-z0-9-]{1,90}$/i.test(productSlug)) notFound();
-  const products = await loadProducts();
+  const products = await loadProducts({fresh:true});
   const product = findProductBySlug(products, productSlug);
   if (!product) notFound();
   if (productSlug !== slugify(productSlug)) permanentRedirect(productPath(product));

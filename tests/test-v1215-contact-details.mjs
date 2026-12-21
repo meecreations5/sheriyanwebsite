@@ -15,7 +15,7 @@ const markup=contactDetailRows({phone:'+91 91526 66055',whatsapp:'+91 99999 1234
 assert.match(markup,/href="tel:\+919152666055"/);assert.match(markup,/href="https:\/\/wa\.me\/919999912345"/);
 assert.doesNotMatch(contactDetailRows({phone:'<script>123456789</script>'}),/script/);
 assert.match(read('lib/render-page.js'),/if\(page.slug==='contact'\)patchContactDetails\(\$,settings\)/);
-assert.match(read('lib/cms-data.js'),/contentDoc\('cms_settings','site'\)/);
+assert.match(read('lib/cms-data.js'),/freshContentDoc\('cms_settings','site'\)/);
 assert.match(read('public/social-v66.js'),/platforms.filter\(name=>Boolean\(getUrl\(name\)\)\)/);
 assert.match(read('public/feedback-v3.js'),/data-contact-channel="address"/);
 console.log('PASS V1.20.15: independent CMS contact numbers, safe call and chat URLs, blank and invalid values, contact-only integration and social visibility');

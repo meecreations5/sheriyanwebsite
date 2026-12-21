@@ -41,7 +41,7 @@ ok(true,'no interception/caching of admin, API or non-navigation requests');
 await new Promise(res=>handlers.install({waitUntil:p=>Promise.resolve(p).then(res)}));
 assert.ok((await intercept(mkRequest('/collections'))).offline);
 ok(true,'public offline navigation uses branded fallback');
-assert.match(worker,/fetch\(request\)\.catch/);
+assert.match(worker,/fetch\(request,\{cache:'no-store'\}\)\.catch/);
 ok(true,'dynamic catalogue HTML is network-first, never cached');
 const legacy=read('public/look-detail-v45.js');
 ok(legacy.includes('data-sh-load-video')&&!legacy.includes('src="https://www.youtube-nocookie.com/embed/${esc(ytId)}'),'Look Details YouTube loads only by visitor interaction');

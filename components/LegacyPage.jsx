@@ -17,17 +17,21 @@ import {productPath} from '@/lib/product-paths';
 import {decorateLookAccessories} from '@/lib/catalogue-model.mjs';
 import {normalizeClothingProducts} from '@/lib/clothing-catalogue.mjs';
 import LegacyScripts from '@/components/LegacyScripts';
+import DeliveryLive from '@/components/DeliveryLive';
 import {toPlainClientData} from '@/lib/plain-client-data';
 export default async function LegacyPage({slug,activeProductId=null,curatedCollection=null,activeClothingCategory=null,accessoryCollection=null,accessoryCategory=null,activeAccessoryId=null,policySlug=null}){
  // Start independent shared-page reads alongside the main CMS batch.
  const appointmentServicesPromise=['appointment','styling-services'].includes(slug)?Promise.all([loadPage('styling-services'),loadPage('bespoke')]).then(value=>({value}),error=>({error})):null;
  const sharedCurrentWorkPromise=slug==='index'?loadPage('bespoke').then(p=>p?.currentWork).catch(error=>{console.error('Current Work unavailable',error.message);return null}):null;
- const [page,allProducts,settings,categories,curatedCollections,forms,accessories,accessoryCategories]=policySlug?await Promise.all([Promise.resolve({...pageSeed('testimonials'),slug,bodyAttrs:{class:'theme-white','data-page':'legal-page'}}),loadProducts().catch(()=>[]),loadSettings().catch(()=>({})),loadCategories().catch(()=>[]),[],{},[],[]]):await withBespokeReadFallback(slug,
-  ()=>Promise.all([loadPage(slug),loadProducts(),loadSettings(),loadCategories(),['index','collections','accessories','look'].includes(slug)?loadCuratedCollections().catch(error=>{if(slug!=='look')throw error;console.warn('Look delivery collection read unavailable',error.message);return []}):Promise.resolve([]),['contact','bespoke','appointment','styling-services'].includes(slug)?loadForms():Promise.resolve({}),
+ const [page,allProducts,settings,categories,allCuratedCollections,forms,accessories,accessoryCategories]=policySlug?await Promise.all([Promise.resolve({...pageSeed('testimonials'),slug,bodyAttrs:{class:'theme-white','data-page':'legal-page'}}),loadProducts().catch(()=>[]),loadSettings().catch(()=>({deliverySettingsUnavailable:true})),loadCategories().catch(()=>[]),[],{},[],[]]):await withBespokeReadFallback(slug,
+  ()=>Promise.all([loadPage(slug),loadProducts({fresh:slug==='look'}),loadSettings(),loadCategories({fresh:slug==='look'}),['index','collections','accessories','look'].includes(slug)?loadCuratedCollections({includeHidden:slug==='look',fresh:slug==='look'}).catch(error=>{if(slug!=='look')throw error;console.warn('Look delivery collection read unavailable',error.message);return null}):Promise.resolve([]),['contact','bespoke','appointment','styling-services'].includes(slug)?loadForms():Promise.resolve({}),
     ['accessories','look'].includes(slug)?loadAccessories().catch(error=>{console.error('Accessory CMS read unavailable',error.message);return []}):Promise.resolve([]),
     slug==='accessories'?loadAccessoryCategories().catch(error=>{console.error('Accessory category CMS read unavailable',error.message);return []}):Promise.resolve([])]),
-  ()=>[pageSeed('bespoke'),seedProducts(),seedSettings(),seedCategories(),[],seedForms(),[],[]]
+  ()=>[pageSeed('bespoke'),seedProducts(),{...seedSettings(),deliverySettingsUnavailable:true},seedCategories(),[],seedForms(),[],[]]
  );
+ // Keep unpublished collection records available only to the server-side delivery resolver.
+ // Otherwise an archived embroidered collection ID can be mistaken for an active one.
+ const curatedCollections=(allCuratedCollections||[]).filter(c=>c.visible!==false);
  const normalizedProducts=normalizeClothingProducts(allProducts,categories,seedCategories());
  // Category detail pages keep the full catalogue available for category switching.
  // Their page script filters the visible grid by the selected immutable ID.
@@ -41,7 +45,7 @@ export default async function LegacyPage({slug,activeProductId=null,curatedColle
  const hero=slug==='index'?heroSources(page,imageManifest,process.env.SHANERYN_IMAGE_OPTIMIZER==='1'):null;
  const markup=withBespokeRenderFallback(slug,
   ()=>renderPage(slug==='index'?{...page,homeCurrentWork:sharedCurrentWork}:page,products,settings,forms,curatedCollections,curatedCollection,categories,activeProductId,
-    {policySlug,heroSources:hero,appointmentServices,accessories,accessoryCategories,accessoryCollection,accessoryCategory,activeClothingCategory,activeAccessory:accessories.find(a=>a.id===activeAccessoryId)||null}),
+    {policySlug,heroSources:hero,appointmentServices,deliveryCollections:allCuratedCollections,accessories,accessoryCategories,accessoryCollection,accessoryCategory,activeClothingCategory,activeAccessory:accessories.find(a=>a.id===activeAccessoryId)||null}),
   ()=>pageSeed('bespoke')?.bodyHtml||'<main id="main-content"><p>Our Bespoke collection is temporarily unavailable. Please try again.</p></main>'
  );
  // The CMS may contain Firestore Timestamp instances (e.g. product.updatedAt).
@@ -70,8 +74,9 @@ export default async function LegacyPage({slug,activeProductId=null,curatedColle
   {slug!=='index'&&<><link rel="preload" as="image" href="/assets/brand/shaneryn-monogram-outline.svg"/><link rel="preload" as="image" href="/assets/brand/shaneryn-wordmark-light.png"/></>}
   {!policySlug&&schema&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:safeJsonLd(schema)}}/>}
   {customAccent&&<style>{`:root{--accent:${customAccent};--ep-accent:${customAccent};--home-accent:${customAccent};--signature-magenta:${customAccent}}`}</style>}
-  {bundledSheets?bundledSheets.map(sheet=><link rel="stylesheet" href={'/'+sheet} key={sheet}/>):sheets.map(sheet=><link rel="stylesheet" href={'/'+sheet+'?v='+(['footer-redesign.css','shaneryn-forms-labels-v1208.css'].includes(sheet)?'12201':['shaneryn-final-v119.css','shaneryn-feedback-v1195.css','shaneryn-typography-v1205.css'].includes(sheet)?'1216':sheet==='shaneryn-catalogue-v1193.css'?'1217':sheet==='contact-v67.css'?'1215':sheet==='signature-v51.css'?'1225':sheet==='media-loader-v1222.css'?'12203':sheet==='home-film-v1225.css'?'12383':sheet==='contact-visual-v1226.css'?'1227':sheet==='client-feedback-v1224.css'?'12381':sheet==='design-system-v1231.css'?'123811':sheet==='design-system-v1230.css'?'12388':'1228')+'&theme=1234'} key={sheet}/>)}
+  {bundledSheets?bundledSheets.map(sheet=><link rel="stylesheet" href={'/'+sheet} key={sheet}/>):sheets.map(sheet=><link rel="stylesheet" href={'/'+sheet+'?v='+(['footer-redesign.css','shaneryn-forms-labels-v1208.css'].includes(sheet)?'12201':['shaneryn-final-v119.css','shaneryn-feedback-v1195.css','shaneryn-typography-v1205.css'].includes(sheet)?'1216':sheet==='shaneryn-catalogue-v1193.css'?'1217':sheet==='contact-v67.css'?'1215':sheet==='signature-v51.css'?'1225':sheet==='media-loader-v1222.css'?'12203':sheet==='home-film-v1225.css'?'12383':sheet==='contact-visual-v1226.css'?'1227':sheet==='client-feedback-v1224.css'?'12381':sheet==='design-system-v1231.css'?'123815':sheet==='design-system-v1230.css'?'12388':'1228')+'&theme=1234'} key={sheet}/>)}
   <div className="shaneryn-public-site" data-cms-page={slug} data-legacy-page={page.bodyAttrs?.['data-page']||slug} dangerouslySetInnerHTML={{__html:markup}} suppressHydrationWarning/>
   <LegacyScripts {...clientProps}/>
+  {policySlug==='delivery-shipping'?<DeliveryLive scope="shipping"/>:slug==='bespoke'?<DeliveryLive scope="bespoke"/>:slug==='look'&&activeProductId?<DeliveryLive scope="look" lookId={activeProductId}/>:null}
  </>
 }

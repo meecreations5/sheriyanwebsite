@@ -53,3 +53,91 @@ assert.match(read('lib/render-page.js'),/heading\.after\(bespokeDeliveryMarkup/)
 assert.match(read('components/admin/CmsApp.jsx'),/Delivery category/);
 assert.match(read('components/LegacyPage.jsx'),/\['index','collections','accessories','look'\]\.includes\(slug\)\?loadCuratedCollections/);
 console.log('PASS V1.23.8.11 policy estimates, CMS validation, inherited and overridden profiles, shared links and placement wiring');
+
+import {productDeliveryEstimate,cleanDeliveryDaysOverride,deliveryDefaults} from '../lib/delivery-estimates.mjs';
+assert.equal(cleanDeliveryDaysOverride(' 17 - 19 '),'17–19');
+assert.equal(cleanDeliveryDaysOverride('  '),'');
+assert.equal(cleanDeliveryDaysOverride('27'),'27');
+for(const invalid of ['0','12–4','366','tomorrow','<script>',null,29])assert.throws(()=>cleanDeliveryDaysOverride(invalid),/Invalid delivery estimate/);
+const published={deliveryCollectionDaysV123811:'30–35',deliveryEmbroideredDaysV123811:'15–20',deliveryBespokeDaysV123811:'25–30',deliveryBridalDaysV123811:'50–55'};
+assert.equal(resolveDeliveryProfile({id:'a'},c,published),'collection','Use actual latest upper bound, not category ranking');
+assert.equal(resolveDeliveryProfile({id:'a',collectionIds:[]},c,published),'collection','Removed collection memberships must not leak into live suggestion');
+assert.equal(resolveDeliveryProfile({id:'a',collectionIds:['embroidery-edit']},c,published),'embroidered');
+assert.deepEqual(productDeliveryEstimate({id:'a',deliveryProfile:'embroidered',deliveryDays:'18 - 24'},c,published),{profile:'embroidered',suggested:'15–20 days',custom:'18–24',estimate:'18–24 days'});
+assert.equal(productDeliveryEstimate({id:'a',deliveryProfile:'embroidered',deliveryDays:''},c,published).estimate,'15–20 days');
+assert.equal(productDeliveryEstimate({id:'a',deliveryProfile:'embroidered',deliveryDays:'bad'},c,published).estimate,'15–20 days');
+assert.match(lookDeliveryMarkup({id:'a',deliveryDays:'55–60'},c,published),/<strong>55–60 days<\/strong>/);
+assert.match(bespokeDeliveryMarkup(published),/Bespoke 25–30 days<\/strong> · <strong>Bridal 50–55 days/);
+assert.match(policyMarkup('delivery-shipping',published,CONTENT_FIELDS),/<dt>Bridal<\/dt><dd>50–55 days<\/dd>/);
+assert.match(policyMarkup('delivery-shipping',published,CONTENT_FIELDS),/Individual looks may have a different estimate/);
+assert.equal(Object.keys(deliveryDefaults({...published,secret:'no'})).length,4);
+const admin=read('components/admin/CmsApp.jsx'),manager=read('components/admin/DeliveryManager.jsx');
+assert.match(admin,/productDeliveryEstimate\(item,collections,deliveryValues\)/);
+assert.match(admin,/cleanDeliveryDaysOverride\(item.deliveryDays\?\?''\)/);
+assert.match(admin,/Custom delivery estimate \(days, optional\)/);
+assert.match(admin,/selected==='bespoke'&&canManageDelivery&&<DeliveryManager onlyBespoke\/>/);
+assert.match(admin,/screen==='delivery'&&allowed\('delivery'\)\?<DeliveryManager\/>/);
+assert.match(manager,/const values=\{\.\.\.published.values\}/);
+assert.match(manager,/version:published.version,values/);
+assert.match(manager,/onlyBespoke\?\['bespoke','bridal'\]/);
+assert.match(read('app/api/admin/cms/[[...path]]/route.js'),/'delivery-defaults':\['super_admin','editor','products','viewer'\]/);
+console.log('PASS V1.23.8.12 custom timelines, suggestions using current defaults, Bespoke/Bridal synchronization and editor wiring');
+
+// Product-level embroidery is independent of which collection contains a look.
+assert.equal(productDeliveryEstimate({embroideryStatus:'yes'}).estimate,'15–20 days');
+assert.equal(productDeliveryEstimate({embroideryStatus:'no'}).estimate,'10–12 days');
+assert.equal(resolveDeliveryProfile({id:'a',deliveryProfile:'collection',embroideryStatus:'yes'},c),'embroidered');
+assert.equal(resolveDeliveryProfile({id:'a',deliveryProfile:'embroidered',embroideryStatus:'no'},c),'collection');
+assert.equal(resolveDeliveryProfile({id:'b',embroideryStatus:'no'},c),'collection');
+assert.equal(resolveDeliveryProfile({id:'d',embroideryStatus:'yes'},c),'bridal');
+assert.equal(resolveDeliveryProfile({deliveryProfile:'bespoke',embroideryStatus:'yes'},c),'bespoke');
+assert.equal(resolveDeliveryProfile({deliveryProfile:'bridal',embroideryStatus:'no'},c),'bridal');
+assert.equal(resolveDeliveryProfile({deliveryProfile:'collection',productDetails:{embroidery:'Hand embroidered floral motifs'}},c),'embroidered');
+assert.equal(resolveDeliveryProfile({productDetails:{embroidery:'Fine beadwork and thread work'}},c),'embroidered');
+assert.equal(resolveDeliveryProfile({productDetails:{embroidery:'No embroidery. Pleated hem.'}},c),'collection');
+assert.equal(resolveDeliveryProfile({productDetails:{embroidery:'Clean finish with no hand embroidery'}},c),'collection');
+assert.equal(resolveDeliveryProfile({productDetails:{embroidery:'Pleated hem and contrast piping'}},c),'collection');
+assert.equal(resolveDeliveryProfile({embroideryStatus:'no',productDetails:{embroidery:'Hand embroidered'}},c),'collection');
+assert.equal(productDeliveryEstimate({embroideryStatus:'yes'},c,{deliveryEmbroideredDaysV123811:'22–28'}).estimate,'22–28 days');
+assert.equal(productDeliveryEstimate({embroideryStatus:'yes',deliveryDays:'21–24'}).estimate,'21–24 days');
+assert.match(lookDeliveryMarkup({embroideryStatus:'yes'},[],{}),/data-sh-delivery-profile="embroidered">Estimated delivery: <strong>15–20 days<\/strong>/);
+assert.match(admin,/Does this look include embroidery\?/);
+assert.equal((admin.match(/\{embroideryField\}/g)||[]).length,2);
+assert.match(admin,/onChange=\{updateEmbroideryStatus\}/);
+assert.match(admin,/embroideryStatus:v/);
+console.log('PASS V1.23.8.16 product embroidery status, legacy description detection, service and custom overrides, shared admin/public timeline');
+
+// V1.23.8.17: archived collections must mean the same thing to admin and
+// public look rendering. Missing CMS reads must not promise seed timelines.
+const archived=[{id:'embroidered-old',name:'Embroidery Archive',deliveryProfile:'embroidered',visible:false}];
+const archivedLook={id:'archive-look',collectionIds:['embroidered-old']};
+assert.equal(resolveDeliveryProfile(archivedLook,archived),'collection');
+assert.match(lookDeliveryMarkup(archivedLook,archived,published),/<strong>30–35 days<\/strong>/);
+const urashima={id:'SH-URASHIMA',deliveryProfile:'collection',productDetails:{embroidery:'An exquisite pair of intricately embroidered fish motifs on a satin collar, layered with beads, micro-sequins, metallic accents & a single crystal.'}};
+const configured={deliveryCollectionDaysV123811:'13–14',deliveryEmbroideredDaysV123811:'23–27',deliveryBespokeDaysV123811:'32–36',deliveryBridalDaysV123811:'52–59'};
+const expected=['13–14 days','23–27 days','32–36 days','52–59 days'];
+assert.deepEqual(Object.keys(DELIVERY_PROFILES).map(k=>deliveryEstimate(k,configured)),expected);
+const configuredPolicy=policyMarkup('delivery-shipping',configured,CONTENT_FIELDS);
+for(const estimate of expected)assert.ok(configuredPolicy.includes('<dd>'+estimate+'</dd>'));
+assert.match(lookDeliveryMarkup(urashima,[],configured),/<strong>23–27 days<\/strong>/);
+assert.match(bespokeDeliveryMarkup(configured),/Bespoke 32–36 days<\/strong> · <strong>Bridal 52–59 days/);
+assert.match(lookDeliveryMarkup({embroideryStatus:'yes'},[],configured),/<strong>23–27 days<\/strong>/);
+assert.match(lookDeliveryMarkup({embroideryStatus:'no'},[],configured),/<strong>13–14 days<\/strong>/);
+assert.match(lookDeliveryMarkup({deliveryProfile:'bespoke'},[],configured),/<strong>32–36 days<\/strong>/);
+assert.match(lookDeliveryMarkup({deliveryProfile:'bridal'},[],configured),/<strong>52–59 days<\/strong>/);
+assert.match(lookDeliveryMarkup({embroideryStatus:'yes',deliveryDays:'18–21'},[],configured),/<strong>18–21 days<\/strong>/);
+for(const html of [lookDeliveryMarkup({...urashima,deliveryProfile:''},null,configured),lookDeliveryMarkup({embroideryStatus:'yes'},[],{},false),bespokeDeliveryMarkup({},false),policyMarkup('delivery-shipping',{},CONTENT_FIELDS,{deliveryAvailable:false})]){
+ assert.match(html,/studio will confirm the timeline/);
+ assert.doesNotMatch(html,/\d+–\d+ days/);
+}
+assert.match(lookDeliveryMarkup({deliveryDays:'18–21'},null,{},false),/<strong>18–21 days<\/strong>/);
+assert.match(lookDeliveryMarkup({deliveryProfile:'bridal'},null,configured),/<strong>52–59 days<\/strong>/);
+const legacy=read('components/LegacyPage.jsx');
+assert.match(legacy,/loadCuratedCollections\(\{includeHidden:slug==='look',fresh:slug==='look'\}\)/);
+assert.match(legacy,/const curatedCollections=\(allCuratedCollections\|\|\[\]\).filter\(c=>c.visible!==false\)/);
+assert.match(legacy,/deliveryCollections:allCuratedCollections/);
+assert.match(legacy,/deliverySettingsUnavailable:true/);
+assert.match(read('lib/cms-data.js'),/filter\(c=>includeHidden\|\|c.visible!==false\)/);
+assert.match(read('app/api/admin/content-control/route.js'),/revalidateTag\('sh-public-content',\{expire:0\}\)/);
+assert.match(read('app/api/admin/cms/[[...path]]/route.js'),/revalidateTag\('sh-public-content',\{expire:0\}\)/);
+console.log('PASS V1.23.8.17 non-default timeline parity across all public placements, archived classification, unavailable data and cache invalidation wiring');
